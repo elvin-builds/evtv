@@ -1,7 +1,9 @@
-# BRIEF: automatic link check and repair
+# evtv: current task
 
-Status: ready
-Approved: 2026-12-31
+**Status:** ready
+**Date:** 2026-12-31
+
+Automatic link check and repair.
 
 ## Goal
 
@@ -29,19 +31,29 @@ The playlist repairs itself. A channel that does not open in Azerbaijan, or that
 
 ## Steps
 
-| # | Step | Status |
-|---|---|---|
-| 1 | Move the channel list into the repo as one data file and generate `evtv.m3u` from it. The result must be identical to the current playlist | not started |
-| 2 | Extend `tools/stream_test.py` to all channels: opens, freezes, speed from Azerbaijan. Stay under the hourly limit: 1 test point first, 3 to confirm a problem | not started |
-| 3 | Solve the 404 and the `izone.az` cases above, so that a playing channel is never marked bad | not started |
-| 4 | Run the check for all channels without changing anything. Compare with what plays on the TV | not started |
-| 5 | Search for a new link, test it, replace it, write it to CHANGELOG, commit | not started |
-| 6 | Open one Issue per channel when no working link is found, close it when the channel works again | not started |
-| 7 | Schedule every 6 hours. GitHub stops schedules after 60 days without repo activity, so write a small status file once a month | not started |
-| 8 | Test on a copy of the playlist: put in a dead link and a freezing link, and check that both are replaced | not started |
-| 9 | Film channels: find free, openly broadcast ones, run the same test, propose the list. Added only after approval | not started |
-| 10 | Weekly Claude scheduled task on one account: only when an Issue is open, search the web for a new link and add it to the backup links. The normal check then tests it | not started |
-| 11 | Documentation updated: README, docs/RUNBOOK.md, CHANGELOG | not started |
+| # | Step | Status (todo, in progress, done) | Result |
+|---|---|---|---|
+| 1 | Move the channel list into the repo as one data file and generate `evtv.m3u` from it. The result must be identical to the current playlist | todo | |
+| 2 | Extend `tools/stream_test.py` to all channels: opens, freezes, speed from Azerbaijan. Stay under the hourly limit: 1 test point first, 3 to confirm a problem | todo | |
+| 3 | Solve the 404 and the `izone.az` cases above, so that a playing channel is never marked bad | todo | |
+| 4 | Run the check for all channels without changing anything. Compare with what plays on the TV | todo | |
+| 5 | Search for a new link, test it, replace it, write it to CHANGELOG, commit | todo | |
+| 6 | Open one Issue per channel when no working link is found, close it when the channel works again | todo | |
+| 7 | Schedule every 6 hours. GitHub stops schedules after 60 days without repo activity, so write a small status file once a month | todo | |
+| 8 | Test on a copy of the playlist: put in a dead link and a freezing link, and check that both are replaced | todo | |
+| 9 | Film channels: find free, openly broadcast ones, run the same test, propose the list. Added only after approval | todo | |
+| 10 | Weekly Claude scheduled task on one account: only when an Issue is open, search the web for a new link and add it to the backup links. The normal check then tests it | todo | |
+| 11 | Documentation updated: README, docs/RUNBOOK.md, CHANGELOG | todo | |
+
+## Do not touch
+
+- The address of `evtv.m3u` (the TV app reads it), the channel names, their order and the group names.
+- Channels that play today, until step 8 has passed.
+
+## Checks
+
+- After every change: unique links, all channels present, file identical on GitHub.
+- Step 8 passed before the schedule may change the real playlist.
 
 ## Open items
 
