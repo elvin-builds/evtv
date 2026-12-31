@@ -286,6 +286,54 @@
      "url": "https://tv-trtcocuk.medya.trt.com.tr/master_720.m3u8"
     },
     {
+     "name": "TV8",
+     "id": "TV8.HD.tr",
+     "logo": "https://upload.wikimedia.org/wikipedia/tr/thumb/6/68/Tv8_Yeni_Logo.png/960px-Tv8_Yeni_Logo.png",
+     "url": "https://tv8.daioncdn.net/tv8/tv8.m3u8?app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3",
+     "aliases": [
+      "TV 8"
+     ]
+    },
+    {
+     "name": "TV4",
+     "id": "",
+     "logo": "https://i.imgur.com/UpsQsbd.png",
+     "url": "https://tv4-live.lg.mncdn.com/tv4_turkmedya/live.m3u8",
+     "aliases": [
+      "TV 4"
+     ]
+    },
+    {
+     "name": "A2",
+     "id": "A2.HD.tr",
+     "logo": "https://iatv.tmgrup.com.tr/site/v2/a2tv/i/a2tv-logo.png",
+     "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/a2tv/a2tv.m3u8",
+     "aliases": [
+      "A2TV"
+     ]
+    },
+    {
+     "name": "360",
+     "id": "360.HD.tr",
+     "logo": "https://i.imgur.com/agn47sQ.png",
+     "url": "https://360tv-live.lg.mncdn.com/tv360_turkmedya/live.m3u8",
+     "aliases": [
+      "360 TV"
+     ]
+    },
+    {
+     "name": "Kanal 7",
+     "id": "KANAL.7.HD.tr",
+     "logo": "https://i.imgur.com/0gq9xOm.png",
+     "url": "https://kanal7-live.daioncdn.net/kanal7/kanal7.m3u8"
+    },
+    {
+     "name": "CNBC-e",
+     "id": "",
+     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/CNBC-e_2025.svg/960px-CNBC-e_2025.svg.png",
+     "url": "https://hnpsechtsc.turknet.ercdn.net/xpnvudnlsv/cnbc-e/cnbc-e.m3u8"
+    },
+    {
      "name": "TRT Müzik",
      "id": "TRT.MÜZİK.tr",
      "logo": "https://i.imgur.com/JgUzRH8.png",
@@ -443,6 +491,15 @@
      "id": "",
      "logo": "https://i.imgur.com/1hsNeTa.png",
      "url": "https://stream.smotrim.ru/hls2/fasttv05/playlist_3.m3u8"
+    },
+    {
+     "name": "Смотрим 100% Сериал",
+     "id": "",
+     "logo": "https://cdn.smotrim.ru/photobank/prod/small/157/380/60.jpg",
+     "url": "https://stream.smotrim.ru/hls3/fasttv10/playlist_1.m3u8",
+     "aliases": [
+      "Smotrim 100% Serial"
+     ]
     }
    ]
   }

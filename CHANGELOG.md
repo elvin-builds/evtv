@@ -1,5 +1,11 @@
 # Changelog
 
+## 2027-01-01, film channels
+
+- Added to "Türkiyə": TV8, TV4, A2, 360, Kanal 7, CNBC-e. Added to "Rusiya": Смотрим 100% Сериал. No separate group.
+- Verified: all open in Azerbaijan. An 8 minute test had no freezing on TV4, A2, 360, CNBC-e and one stop of under a second on Смотрим 100% Сериал. TV8 and Kanal 7 cannot be watched from GitHub: to be checked on the TV.
+- Roll back: revert the commit.
+
 ## 2027-01-01, daily link search
 
 - The Claude search for new links runs every day at 10:39 in Baku instead of once a week, and only when there is an open Issue.

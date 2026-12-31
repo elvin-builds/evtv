@@ -2,7 +2,7 @@
 
 ## Overview
 
-A small TV playlist (M3U): 54 channels from Azerbaijan, Turkey and Russia.
+A small TV playlist (M3U): 61 channels from Azerbaijan, Turkey and Russia.
 Second links are in [BACKUP-LINKS.md](BACKUP-LINKS.md) and do not show up in the TV app.
 It contains only links to streams run by others. No video is stored here, and no logins or tokens.
 
@@ -16,8 +16,8 @@ Playlist URL for the TV app:
 |---|---|---|
 | Əsas kanallar | 27 | most popular channels and all music channels, repeated from the groups below |
 | Azərbaycan | 21 | main list |
-| Türkiyə | 26 | main list, music channels at the end |
-| Rusiya | 7 | main list |
+| Türkiyə | 32 | main list, music channels at the end |
+| Rusiya | 8 | main list |
 
 ## Architecture
 
