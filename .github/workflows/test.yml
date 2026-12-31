@@ -1,0 +1,21 @@
+name: Test of the check
+on:
+  push:
+    branches: [test/check]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: all
+            args: ""
+          - name: repair
+            args: '--gap 1 --only "Show TV" "AzTV" "TRT 1" "NOW TV" --override "Show TV=https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showtv/showtv.m3u8" "AzTV=https://operativmm.az/tvs/no-such-channel/index.m3u8"'
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/check.py ${{ matrix.args }}
