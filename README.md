@@ -14,7 +14,7 @@ Playlist URL for the TV app:
 
 | Group | Entries | Meaning |
 |---|---|---|
-| Əsas kanallar | 18 | most popular channels, repeated from the groups below |
+| Əsas kanallar | 27 | most popular channels and all music channels, repeated from the groups below |
 | Azərbaycan | 21 | main list |
 | Türkiyə | 26 | main list, music channels at the end |
 | Rusiya | 7 | main list |

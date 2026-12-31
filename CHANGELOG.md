@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31, all music channels in the main group
+
+- Group "Əsas kanallar" now has all 11 music channels: 9 added (TRT Müzik, Dream Türk, Power Türk Akustik, Power Türk Slow, Power Türk Taptaze, Number 1 Aşk, Number 1 TV, Power TV, MTV Azərbaycan). They also stay in their country groups.
+- Verified: file format and number of entries. MTV Azərbaycan is still to be checked in Baku.
+- Roll back: restore the previous version of `evtv.m3u` from the file history.
+
 ## 2026-12-31, checked channels merged into Turkey
 
 - Habertürk, TRT Belgesel and TRT Çocuk moved to the group "Türkiyə". Group "Yoxlanacaq" removed.
