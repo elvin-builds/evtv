@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-31, favourites
+
+- New first group "Favorilər" with 18 popular channels. The same channels stay in their country groups.
+- Music channels moved into the group "Türkiyə".
+- The repeated links end in `#fav`, because Channelbox drops a second entry with the same link. The ending is not sent to the server.
+- Verified: file format, and the handling of repeated links in the Channelbox source code. To be checked on the TV.
+- Roll back: restore the previous version of `evtv.m3u` from the file history.
+
 ## 2026-12-31, music channels
 
 - New group "Türkiyə Musiqi": TRT Müzik moved here, plus Kral Pop TV, Power Türk, Dream Türk, Power Türk Akustik, Power Türk Slow, Power Türk Taptaze, Number 1 Aşk, Number 1 TV, Power TV.

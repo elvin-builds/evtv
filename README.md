@@ -13,9 +13,9 @@ Playlist URL for the TV app:
 
 | Group | Entries | Meaning |
 |---|---|---|
+| Favorilər | 18 | most popular channels, repeated from the groups below |
 | Azərbaycan | 21 | main list |
-| Türkiyə | 13 | main list |
-| Türkiyə Musiqi | 10 | Turkish music channels |
+| Türkiyə | 23 | main list, music channels at the end |
 | Rusiya | 7 | main list |
 | Yoxlanacaq | 4 | not confirmed yet, to be checked in Baku |
 | Ehtiyat | 11 | second link for channels of the main list |
@@ -23,7 +23,7 @@ Playlist URL for the TV app:
 ## Changing a channel
 
 1. Open `evtv.m3u` on GitHub and press the pencil icon.
-2. Replace only the link under the channel name, then commit.
+2. Replace only the link under the channel name, then commit. If the channel is also in Favorilər, change it there too and keep `#fav` at the end of that link: without it the app drops the repeated channel.
 3. Reload the playlist in the TV app. If the channel plays, it worked.
 4. To undo, restore the old link from the file history.
 
