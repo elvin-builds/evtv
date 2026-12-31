@@ -1,0 +1,1649 @@
+{
+ "started_utc": "2026-12-31 17:55",
+ "minutes": 10.0,
+ "links": [
+  {
+   "channel": "NOW TV",
+   "link": "turknet auto",
+   "url": "https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv.m3u8",
+   "watch": {
+    "opened": true,
+    "freezes": 2,
+    "frozen_s": 36.7,
+    "errors": 22,
+    "segments": 57,
+    "video_s": 570.0,
+    "missed": 0,
+    "error": "TimeoutError: The read operation timed out",
+    "mbps": 1.0,
+    "load_ratio": 0.14
+   },
+   "az": [
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": 200,
+     "ttfb": 2209,
+     "total": 2535,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 200,
+     "ttfb": 715,
+     "total": 976,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "Delta Telecom",
+     "code": 200,
+     "ttfb": 1200,
+     "total": 1475,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": null,
+     "ttfb": null,
+     "total": 15000,
+     "note": "Request timed out while waiting for the first response byte."
+    },
+    {
+     "step": "playlist",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": null,
+     "ttfb": null,
+     "total": 15001,
+     "note": "Request timed out while waiting for the first response byte."
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "Delta Telecom",
+     "code": null,
+     "ttfb": null,
+     "total": 15000,
+     "note": "Request timed out while waiting for the first response byte."
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": 200,
+     "ttfb": 252,
+     "total": 644,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 200,
+     "ttfb": 811,
+     "total": 1054,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "AZERTELECOM",
+     "code": 200,
+     "ttfb": 159,
+     "total": 361,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": null,
+     "ttfb": null,
+     "total": 15000,
+     "note": "Request timed out while waiting for the first response byte."
+    },
+    {
+     "step": "playlist",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 200,
+     "ttfb": 3206,
+     "total": 3471,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "AZERTELECOM",
+     "code": null,
+     "ttfb": null,
+     "total": 15001,
+     "note": "Request timed out while waiting for the first response byte."
+    },
+    {
+     "step": "segment",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": 404,
+     "ttfb": 62,
+     "total": 416,
+     "note": null
+    },
+    {
+     "step": "segment",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 404,
+     "ttfb": 364,
+     "total": 610,
+     "note": null
+    },
+    {
+     "step": "segment",
+     "city": "Baku",
+     "network": "AZERTELECOM",
+     "code": 404,
+     "ttfb": 306,
+     "total": 443,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": 200,
+     "ttfb": 1303,
+     "total": 1589,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 200,
+     "ttfb": 246,
+     "total": 565,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 200,
+     "ttfb": 770,
+     "total": 1161,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": null,
+     "ttfb": null,
+     "total": 15000,
+     "note": "Request timed out while waiting for the first response byte."
+    },
+    {
+     "step": "playlist",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": null,
+     "ttfb": null,
+     "total": 15000,
+     "note": "Request timed out while waiting for the first response byte."
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": null,
+     "ttfb": null,
+     "total": 15001,
+     "note": "Request timed out while waiting for the first response byte."
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": 200,
+     "ttfb": 206,
+     "total": 572,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 200,
+     "ttfb": 233,
+     "total": 482,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "AZERTELECOM",
+     "code": 200,
+     "ttfb": 200,
+     "total": 337,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": null,
+     "ttfb": null,
+     "total": 15001,
+     "note": "Request timed out while waiting for the first response byte."
+    },
+    {
+     "step": "playlist",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 200,
+     "ttfb": 7711,
+     "total": 7972,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "AZERTELECOM",
+     "code": 200,
+     "ttfb": 702,
+     "total": 840,
+     "note": null
+    },
+    {
+     "step": "segment",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": 404,
+     "ttfb": 1434,
+     "total": 1770,
+     "note": null
+    },
+    {
+     "step": "segment",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 404,
+     "ttfb": 374,
+     "total": 636,
+     "note": null
+    },
+    {
+     "step": "segment",
+     "city": "Baku",
+     "network": "AZERTELECOM",
+     "code": 404,
+     "ttfb": 322,
+     "total": 464,
+     "note": null
+    }
+   ]
+  },
+  {
+   "channel": "NOW TV",
+   "link": "turknet 720p",
+   "url": "https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv_720p.m3u8",
+   "watch": {
+    "opened": false,
+    "freezes": 0,
+    "frozen_s": 0.0,
+    "errors": 0,
+    "segments": 0,
+    "video_s": 0.0,
+    "missed": 0,
+    "error": "TimeoutError: The read operation timed out"
+   },
+   "az": [
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": 200,
+     "ttfb": 216,
+     "total": 584,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 200,
+     "ttfb": 697,
+     "total": 942,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "JEZA CLOUD",
+     "code": null,
+     "ttfb": null,
+     "total": 15000,
+     "note": "Request timed out while waiting for the first response byte."
+    },
+    {
+     "step": "segment",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": 404,
+     "ttfb": 347,
+     "total": 533,
+     "note": null
+    },
+    {
+     "step": "segment",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 404,
+     "ttfb": 582,
+     "total": 833,
+     "note": null
+    },
+    {
+     "step": "segment",
+     "city": "Baku",
+     "network": "JEZA CLOUD",
+     "code": 404,
+     "ttfb": 318,
+     "total": 523,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": 200,
+     "ttfb": 6753,
+     "total": 7013,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": null,
+     "ttfb": null,
+     "total": 15000,
+     "note": "Request timed out while waiting for the first response byte."
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": null,
+     "ttfb": null,
+     "total": 15001,
+     "note": "Request timed out while waiting for the first response byte."
+    },
+    {
+     "step": "segment",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": 404,
+     "ttfb": 316,
+     "total": 663,
+     "note": null
+    },
+    {
+     "step": "segment",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 404,
+     "ttfb": 347,
+     "total": 616,
+     "note": null
+    },
+    {
+     "step": "segment",
+     "city": "Baku",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 404,
+     "ttfb": 117,
+     "total": 473,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": 200,
+     "ttfb": 9678,
+     "total": 9860,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": null,
+     "ttfb": null,
+     "total": 15001,
+     "note": "Request timed out while waiting for the first response byte."
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "AZERTELECOM",
+     "code": 200,
+     "ttfb": 6704,
+     "total": 6910,
+     "note": null
+    },
+    {
+     "step": "segment",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": 404,
+     "ttfb": 64,
+     "total": 291,
+     "note": null
+    },
+    {
+     "step": "segment",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 404,
+     "ttfb": 362,
+     "total": 603,
+     "note": null
+    },
+    {
+     "step": "segment",
+     "city": "Baku",
+     "network": "AZERTELECOM",
+     "code": 404,
+     "ttfb": 313,
+     "total": 449,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": null,
+     "ttfb": null,
+     "total": 14999,
+     "note": "Request timed out while waiting for the first response byte."
+    },
+    {
+     "step": "playlist",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": null,
+     "ttfb": null,
+     "total": 15000,
+     "note": "Request timed out while waiting for the first response byte."
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "Delta Telecom",
+     "code": null,
+     "ttfb": null,
+     "total": 15000,
+     "note": "Request timed out while waiting for the first response byte."
+    }
+   ]
+  },
+  {
+   "channel": "NOW TV",
+   "link": "turknet 480p",
+   "url": "https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv_480p.m3u8",
+   "watch": {
+    "opened": true,
+    "freezes": 3,
+    "frozen_s": 28.6,
+    "errors": 18,
+    "segments": 60,
+    "video_s": 600.0,
+    "missed": 0,
+    "error": "TimeoutError: The read operation timed out",
+    "mbps": 0.8,
+    "load_ratio": 0.13
+   },
+   "az": [
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": 200,
+     "ttfb": 11223,
+     "total": 11436,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": null,
+     "ttfb": null,
+     "total": 15000,
+     "note": "Request timed out while waiting for the first response byte."
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "AZERTELECOM",
+     "code": 200,
+     "ttfb": 3206,
+     "total": 3342,
+     "note": null
+    },
+    {
+     "step": "segment",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": 404,
+     "ttfb": 588,
+     "total": 862,
+     "note": null
+    },
+    {
+     "step": "segment",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 404,
+     "ttfb": 580,
+     "total": 826,
+     "note": null
+    },
+    {
+     "step": "segment",
+     "city": "Baku",
+     "network": "AZERTELECOM",
+     "code": 404,
+     "ttfb": 317,
+     "total": 466,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": 200,
+     "ttfb": 10719,
+     "total": 11068,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": null,
+     "ttfb": null,
+     "total": 15000,
+     "note": "Request timed out while waiting for the first response byte."
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": null,
+     "ttfb": null,
+     "total": 15000,
+     "note": "Request timed out while waiting for the first response byte."
+    },
+    {
+     "step": "segment",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": 404,
+     "ttfb": 86,
+     "total": 396,
+     "note": null
+    },
+    {
+     "step": "segment",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 404,
+     "ttfb": 361,
+     "total": 605,
+     "note": null
+    },
+    {
+     "step": "segment",
+     "city": "Baku",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 404,
+     "ttfb": 114,
+     "total": 460,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": null,
+     "ttfb": null,
+     "total": 14999,
+     "note": "Request timed out while waiting for the first response byte."
+    },
+    {
+     "step": "playlist",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": null,
+     "ttfb": null,
+     "total": 15000,
+     "note": "Request timed out while waiting for the first response byte."
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "Delta Telecom",
+     "code": 200,
+     "ttfb": 5247,
+     "total": 5570,
+     "note": null
+    },
+    {
+     "step": "segment",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": 404,
+     "ttfb": 481,
+     "total": 830,
+     "note": null
+    },
+    {
+     "step": "segment",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 404,
+     "ttfb": 89,
+     "total": 358,
+     "note": null
+    },
+    {
+     "step": "segment",
+     "city": "Baku",
+     "network": "Delta Telecom",
+     "code": 404,
+     "ttfb": 317,
+     "total": 505,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": 200,
+     "ttfb": 5759,
+     "total": 6059,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": null,
+     "ttfb": null,
+     "total": 14999,
+     "note": "Request timed out while waiting for the first response byte."
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "Delta Telecom",
+     "code": 200,
+     "ttfb": 7719,
+     "total": 7896,
+     "note": null
+    },
+    {
+     "step": "segment",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": 404,
+     "ttfb": 89,
+     "total": 408,
+     "note": null
+    },
+    {
+     "step": "segment",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 404,
+     "ttfb": 350,
+     "total": 599,
+     "note": null
+    },
+    {
+     "step": "segment",
+     "city": "Baku",
+     "network": "Delta Telecom",
+     "code": 404,
+     "ttfb": 353,
+     "total": 614,
+     "note": null
+    }
+   ]
+  },
+  {
+   "channel": "Show TV",
+   "link": "turknet auto",
+   "url": "https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showtv/showtv.m3u8",
+   "watch": {
+    "opened": true,
+    "freezes": 2,
+    "frozen_s": 18.7,
+    "errors": 18,
+    "segments": 58,
+    "video_s": 580.0,
+    "missed": 0,
+    "error": "TimeoutError: The read operation timed out",
+    "mbps": 2.3,
+    "load_ratio": 0.19
+   },
+   "az": [
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": 200,
+     "ttfb": 285,
+     "total": 477,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 200,
+     "ttfb": 702,
+     "total": 1004,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 200,
+     "ttfb": 223,
+     "total": 630,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": null,
+     "ttfb": null,
+     "total": 15000,
+     "note": "Request timed out while waiting for the first response byte."
+    },
+    {
+     "step": "playlist",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 200,
+     "ttfb": 8237,
+     "total": 8482,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": null,
+     "ttfb": null,
+     "total": 15000,
+     "note": "Request timed out while waiting for the first response byte."
+    },
+    {
+     "step": "segment",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": 404,
+     "ttfb": 584,
+     "total": 866,
+     "note": null
+    },
+    {
+     "step": "segment",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 404,
+     "ttfb": 347,
+     "total": 587,
+     "note": null
+    },
+    {
+     "step": "segment",
+     "city": "Baku",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 404,
+     "ttfb": 414,
+     "total": 827,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": 200,
+     "ttfb": 741,
+     "total": 1017,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 200,
+     "ttfb": 1238,
+     "total": 1523,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "Delta Telecom",
+     "code": 200,
+     "ttfb": 317,
+     "total": 571,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": 200,
+     "ttfb": 1739,
+     "total": 3007,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 200,
+     "ttfb": 13237,
+     "total": 13483,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "Delta Telecom",
+     "code": null,
+     "ttfb": null,
+     "total": 15001,
+     "note": "Request timed out while waiting for the first response byte."
+    },
+    {
+     "step": "segment",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": 404,
+     "ttfb": 82,
+     "total": 347,
+     "note": null
+    },
+    {
+     "step": "segment",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 404,
+     "ttfb": 350,
+     "total": 596,
+     "note": null
+    },
+    {
+     "step": "segment",
+     "city": "Baku",
+     "network": "Delta Telecom",
+     "code": 404,
+     "ttfb": 82,
+     "total": 329,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": 200,
+     "ttfb": 194,
+     "total": 490,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 200,
+     "ttfb": 345,
+     "total": 673,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 200,
+     "ttfb": 769,
+     "total": 1153,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": 200,
+     "ttfb": 13724,
+     "total": 13963,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 200,
+     "ttfb": 267,
+     "total": 531,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": null,
+     "ttfb": null,
+     "total": 15000,
+     "note": "Request timed out while waiting for the first response byte."
+    },
+    {
+     "step": "segment",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": 404,
+     "ttfb": 90,
+     "total": 373,
+     "note": null
+    },
+    {
+     "step": "segment",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 404,
+     "ttfb": 355,
+     "total": 602,
+     "note": null
+    },
+    {
+     "step": "segment",
+     "city": "Baku",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 404,
+     "ttfb": 376,
+     "total": 754,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": 200,
+     "ttfb": 1225,
+     "total": 1522,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 200,
+     "ttfb": 234,
+     "total": 483,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "JEZA CLOUD",
+     "code": 200,
+     "ttfb": 208,
+     "total": 417,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": null,
+     "ttfb": null,
+     "total": 15001,
+     "note": "Request timed out while waiting for the first response byte."
+    },
+    {
+     "step": "playlist",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": null,
+     "ttfb": null,
+     "total": 15000,
+     "note": "Request timed out while waiting for the first response byte."
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "JEZA CLOUD",
+     "code": null,
+     "ttfb": null,
+     "total": 15001,
+     "note": "Request timed out while waiting for the first response byte."
+    }
+   ]
+  },
+  {
+   "channel": "Show TV",
+   "link": "daion",
+   "url": "https://ciner.daioncdn.net/showtv/showtv.m3u8?app=showtv_web",
+   "watch": {
+    "opened": true,
+    "freezes": 0,
+    "frozen_s": 0.0,
+    "errors": 0,
+    "segments": 62,
+    "video_s": 620.0,
+    "missed": 0,
+    "mbps": 2.3,
+    "load_ratio": 0.11
+   },
+   "az": [
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": 200,
+     "ttfb": 130,
+     "total": 310,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 200,
+     "ttfb": 89,
+     "total": 234,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "Delta Telecom",
+     "code": 200,
+     "ttfb": 102,
+     "total": 346,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": 200,
+     "ttfb": 207,
+     "total": 355,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 200,
+     "ttfb": 78,
+     "total": 222,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "Delta Telecom",
+     "code": 200,
+     "ttfb": 109,
+     "total": 279,
+     "note": null
+    },
+    {
+     "step": "segment",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": 200,
+     "ttfb": 105,
+     "total": 278,
+     "note": null
+    },
+    {
+     "step": "segment",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 200,
+     "ttfb": 85,
+     "total": 259,
+     "note": null
+    },
+    {
+     "step": "segment",
+     "city": "Baku",
+     "network": "Delta Telecom",
+     "code": 200,
+     "ttfb": 131,
+     "total": 422,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": 200,
+     "ttfb": 117,
+     "total": 543,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 200,
+     "ttfb": 78,
+     "total": 239,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "AZERTELECOM",
+     "code": 200,
+     "ttfb": 91,
+     "total": 311,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": 200,
+     "ttfb": 141,
+     "total": 338,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 200,
+     "ttfb": 84,
+     "total": 244,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "AZERTELECOM",
+     "code": 200,
+     "ttfb": 216,
+     "total": 318,
+     "note": null
+    },
+    {
+     "step": "segment",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": 200,
+     "ttfb": 117,
+     "total": 391,
+     "note": null
+    },
+    {
+     "step": "segment",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 200,
+     "ttfb": 77,
+     "total": 254,
+     "note": null
+    },
+    {
+     "step": "segment",
+     "city": "Baku",
+     "network": "AZERTELECOM",
+     "code": 200,
+     "ttfb": 99,
+     "total": 320,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": 200,
+     "ttfb": 150,
+     "total": 361,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 200,
+     "ttfb": 143,
+     "total": 341,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 200,
+     "ttfb": 166,
+     "total": 463,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": 200,
+     "ttfb": 260,
+     "total": 1887,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 200,
+     "ttfb": 208,
+     "total": 328,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 200,
+     "ttfb": 263,
+     "total": 509,
+     "note": null
+    },
+    {
+     "step": "segment",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": 200,
+     "ttfb": 106,
+     "total": 286,
+     "note": null
+    },
+    {
+     "step": "segment",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 200,
+     "ttfb": 91,
+     "total": 287,
+     "note": null
+    },
+    {
+     "step": "segment",
+     "city": "Baku",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 200,
+     "ttfb": 92,
+     "total": 288,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": 200,
+     "ttfb": 116,
+     "total": 563,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 200,
+     "ttfb": 305,
+     "total": 412,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 200,
+     "ttfb": 145,
+     "total": 394,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": 200,
+     "ttfb": 96,
+     "total": 574,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 200,
+     "ttfb": 202,
+     "total": 312,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 200,
+     "ttfb": 234,
+     "total": 401,
+     "note": null
+    },
+    {
+     "step": "segment",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": 200,
+     "ttfb": 97,
+     "total": 345,
+     "note": null
+    },
+    {
+     "step": "segment",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 200,
+     "ttfb": 103,
+     "total": 314,
+     "note": null
+    },
+    {
+     "step": "segment",
+     "city": "Baku",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 200,
+     "ttfb": 71,
+     "total": 279,
+     "note": null
+    }
+   ]
+  },
+  {
+   "channel": "Show TV",
+   "link": "izone",
+   "url": "http://flussonic.izone.az:80/showtv/index.m3u8",
+   "watch": {
+    "opened": false,
+    "freezes": 0,
+    "frozen_s": 0.0,
+    "errors": 0,
+    "segments": 0,
+    "video_s": 0.0,
+    "missed": 0,
+    "error": "URLError: <urlopen error timed out>"
+   },
+   "az": [
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": null,
+     "ttfb": null,
+     "total": 15000,
+     "note": "Request timed out while establishing the TCP connection."
+    },
+    {
+     "step": "playlist",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": null,
+     "ttfb": null,
+     "total": 15002,
+     "note": "Request timed out while establishing the TCP connection."
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "JEZA CLOUD",
+     "code": 404,
+     "ttfb": 2,
+     "total": 46,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": null,
+     "ttfb": null,
+     "total": 15003,
+     "note": "Request timed out while establishing the TCP connection."
+    },
+    {
+     "step": "playlist",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": null,
+     "ttfb": null,
+     "total": 15001,
+     "note": "Request timed out while establishing the TCP connection."
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 404,
+     "ttfb": 5,
+     "total": 52,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": null,
+     "ttfb": null,
+     "total": 15002,
+     "note": "Request timed out while establishing the TCP connection."
+    },
+    {
+     "step": "playlist",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": null,
+     "ttfb": null,
+     "total": 15002,
+     "note": "Request timed out while establishing the TCP connection."
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "Delta Telecom",
+     "code": 404,
+     "ttfb": 3,
+     "total": 6,
+     "note": null
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "G-Core Labs",
+     "code": null,
+     "ttfb": null,
+     "total": 14999,
+     "note": "Request timed out while establishing the TCP connection."
+    },
+    {
+     "step": "playlist",
+     "city": "Yevlakh",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": null,
+     "ttfb": null,
+     "total": 15000,
+     "note": "Request timed out while establishing the TCP connection."
+    },
+    {
+     "step": "playlist",
+     "city": "Baku",
+     "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+     "code": 404,
+     "ttfb": 3,
+     "total": 43,
+     "note": null
+    }
+   ]
+  }
+ ],
+ "ping": {
+  "ciner.daioncdn.net": [
+   {
+    "network": "G-Core Labs",
+    "loss": 0,
+    "avg": 86.817,
+    "max": 97.389
+   },
+   {
+    "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+    "loss": 0,
+    "avg": 66.553,
+    "max": 66.648
+   },
+   {
+    "network": "Delta Telecom",
+    "loss": 0,
+    "avg": 94.787,
+    "max": 98.457
+   },
+   {
+    "network": "AZERTELECOM",
+    "loss": 0,
+    "avg": 68.954,
+    "max": 69.276
+   },
+   {
+    "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+    "loss": 0,
+    "avg": 82.108,
+    "max": 94.64
+   }
+  ],
+  "flussonic.izone.az": [
+   {
+    "network": "G-Core Labs",
+    "loss": 0,
+    "avg": 40.25,
+    "max": 43.364
+   },
+   {
+    "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+    "loss": 0,
+    "avg": 4.679,
+    "max": 4.905
+   },
+   {
+    "network": "Delta Telecom",
+    "loss": 0,
+    "avg": 1.431,
+    "max": 1.778
+   },
+   {
+    "network": "AZERTELECOM",
+    "loss": 0,
+    "avg": 1.073,
+    "max": 1.343
+   },
+   {
+    "network": "JEZA CLOUD",
+    "loss": 0,
+    "avg": 0.595,
+    "max": 1.327
+   }
+  ],
+  "rmtftbjlne.turknet.ercdn.net": [
+   {
+    "network": "G-Core Labs",
+    "loss": 0,
+    "avg": 86.98,
+    "max": 96.282
+   },
+   {
+    "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+    "loss": 0,
+    "avg": 79.321,
+    "max": 79.393
+   },
+   {
+    "network": "Delta Telecom",
+    "loss": 0,
+    "avg": 82.982,
+    "max": 83.485
+   },
+   {
+    "network": "AZERTELECOM",
+    "loss": 0,
+    "avg": 41.344,
+    "max": 41.695
+   },
+   {
+    "network": "JEZA CLOUD",
+    "loss": 0,
+    "avg": 49.782,
+    "max": 50.535
+   }
+  ],
+  "uycyyuuzyh.turknet.ercdn.net": [
+   {
+    "network": "G-Core Labs",
+    "loss": 0,
+    "avg": 89.774,
+    "max": 107.327
+   },
+   {
+    "network": "\"AZERONLINE LTD\" JOINT ENTERPRISE",
+    "loss": 0,
+    "avg": 79.38,
+    "max": 79.424
+   },
+   {
+    "network": "Delta Telecom",
+    "loss": 0,
+    "avg": 81.474,
+    "max": 82.071
+   },
+   {
+    "network": "AZERTELECOM",
+    "loss": 0,
+    "avg": 41.314,
+    "max": 41.544
+   },
+   {
+    "network": "JEZA CLOUD",
+    "loss": 0,
+    "avg": 49.762,
+    "max": 50.377
+   }
+  ]
+ }
+}
