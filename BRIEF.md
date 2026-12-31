@@ -41,7 +41,7 @@ The playlist repairs itself. A channel that does not open in Azerbaijan, or that
 | 6 | Open one Issue per channel when no working link is found, close it when the channel works again | in progress | First real run started |
 | 7 | Schedule every 6 hours. GitHub stops schedules after 60 days without repo activity, so write a small status file once a month | done | Every 6 hours: 04:17, 10:17, 16:17, 22:17 in Baku. `status.json` changes at least once a month |
 | 8 | Test on a copy of the playlist: put in a dead link and a freezing link, and check that both are replaced | done | Dead link of AzTV: found and replaced. Freezing: found 3 of 3 times on NOW TV, no better link exists. Old link of Show TV did not freeze in its first 5 minutes, so rare freezes are found only in some runs |
-| 9 | Film channels: find free, openly broadcast ones, run the same test, propose the list. Added only after approval | in progress | Search started |
+| 9 | Film channels: find free, openly broadcast ones, run the same test, propose the list. Added only after approval | in progress | Proposed 2026-12-31, not approved yet: A2, 360, TV4, CNBC-e, Смотрим 100% Сериал (8 minute test, no freezing). TV8 and Kanal 7 open in Azerbaijan but not from GitHub, to be checked on the TV. Not usable: TRT 2, FX, teve2, Cine 1, Kino 24, Antenna channels |
 | 10 | Weekly Claude scheduled task: for channels in open Issues or in the open items below, search the web for a new link and add it to `BACKUP-LINKS.md`, section "Candidates". It never changes `evtv.m3u`. The normal check must test these candidates | in progress | Created 2026-12-31 as "evtv: weekly link search", every Saturday 10:39 Baku time. First run 2027-01-02, result to be checked |
 | 11 | Documentation updated: README, docs/RUNBOOK.md, CHANGELOG | done | README, docs/RUNBOOK.md, CHANGELOG |
 
@@ -57,6 +57,9 @@ The playlist repairs itself. A channel that does not open in Azerbaijan, or that
 
 ## Open items
 
+- First real run started 2026-12-31 at 23:43 in Baku. Its result and the first Issues are to be checked.
+- Links of the proposed film channels: A2 `https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/a2tv/a2tv.m3u8`, 360 `https://360tv-live.lg.mncdn.com/tv360_turkmedya/live.m3u8`, TV4 `https://tv4-live.lg.mncdn.com/tv4_turkmedya/live.m3u8`, CNBC-e `https://hnpsechtsc.turknet.ercdn.net/xpnvudnlsv/cnbc-e/cnbc-e.m3u8`, Смотрим 100% Сериал `https://stream.smotrim.ru/hls3/fasttv10/playlist_1.m3u8`, TV8 `https://tv8.daioncdn.net/tv8/tv8.m3u8?app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3`, Kanal 7 `https://kanal7-live.daioncdn.net/kanal7/kanal7.m3u8`.
+- Old test branches `test/check`, `test/stream-check`, `test/film` can be deleted by the owner.
 - NOW TV has no better link yet.
 - Freezing caused by the TV box or its Wi-Fi cannot be seen by this system.
 - The common project files (STATUS, DECISIONS, KNOWLEDGE, AGENTS, hooks) are not installed here. This repo is public, so this waits for a decision.
