@@ -1,0 +1,329 @@
+{
+ "month": "2026-12",
+ "channels": {
+  "AzTV": {
+   "url": "https://operativmm.az/tvs/az/stream9/index.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  },
+  "İctimai TV": {
+   "url": "https://operativmm.az/tvs/ictimai/stream6/index.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": "freezes"
+  },
+  "ATV Azərbaycan": {
+   "url": "https://lives.atv.az:5443/ATV_TV_STREAM/streams/atvcanli.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": "freezes"
+  },
+  "Xəzər TV": {
+   "url": "https://operativmm.az/tvs/xezer/stream/index.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  },
+  "Space TV": {
+   "url": "https://operativmm.az/tvs/space/stream8/index.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  },
+  "ARB": {
+   "url": "https://operativmm.az/tvs/arb/stream5/index.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  },
+  "Real TV": {
+   "url": "https://operativmm.az/tvs/realtv/stream2/index.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  },
+  "İdman TV": {
+   "url": "https://operativmm.az/tvs/idman/stream4/index.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  },
+  "CBC Sport": {
+   "url": "https://cbcsports-live.lg.mncdn.com/cbcsports_live/cbcsports/playlist.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": false,
+   "problem": null
+  },
+  "Mədəniyyət TV": {
+   "url": "http://flussonic.izone.az:80/medeniyyet/index.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": false,
+   "problem": null
+  },
+  "ARB 24": {
+   "url": "https://operativmm.az/tvs/arb24/stream/index.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  },
+  "ARB Günəş": {
+   "url": "http://flussonic.izone.az:80/arbgunesh/index.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": false,
+   "problem": null
+  },
+  "CBC": {
+   "url": "http://flussonic.izone.az:80/cbc/index.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": false,
+   "problem": null
+  },
+  "Baku TV": {
+   "url": "https://rtmp.baku.tv/hls/bakutv.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  },
+  "Dünya TV": {
+   "url": "https://stream.dunyatv.az/live/dunyatv.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  },
+  "Kanal S": {
+   "url": "https://lives.atv.az:5443/KANAL-S/streams/kanals.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": "freezes"
+  },
+  "APA TV": {
+   "url": "http://stream.apa.tv/apastream/index.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": "freezes"
+  },
+  "Kəpəz TV": {
+   "url": "http://85.132.78.122:8050/hls/stream/index.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": "freezes"
+  },
+  "MTV Azərbaycan": {
+   "url": "http://flussonic.izone.az:80/muztvaz/index.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": false,
+   "problem": null
+  },
+  "Show Plus TV": {
+   "url": "https://rtmp.showplus.tv/hls/myshow.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  },
+  "Biznes TV": {
+   "url": "https://biznestv.az/hls/live.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  },
+  "TRT 1": {
+   "url": "https://tv-trt1.medya.trt.com.tr/master.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  },
+  "Kanal D": {
+   "url": "https://demiroren.daioncdn.net/kanald/kanald.m3u8?app=kanald_web&ce=3",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  },
+  "Show TV": {
+   "url": "https://ciner.daioncdn.net/showtv/showtv.m3u8?app=showtv_web",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  },
+  "Star TV": {
+   "url": "https://dogus.daioncdn.net/startv/startv.m3u8?app=startv_web",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  },
+  "NOW TV": {
+   "url": "https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  },
+  "Beyaz TV": {
+   "url": "https://beyaztv-live.daioncdn.net/beyaztv/beyaztv.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  },
+  "TRT Haber": {
+   "url": "https://tv-trthaber.medya.trt.com.tr/master.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  },
+  "NTV Türkiye": {
+   "url": "https://dogus.daioncdn.net/ntv/ntv.m3u8?app=ntv_web",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  },
+  "A Haber": {
+   "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/ahaber/ahaber.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  },
+  "Minika Çocuk": {
+   "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/minikago_cocuk/minikago_cocuk.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  },
+  "TRT Avaz": {
+   "url": "https://tv-trtavaz.medya.trt.com.tr/master.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  },
+  "TRT Türk": {
+   "url": "https://tv-trtturk.medya.trt.com.tr/master.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  },
+  "Euro D": {
+   "url": "https://live.duhnet.tv/S2/HLS_LIVE/eurodnp/playlist.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  },
+  "Habertürk": {
+   "url": "https://tv.ensonhaber.com/haberturk/haberturk.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  },
+  "TRT Belgesel": {
+   "url": "http://flussonic.izone.az:80/trtbelgesel/index.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": false,
+   "problem": null
+  },
+  "TRT Çocuk": {
+   "url": "https://tv-trtcocuk.medya.trt.com.tr/master_720.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  },
+  "TRT Müzik": {
+   "url": "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  },
+  "Kral Pop TV": {
+   "url": "https://dogus.daioncdn.net/kralpoptv/kralpoptv.m3u8?app=kralpoptv_web",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  },
+  "Power Türk": {
+   "url": "https://livetv.powerapp.com.tr/powerturkTV/powerturkhd.smil/playlist.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  },
+  "Dream Türk": {
+   "url": "https://live.duhnet.tv/S2/HLS_LIVE/dreamturknp/playlist.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  },
+  "Power Türk Akustik": {
+   "url": "https://livetv.powerapp.com.tr/pturkakustik/akustik.smil/playlist.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  },
+  "Power Türk Slow": {
+   "url": "https://livetv.powerapp.com.tr/pturkslow/slow.smil/playlist.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  },
+  "Power Türk Taptaze": {
+   "url": "https://livetv.powerapp.com.tr/pturktaptaze/taptaze.smil/playlist.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  },
+  "Number 1 Aşk": {
+   "url": "https://b01c02nl.mediatriple.net/videoonlylive/mtkgeuihrlfwlive/u_stream_5c9e18f9cea15_1/playlist.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  },
+  "Number 1 TV": {
+   "url": "https://b01c02nl.mediatriple.net/videoonlylive/mtkgeuihrlfwlive/broadcast_5c9e17cd59e8b.smil/playlist.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  },
+  "Power TV": {
+   "url": "https://livetv.powerapp.com.tr/powerTV/powerhd.smil/playlist.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  },
+  "Россия 1": {
+   "url": "https://live.smotrim.ru/vgtrk/0/russia1-hd/index.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  },
+  "НТВ": {
+   "url": "https://cdn-dvr.ntv.ru/ntv0_hd/index.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": "freezes"
+  },
+  "Россия 24": {
+   "url": "https://live.smotrim.ru/vgtrk/0/russia24-hd/index.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  },
+  "Россия К (Культура)": {
+   "url": "https://live.smotrim.ru/vgtrk/0/kultura-hd/index.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  },
+  "ТВ Центр": {
+   "url": "https://tvc-hls.cdnvideo.ru/tvc-res/smil:vd9221_2.smil/playlist.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  },
+  "Звезда": {
+   "url": "https://tvchannelstream1.tvzvezda.ru/cdn/tvzvezda/playlist.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  },
+  "Смотрим 100% Детское": {
+   "url": "https://stream.smotrim.ru/hls2/fasttv05/playlist_3.m3u8",
+   "opens_in_az": true,
+   "opens_abroad": true,
+   "problem": null
+  }
+ }
+}
