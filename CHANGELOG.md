@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31, group renamed
+
+- Group "Favorilər" is now "Əsas kanallar", so it is not confused with the built-in Favourites list of the app. Channels and order did not change.
+- Verified: file format and number of channels.
+- Roll back: restore the previous version of `evtv.m3u` from the file history.
+
 ## 2026-12-31, favourites
 
 - New first group "Favorilər" with 18 popular channels. The same channels stay in their country groups.

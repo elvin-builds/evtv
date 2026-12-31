@@ -1,39 +1,39 @@
 #EXTM3U x-tvg-url="https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz" url-tvg="https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz"
-#EXTINF:-1 tvg-chno="1" tvg-id="AZ.TV.1.tr" tvg-name="AzTV" tvg-logo="https://i.imgur.com/snBMMeH.png" group-title="Favorilər",AzTV
+#EXTINF:-1 tvg-chno="1" tvg-id="AZ.TV.1.tr" tvg-name="AzTV" tvg-logo="https://i.imgur.com/snBMMeH.png" group-title="Əsas kanallar",AzTV
 https://operativmm.az/tvs/az/stream9/index.m3u8#fav
-#EXTINF:-1 tvg-chno="2" tvg-id="" tvg-name="İctimai TV" tvg-logo="https://i.imgur.com/HzY4VMo.png" group-title="Favorilər",İctimai TV
+#EXTINF:-1 tvg-chno="2" tvg-id="" tvg-name="İctimai TV" tvg-logo="https://i.imgur.com/HzY4VMo.png" group-title="Əsas kanallar",İctimai TV
 https://operativmm.az/tvs/ictimai/stream6/index.m3u8#fav
-#EXTINF:-1 tvg-chno="3" tvg-id="" tvg-name="ATV Azərbaycan" tvg-logo="https://i.imgur.com/rDYSoRL.png" group-title="Favorilər",ATV Azərbaycan
+#EXTINF:-1 tvg-chno="3" tvg-id="" tvg-name="ATV Azərbaycan" tvg-logo="https://i.imgur.com/rDYSoRL.png" group-title="Əsas kanallar",ATV Azərbaycan
 https://lives.atv.az:5443/ATV_TV_STREAM/streams/atvcanli.m3u8#fav
-#EXTINF:-1 tvg-chno="4" tvg-id="" tvg-name="Xəzər TV" tvg-logo="https://yoda.az/logos/xazar.png" group-title="Favorilər",Xəzər TV
+#EXTINF:-1 tvg-chno="4" tvg-id="" tvg-name="Xəzər TV" tvg-logo="https://yoda.az/logos/xazar.png" group-title="Əsas kanallar",Xəzər TV
 https://operativmm.az/tvs/xezer/stream/index.m3u8#fav
-#EXTINF:-1 tvg-chno="5" tvg-id="" tvg-name="Space TV" tvg-logo="https://i.imgur.com/ufvVQJH.png" group-title="Favorilər",Space TV
+#EXTINF:-1 tvg-chno="5" tvg-id="" tvg-name="Space TV" tvg-logo="https://i.imgur.com/ufvVQJH.png" group-title="Əsas kanallar",Space TV
 https://operativmm.az/tvs/space/stream8/index.m3u8#fav
-#EXTINF:-1 tvg-chno="6" tvg-id="" tvg-name="ARB" tvg-logo="https://i.imgur.com/E97M2OL.png" group-title="Favorilər",ARB
+#EXTINF:-1 tvg-chno="6" tvg-id="" tvg-name="ARB" tvg-logo="https://i.imgur.com/E97M2OL.png" group-title="Əsas kanallar",ARB
 https://operativmm.az/tvs/arb/stream5/index.m3u8#fav
-#EXTINF:-1 tvg-chno="7" tvg-id="" tvg-name="Real TV" tvg-logo="https://i.imgur.com/e2KFL0R.png" group-title="Favorilər",Real TV
+#EXTINF:-1 tvg-chno="7" tvg-id="" tvg-name="Real TV" tvg-logo="https://i.imgur.com/e2KFL0R.png" group-title="Əsas kanallar",Real TV
 https://operativmm.az/tvs/realtv/stream2/index.m3u8#fav
-#EXTINF:-1 tvg-chno="8" tvg-id="" tvg-name="İdman TV" tvg-logo="https://i.imgur.com/fM9FOrZ.png" group-title="Favorilər",İdman TV
+#EXTINF:-1 tvg-chno="8" tvg-id="" tvg-name="İdman TV" tvg-logo="https://i.imgur.com/fM9FOrZ.png" group-title="Əsas kanallar",İdman TV
 https://operativmm.az/tvs/idman/stream4/index.m3u8#fav
-#EXTINF:-1 tvg-chno="9" tvg-id="" tvg-name="CBC Sport" tvg-logo="https://i.imgur.com/3mEdjuq.png" group-title="Favorilər",CBC Sport
+#EXTINF:-1 tvg-chno="9" tvg-id="" tvg-name="CBC Sport" tvg-logo="https://i.imgur.com/3mEdjuq.png" group-title="Əsas kanallar",CBC Sport
 https://cbcsports-live.lg.mncdn.com/cbcsports_live/cbcsports/playlist.m3u8#fav
-#EXTINF:-1 tvg-chno="10" tvg-id="TRT.1.HD.tr" tvg-name="TRT 1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/TRT_1_logo_%282021-%29.svg/960px-TRT_1_logo_%282021-%29.svg.png" group-title="Favorilər",TRT 1
+#EXTINF:-1 tvg-chno="10" tvg-id="TRT.1.HD.tr" tvg-name="TRT 1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/TRT_1_logo_%282021-%29.svg/960px-TRT_1_logo_%282021-%29.svg.png" group-title="Əsas kanallar",TRT 1
 https://tv-trt1.medya.trt.com.tr/master.m3u8#fav
-#EXTINF:-1 tvg-chno="11" tvg-id="KANAL.D.HD.tr" tvg-name="Kanal D" tvg-logo="https://i.imgur.com/9o1atM6.png" group-title="Favorilər",Kanal D
+#EXTINF:-1 tvg-chno="11" tvg-id="KANAL.D.HD.tr" tvg-name="Kanal D" tvg-logo="https://i.imgur.com/9o1atM6.png" group-title="Əsas kanallar",Kanal D
 https://demiroren.daioncdn.net/kanald/kanald.m3u8?app=kanald_web&ce=3#fav
-#EXTINF:-1 tvg-chno="12" tvg-id="SHOW.TV.HD.tr" tvg-name="Show TV" tvg-logo="https://i.imgur.com/1l7SCCu.png" group-title="Favorilər",Show TV
+#EXTINF:-1 tvg-chno="12" tvg-id="SHOW.TV.HD.tr" tvg-name="Show TV" tvg-logo="https://i.imgur.com/1l7SCCu.png" group-title="Əsas kanallar",Show TV
 https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showtv/showtv.m3u8#fav
-#EXTINF:-1 tvg-chno="13" tvg-id="STAR.TV.HD.tr" tvg-name="Star TV" tvg-logo="https://i.imgur.com/9O3DHRB.png" group-title="Favorilər",Star TV
+#EXTINF:-1 tvg-chno="13" tvg-id="STAR.TV.HD.tr" tvg-name="Star TV" tvg-logo="https://i.imgur.com/9O3DHRB.png" group-title="Əsas kanallar",Star TV
 https://dogus.daioncdn.net/startv/startv.m3u8?app=startv_web#fav
-#EXTINF:-1 tvg-chno="14" tvg-id="FOX.HD.tr" tvg-name="NOW TV" tvg-logo="https://i.imgur.com/5EYjWK7.png" group-title="Favorilər",NOW TV
+#EXTINF:-1 tvg-chno="14" tvg-id="FOX.HD.tr" tvg-name="NOW TV" tvg-logo="https://i.imgur.com/5EYjWK7.png" group-title="Əsas kanallar",NOW TV
 https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv.m3u8#fav
-#EXTINF:-1 tvg-chno="15" tvg-id="" tvg-name="Kral Pop TV" tvg-logo="https://i.imgur.com/ch365lh.png" group-title="Favorilər",Kral Pop TV
+#EXTINF:-1 tvg-chno="15" tvg-id="" tvg-name="Kral Pop TV" tvg-logo="https://i.imgur.com/ch365lh.png" group-title="Əsas kanallar",Kral Pop TV
 https://dogus.daioncdn.net/kralpoptv/kralpoptv.m3u8?app=kralpoptv_web#fav
-#EXTINF:-1 tvg-chno="16" tvg-id="" tvg-name="Power Türk" tvg-logo="https://i.imgur.com/9OPoXQG.png" group-title="Favorilər",Power Türk
+#EXTINF:-1 tvg-chno="16" tvg-id="" tvg-name="Power Türk" tvg-logo="https://i.imgur.com/9OPoXQG.png" group-title="Əsas kanallar",Power Türk
 https://livetv.powerapp.com.tr/powerturkTV/powerturkhd.smil/playlist.m3u8#fav
-#EXTINF:-1 tvg-chno="17" tvg-id="" tvg-name="Россия 1" tvg-logo="https://i.imgur.com/Osd2JHL.png" group-title="Favorilər",Россия 1
+#EXTINF:-1 tvg-chno="17" tvg-id="" tvg-name="Россия 1" tvg-logo="https://i.imgur.com/Osd2JHL.png" group-title="Əsas kanallar",Россия 1
 https://live.smotrim.ru/vgtrk/0/russia1-hd/index.m3u8#fav
-#EXTINF:-1 tvg-chno="18" tvg-id="" tvg-name="НТВ" tvg-logo="https://i.imgur.com/9r1BKzK.png" group-title="Favorilər",НТВ
+#EXTINF:-1 tvg-chno="18" tvg-id="" tvg-name="НТВ" tvg-logo="https://i.imgur.com/9r1BKzK.png" group-title="Əsas kanallar",НТВ
 https://cdn-dvr.ntv.ru/ntv0_hd/index.m3u8#fav
 #EXTINF:-1 tvg-chno="19" tvg-id="AZ.TV.1.tr" tvg-name="AzTV" tvg-logo="https://i.imgur.com/snBMMeH.png" group-title="Azərbaycan",AzTV
 https://operativmm.az/tvs/az/stream9/index.m3u8
