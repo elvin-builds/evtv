@@ -10,10 +10,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: all
-            args: ""
-          - name: repair
-            args: '--gap 1 --only "Show TV" "AzTV" "TRT 1" "NOW TV" --override "Show TV=https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showtv/showtv.m3u8" "AzTV=https://operativmm.az/tvs/no-such-channel/index.m3u8"'
+          - name: subset
+            args: '--gap 1 --minutes 5 --first 5 --only "Kəpəz TV" "APA TV" "Kanal S" "Mədəniyyət TV" "ARB Günəş" "CBC" "MTV Azərbaycan" "TRT Çocuk" "TRT Belgesel" "CBC Sport" "ТВ Центр" "NOW TV"'
     env:
       PYTHONUNBUFFERED: "1"
     steps:

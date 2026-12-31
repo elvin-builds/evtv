@@ -21,6 +21,7 @@ PROXIES = (".onrender.com", ".workers.dev", ".vercel.app", ".herokuapp.com")  # 
 MAX_BAD = 10          # more bad channels than this = the check itself is probably wrong, change nothing
 MAX_CANDIDATES = 5    # new links tested per channel
 START_BUFFER = 6.0    # seconds of video before the simulated player starts
+slots = threading.Semaphore(8)  # tests in Azerbaijan at the same time
 SECRET_KEYS = {"st", "e", "exp", "expires", "token", "tkn", "sig", "sign", "signature", "hash", "hdnts", "hdnea", "auth", "key",
                "username", "user", "password", "pass", "wmsauthsign", "md5", "s", "t"}
 
@@ -86,7 +87,16 @@ def watch(url, minutes):
             if last is not None and segs and segs[-1][0] < last:
                 last = None  # the server restarted its numbering
             for seq, dur, u in (segs[-3:] if last is None else [s for s in segs if s[0] > last]):
-                get(u, 30)
+                try:
+                    get(u, 30)
+                except Exception:
+                    try:
+                        get(u, 15)
+                    except Exception as e:  # skip a broken piece, like the TV app does
+                        res["error"] = f"{type(e).__name__}: {e}"[:100]
+                        last = seq
+                        drain()
+                        continue
                 drain()
                 last, buf, res["opened"] = seq, buf + dur, True
                 if not playing and buf >= START_BUFFER:
@@ -113,7 +123,7 @@ class Unknown(Exception):
 
 def globalping(url, where):
     p = urllib.parse.urlsplit(url)
-    req = {"method": "GET", "path": p.path or "/", "host": p.hostname}
+    req = {"method": "GET", "path": p.path or "/"}
     if p.query:
         req["query"] = p.query
     payload = {"type": "http", "target": p.hostname, "locations": where, "measurementOptions": {
@@ -131,7 +141,7 @@ def globalping(url, where):
             if d["status"] != "in-progress":
                 return d["results"]
     except urllib.error.HTTPError as e:
-        raise Unknown(f"{e.code} {e.read()[:120]!r}")
+        raise Unknown(f"{e.code} {e.read()[-160:]!r}")
     except Exception as e:
         raise Unknown(f"{type(e).__name__}: {e}"[:120])
     raise Unknown("no result in time")
@@ -226,12 +236,17 @@ def candidates(ch, cache={}):
 
 # ---------- decision ----------
 
+def froze(w):
+    """One short stop is normal; two stops, or 5 seconds in all, is a freezing link."""
+    return w["opened"] and (w["freezes"] >= 2 or w["frozen"] >= 5)
+
+
 def verdict(rounds, known_az):
     """rounds = [(az, watch), ...]. Returns None (fine or cannot tell), "does not open" or "freezes"."""
     az = [a for a, _ in rounds]
     if known_az and len(az) >= 3 and all(a is False for a in az):
         return "does not open"
-    if sum(w["opened"] and w["freezes"] > 0 for _, w in rounds) >= 2:
+    if sum(froze(w) for _, w in rounds) >= 2:
         return "freezes"
     return None
 
@@ -244,17 +259,18 @@ def check_all(chs, points, minutes, results):
         t.start()
         with slots:
             az, note = az_check(c["url"], points)
+            if az is False and points < 6:  # some servers open only from a part of the networks
+                az, note = az_check(c["url"], 6)
         t.join()
         results.setdefault(c["name"], []).append((az, box))
         print(f'{c["name"]}: Azerbaijan {az} ({note}), opened {box["opened"]}, freezes {box["freezes"]}, frozen {box["frozen"]} s {box.get("error", "")}', flush=True)
-    slots = threading.Semaphore(8)
     with ThreadPoolExecutor(len(chs) or 1) as pool:
         list(pool.map(one, chs))
 
 
 def suspect(res, known_az):
     az, w = res[-1]
-    return (az is False and known_az) or (w["opened"] and w["freezes"] > 0)
+    return (az is False and known_az) or (w["opened"] and w["freezes"] > 0)  # even one stop is worth a second look
 
 
 def pick(ch, reason, minutes):
@@ -263,15 +279,13 @@ def pick(ch, reason, minutes):
     print(f'{ch["name"]} {reason}; {len(cands)} new links to test')
     res = {}
     check_all([{"name": f'{ch["name"]} <- {u}', "url": u} for u, _ in cands], 6, minutes, res)
-    for need_watch in (True, False):
-        for u, src in cands:
-            az, w = res[f'{ch["name"]} <- {u}'][0]
-            if az and w["freezes"] == 0 and w["opened"] == need_watch:
-                # A link that only opens in Azerbaijan cannot be watched from here: good enough only
-                # from the own backup file and only if the old link is dead.
-                if need_watch or (reason == "does not open" and src == "BACKUP-LINKS.md"):
-                    return u, src
-    return None
+    ok = [(u, src, res[f'{ch["name"]} <- {u}'][0][1]) for u, src in cands if res[f'{ch["name"]} <- {u}'][0][0]]
+    best = [x for x in ok if x[2]["opened"] and x[2]["freezes"] == 0]
+    if reason == "does not open":
+        best += [x for x in ok if x[2]["opened"] and not froze(x[2])]
+        # Opens in Azerbaijan but cannot be watched from here: only from the own backup file.
+        best += [x for x in ok if not x[2]["opened"] and x[1] == "BACKUP-LINKS.md"]
+    return best[0][:2] if best else None
 
 
 # ---------- writing results ----------
@@ -347,9 +361,11 @@ def main():
         problems["Automatic check stopped: too many bad channels"] = f"{max(len(bad), len(reasons))} channels looked bad at once, so nothing was changed. The check itself or its network is probably the cause."
         print("too many bad channels, nothing changed:", reasons or [c["name"] for c in bad])
     else:
-        for c in bad:
-            if c["name"] in reasons:
-                new = pick(c, reasons[c["name"]], a.minutes)
+        broken = [c for c in bad if c["name"] in reasons]
+        if broken:
+            with ThreadPoolExecutor(len(broken)) as pool:
+                picks = list(pool.map(lambda c: pick(c, reasons[c["name"]], a.minutes), broken))
+            for c, new in zip(broken, picks):
                 if new:
                     changes.append((c["name"], c["url"], new[0], reasons[c["name"]], new[1]))
                 else:
