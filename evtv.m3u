@@ -103,53 +103,43 @@ https://tv-trtavaz.medya.trt.com.tr/master.m3u8
 https://tv-trtturk.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-chno="52" tvg-id="" tvg-name="Euro D" group-title="Türkiyə",Euro D
 https://live.duhnet.tv/S2/HLS_LIVE/eurodnp/playlist.m3u8
-#EXTINF:-1 tvg-chno="53" tvg-id="TRT.MÜZİK.tr" tvg-name="TRT Müzik" tvg-logo="https://i.imgur.com/JgUzRH8.png" group-title="Türkiyə",TRT Müzik
-https://tv-trtmuzik.medya.trt.com.tr/master.m3u8
-#EXTINF:-1 tvg-chno="54" tvg-id="" tvg-name="Kral Pop TV" tvg-logo="https://i.imgur.com/ch365lh.png" group-title="Türkiyə",Kral Pop TV
-https://dogus.daioncdn.net/kralpoptv/kralpoptv.m3u8?app=kralpoptv_web
-#EXTINF:-1 tvg-chno="55" tvg-id="" tvg-name="Power Türk" tvg-logo="https://i.imgur.com/9OPoXQG.png" group-title="Türkiyə",Power Türk
-https://livetv.powerapp.com.tr/powerturkTV/powerturkhd.smil/playlist.m3u8
-#EXTINF:-1 tvg-chno="56" tvg-id="" tvg-name="Dream Türk" tvg-logo="https://i.imgur.com/vJ8VaZi.png" group-title="Türkiyə",Dream Türk
-https://live.duhnet.tv/S2/HLS_LIVE/dreamturknp/playlist.m3u8
-#EXTINF:-1 tvg-chno="57" tvg-id="" tvg-name="Power Türk Akustik" tvg-logo="https://i.imgur.com/driabBO.png" group-title="Türkiyə",Power Türk Akustik
-https://livetv.powerapp.com.tr/pturkakustik/akustik.smil/playlist.m3u8
-#EXTINF:-1 tvg-chno="58" tvg-id="" tvg-name="Power Türk Slow" tvg-logo="https://i.imgur.com/tQSoQXW.png" group-title="Türkiyə",Power Türk Slow
-https://livetv.powerapp.com.tr/pturkslow/slow.smil/playlist.m3u8
-#EXTINF:-1 tvg-chno="59" tvg-id="" tvg-name="Power Türk Taptaze" tvg-logo="https://i.imgur.com/a5nW3HU.png" group-title="Türkiyə",Power Türk Taptaze
-https://livetv.powerapp.com.tr/pturktaptaze/taptaze.smil/playlist.m3u8
-#EXTINF:-1 tvg-chno="60" tvg-id="" tvg-name="Number 1 Aşk" tvg-logo="https://i.imgur.com/slwbux7.png" group-title="Türkiyə",Number 1 Aşk
-https://b01c02nl.mediatriple.net/videoonlylive/mtkgeuihrlfwlive/u_stream_5c9e18f9cea15_1/playlist.m3u8
-#EXTINF:-1 tvg-chno="61" tvg-id="" tvg-name="Number 1 TV" tvg-logo="https://i.imgur.com/02cDIBi.png" group-title="Türkiyə",Number 1 TV
-https://b01c02nl.mediatriple.net/videoonlylive/mtkgeuihrlfwlive/broadcast_5c9e17cd59e8b.smil/playlist.m3u8
-#EXTINF:-1 tvg-chno="62" tvg-id="" tvg-name="Power TV" tvg-logo="https://i.imgur.com/XSL1gd7.png" group-title="Türkiyə",Power TV
-https://livetv.powerapp.com.tr/powerTV/powerhd.smil/playlist.m3u8
-#EXTINF:-1 tvg-chno="63" tvg-id="" tvg-name="Россия 1" tvg-logo="https://i.imgur.com/Osd2JHL.png" group-title="Rusiya",Россия 1
-https://live.smotrim.ru/vgtrk/0/russia1-hd/index.m3u8
-#EXTINF:-1 tvg-chno="64" tvg-id="" tvg-name="НТВ" tvg-logo="https://i.imgur.com/9r1BKzK.png" group-title="Rusiya",НТВ
-https://cdn-dvr.ntv.ru/ntv0_hd/index.m3u8
-#EXTINF:-1 tvg-chno="65" tvg-id="RUSSIA.24.tr" tvg-name="Россия 24" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Rossiya-24_Logo.svg/960px-Rossiya-24_Logo.svg.png" group-title="Rusiya",Россия 24
-https://live.smotrim.ru/vgtrk/0/russia24-hd/index.m3u8
-#EXTINF:-1 tvg-chno="66" tvg-id="" tvg-name="Россия К (Культура)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Russia-Cultura.svg/960px-Russia-Cultura.svg.png" group-title="Rusiya",Россия К (Культура)
-https://live.smotrim.ru/vgtrk/0/kultura-hd/index.m3u8
-#EXTINF:-1 tvg-chno="67" tvg-id="" tvg-name="ТВ Центр" group-title="Rusiya",ТВ Центр
-https://tvc-hls.cdnvideo.ru/tvc-res/smil:vd9221_2.smil/playlist.m3u8
-#EXTINF:-1 tvg-chno="68" tvg-id="" tvg-name="Звезда" tvg-logo="https://i.imgur.com/4PAcpfM.png" group-title="Rusiya",Звезда
-https://tvchannelstream1.tvzvezda.ru/cdn/tvzvezda/playlist.m3u8
-#EXTINF:-1 tvg-chno="69" tvg-id="" tvg-name="Смотрим 100% Детское" tvg-logo="https://i.imgur.com/1hsNeTa.png" group-title="Rusiya",Смотрим 100% Детское
-https://stream.smotrim.ru/hls2/fasttv05/playlist_3.m3u8
-#EXTINF:-1 tvg-chno="70" tvg-id="HABERTÜRK.HD.tr" tvg-name="Habertürk" tvg-logo="https://i.imgur.com/6Tw3rUp.png" group-title="Yoxlanacaq",Habertürk
+#EXTINF:-1 tvg-chno="53" tvg-id="HABERTÜRK.HD.tr" tvg-name="Habertürk" tvg-logo="https://i.imgur.com/6Tw3rUp.png" group-title="Türkiyə",Habertürk
 https://tv.ensonhaber.com/haberturk/haberturk.m3u8
-#EXTINF:-1 tvg-chno="71" tvg-id="ATV.HD.tr" tvg-name="ATV Türkiye 1" tvg-logo="https://i.imgur.com/HyVUwFC.png" group-title="Yoxlanacaq",ATV Türkiye 1
-http://flussonic.izone.az:80/atvturk/index.m3u8
-#EXTINF:-1 tvg-chno="72" tvg-id="ATV.HD.tr" tvg-name="ATV Türkiye 2" tvg-logo="https://i.imgur.com/HyVUwFC.png" group-title="Yoxlanacaq",ATV Türkiye 2
-http://erlyvideo.izone.az:80/atvhd/index.m3u8
-#EXTINF:-1 tvg-chno="73" tvg-id="ATV.HD.tr" tvg-name="ATV Türkiye 3" tvg-logo="https://i.imgur.com/HyVUwFC.png" group-title="Yoxlanacaq",ATV Türkiye 3
-https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv_1080p.m3u8
-#EXTINF:-1 tvg-chno="74" tvg-id="TRT.BELGESEL.HD.tr" tvg-name="TRT Belgesel 1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/TRT_Belgesel_logo_%282019-%29.svg/960px-TRT_Belgesel_logo_%282019-%29.svg.png" group-title="Yoxlanacaq",TRT Belgesel 1
+#EXTINF:-1 tvg-chno="54" tvg-id="TRT.BELGESEL.HD.tr" tvg-name="TRT Belgesel" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/TRT_Belgesel_logo_%282019-%29.svg/960px-TRT_Belgesel_logo_%282019-%29.svg.png" group-title="Türkiyə",TRT Belgesel
 http://flussonic.izone.az:80/trtbelgesel/index.m3u8
-#EXTINF:-1 tvg-chno="75" tvg-id="TRT.BELGESEL.HD.tr" tvg-name="TRT Belgesel 2" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/TRT_Belgesel_logo_%282019-%29.svg/960px-TRT_Belgesel_logo_%282019-%29.svg.png" group-title="Yoxlanacaq",TRT Belgesel 2
-https://tv-trtbelgesel.medya.trt.com.tr/master_720.m3u8
-#EXTINF:-1 tvg-chno="76" tvg-id="TRT.ÇOCUK.HD.tr" tvg-name="TRT Çocuk 1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/TRT_%C3%87ocuk_logo_%282021%29.svg/960px-TRT_%C3%87ocuk_logo_%282021%29.svg.png" group-title="Yoxlanacaq",TRT Çocuk 1
-http://flussonic.izone.az:80/trtcocuk/index.m3u8
-#EXTINF:-1 tvg-chno="77" tvg-id="TRT.ÇOCUK.HD.tr" tvg-name="TRT Çocuk 2" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/TRT_%C3%87ocuk_logo_%282021%29.svg/960px-TRT_%C3%87ocuk_logo_%282021%29.svg.png" group-title="Yoxlanacaq",TRT Çocuk 2
+#EXTINF:-1 tvg-chno="55" tvg-id="TRT.ÇOCUK.HD.tr" tvg-name="TRT Çocuk" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/TRT_%C3%87ocuk_logo_%282021%29.svg/960px-TRT_%C3%87ocuk_logo_%282021%29.svg.png" group-title="Türkiyə",TRT Çocuk
 https://tv-trtcocuk.medya.trt.com.tr/master_720.m3u8
+#EXTINF:-1 tvg-chno="56" tvg-id="TRT.MÜZİK.tr" tvg-name="TRT Müzik" tvg-logo="https://i.imgur.com/JgUzRH8.png" group-title="Türkiyə",TRT Müzik
+https://tv-trtmuzik.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-chno="57" tvg-id="" tvg-name="Kral Pop TV" tvg-logo="https://i.imgur.com/ch365lh.png" group-title="Türkiyə",Kral Pop TV
+https://dogus.daioncdn.net/kralpoptv/kralpoptv.m3u8?app=kralpoptv_web
+#EXTINF:-1 tvg-chno="58" tvg-id="" tvg-name="Power Türk" tvg-logo="https://i.imgur.com/9OPoXQG.png" group-title="Türkiyə",Power Türk
+https://livetv.powerapp.com.tr/powerturkTV/powerturkhd.smil/playlist.m3u8
+#EXTINF:-1 tvg-chno="59" tvg-id="" tvg-name="Dream Türk" tvg-logo="https://i.imgur.com/vJ8VaZi.png" group-title="Türkiyə",Dream Türk
+https://live.duhnet.tv/S2/HLS_LIVE/dreamturknp/playlist.m3u8
+#EXTINF:-1 tvg-chno="60" tvg-id="" tvg-name="Power Türk Akustik" tvg-logo="https://i.imgur.com/driabBO.png" group-title="Türkiyə",Power Türk Akustik
+https://livetv.powerapp.com.tr/pturkakustik/akustik.smil/playlist.m3u8
+#EXTINF:-1 tvg-chno="61" tvg-id="" tvg-name="Power Türk Slow" tvg-logo="https://i.imgur.com/tQSoQXW.png" group-title="Türkiyə",Power Türk Slow
+https://livetv.powerapp.com.tr/pturkslow/slow.smil/playlist.m3u8
+#EXTINF:-1 tvg-chno="62" tvg-id="" tvg-name="Power Türk Taptaze" tvg-logo="https://i.imgur.com/a5nW3HU.png" group-title="Türkiyə",Power Türk Taptaze
+https://livetv.powerapp.com.tr/pturktaptaze/taptaze.smil/playlist.m3u8
+#EXTINF:-1 tvg-chno="63" tvg-id="" tvg-name="Number 1 Aşk" tvg-logo="https://i.imgur.com/slwbux7.png" group-title="Türkiyə",Number 1 Aşk
+https://b01c02nl.mediatriple.net/videoonlylive/mtkgeuihrlfwlive/u_stream_5c9e18f9cea15_1/playlist.m3u8
+#EXTINF:-1 tvg-chno="64" tvg-id="" tvg-name="Number 1 TV" tvg-logo="https://i.imgur.com/02cDIBi.png" group-title="Türkiyə",Number 1 TV
+https://b01c02nl.mediatriple.net/videoonlylive/mtkgeuihrlfwlive/broadcast_5c9e17cd59e8b.smil/playlist.m3u8
+#EXTINF:-1 tvg-chno="65" tvg-id="" tvg-name="Power TV" tvg-logo="https://i.imgur.com/XSL1gd7.png" group-title="Türkiyə",Power TV
+https://livetv.powerapp.com.tr/powerTV/powerhd.smil/playlist.m3u8
+#EXTINF:-1 tvg-chno="66" tvg-id="" tvg-name="Россия 1" tvg-logo="https://i.imgur.com/Osd2JHL.png" group-title="Rusiya",Россия 1
+https://live.smotrim.ru/vgtrk/0/russia1-hd/index.m3u8
+#EXTINF:-1 tvg-chno="67" tvg-id="" tvg-name="НТВ" tvg-logo="https://i.imgur.com/9r1BKzK.png" group-title="Rusiya",НТВ
+https://cdn-dvr.ntv.ru/ntv0_hd/index.m3u8
+#EXTINF:-1 tvg-chno="68" tvg-id="RUSSIA.24.tr" tvg-name="Россия 24" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Rossiya-24_Logo.svg/960px-Rossiya-24_Logo.svg.png" group-title="Rusiya",Россия 24
+https://live.smotrim.ru/vgtrk/0/russia24-hd/index.m3u8
+#EXTINF:-1 tvg-chno="69" tvg-id="" tvg-name="Россия К (Культура)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Russia-Cultura.svg/960px-Russia-Cultura.svg.png" group-title="Rusiya",Россия К (Культура)
+https://live.smotrim.ru/vgtrk/0/kultura-hd/index.m3u8
+#EXTINF:-1 tvg-chno="70" tvg-id="" tvg-name="ТВ Центр" group-title="Rusiya",ТВ Центр
+https://tvc-hls.cdnvideo.ru/tvc-res/smil:vd9221_2.smil/playlist.m3u8
+#EXTINF:-1 tvg-chno="71" tvg-id="" tvg-name="Звезда" tvg-logo="https://i.imgur.com/4PAcpfM.png" group-title="Rusiya",Звезда
+https://tvchannelstream1.tvzvezda.ru/cdn/tvzvezda/playlist.m3u8
+#EXTINF:-1 tvg-chno="72" tvg-id="" tvg-name="Смотрим 100% Детское" tvg-logo="https://i.imgur.com/1hsNeTa.png" group-title="Rusiya",Смотрим 100% Детское
+https://stream.smotrim.ru/hls2/fasttv05/playlist_3.m3u8

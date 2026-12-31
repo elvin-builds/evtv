@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-31, checked channels merged into Turkey
+
+- Habertürk, TRT Belgesel and TRT Çocuk moved to the group "Türkiyə". Group "Yoxlanacaq" removed.
+- ATV Türkiye removed: none of its links was confirmed in Baku.
+- Verified: the three links played on the TV in Baku; file format and number of entries.
+- Roll back: restore the previous version of `evtv.m3u` from the file history.
+
 ## 2026-12-31, backup links moved out, new links to check
 
 - Group "Ehtiyat" removed from the playlist. Its 11 links are now in `BACKUP-LINKS.md`.
