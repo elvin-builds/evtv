@@ -22,7 +22,7 @@ https://tv-trt1.medya.trt.com.tr/master.m3u8#fav
 #EXTINF:-1 tvg-chno="11" tvg-id="KANAL.D.HD.tr" tvg-name="Kanal D" tvg-logo="https://i.imgur.com/9o1atM6.png" group-title="Əsas kanallar",Kanal D
 https://demiroren.daioncdn.net/kanald/kanald.m3u8?app=kanald_web&ce=3#fav
 #EXTINF:-1 tvg-chno="12" tvg-id="SHOW.TV.HD.tr" tvg-name="Show TV" tvg-logo="https://i.imgur.com/1l7SCCu.png" group-title="Əsas kanallar",Show TV
-https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showtv/showtv.m3u8#fav
+https://ciner.daioncdn.net/showtv/showtv.m3u8?app=showtv_web#fav
 #EXTINF:-1 tvg-chno="13" tvg-id="STAR.TV.HD.tr" tvg-name="Star TV" tvg-logo="https://i.imgur.com/9O3DHRB.png" group-title="Əsas kanallar",Star TV
 https://dogus.daioncdn.net/startv/startv.m3u8?app=startv_web#fav
 #EXTINF:-1 tvg-chno="14" tvg-id="FOX.HD.tr" tvg-name="NOW TV" tvg-logo="https://i.imgur.com/5EYjWK7.png" group-title="Əsas kanallar",NOW TV
@@ -100,7 +100,7 @@ https://tv-trt1.medya.trt.com.tr/master.m3u8
 #EXTINF:-1 tvg-chno="50" tvg-id="KANAL.D.HD.tr" tvg-name="Kanal D" tvg-logo="https://i.imgur.com/9o1atM6.png" group-title="Türkiyə",Kanal D
 https://demiroren.daioncdn.net/kanald/kanald.m3u8?app=kanald_web&ce=3
 #EXTINF:-1 tvg-chno="51" tvg-id="SHOW.TV.HD.tr" tvg-name="Show TV" tvg-logo="https://i.imgur.com/1l7SCCu.png" group-title="Türkiyə",Show TV
-https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showtv/showtv.m3u8
+https://ciner.daioncdn.net/showtv/showtv.m3u8?app=showtv_web
 #EXTINF:-1 tvg-chno="52" tvg-id="STAR.TV.HD.tr" tvg-name="Star TV" tvg-logo="https://i.imgur.com/9O3DHRB.png" group-title="Türkiyə",Star TV
 https://dogus.daioncdn.net/startv/startv.m3u8?app=startv_web
 #EXTINF:-1 tvg-chno="53" tvg-id="FOX.HD.tr" tvg-name="NOW TV" tvg-logo="https://i.imgur.com/5EYjWK7.png" group-title="Türkiyə",NOW TV

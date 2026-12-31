@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-31, new link for Show TV
+
+- Show TV did not play on the TV in Baku. Its link moved from `turknet.ercdn.net` to `ciner.daioncdn.net`, in both groups.
+- Verified: a 10 minute test (branch `test/stream-check`) had no freezes on the new link, against 2 on the old one. The new link opened from all test points in Azerbaijan. Live picture seen. To be checked on the TV in Baku.
+- NOW TV: the same test had 2 to 3 freezes in 10 minutes, because `turknet.ercdn.net` often does not answer in time. No better link found yet, so its link did not change.
+- Roll back: restore the previous version of `evtv.m3u` from the file history.
+
 ## 2026-12-31, all music channels in the main group
 
 - Group "Əsas kanallar" now has all 11 music channels: 9 added (TRT Müzik, Dream Türk, Power Türk Akustik, Power Türk Slow, Power Türk Taptaze, Number 1 Aşk, Number 1 TV, Power TV, MTV Azərbaycan). They also stay in their country groups.
