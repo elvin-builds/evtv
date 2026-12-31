@@ -1,0 +1,21 @@
+name: Stream test (read only)
+on:
+  push:
+    branches: [test/stream-check]
+    paths: [tools/stream_test.py, .github/workflows/stream-test.yml]
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/stream_test.py 10
+      - name: Save results on the test branch only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results.json results.md
+          git commit -m "Stream test results"
+          git push origin HEAD:test/stream-check
