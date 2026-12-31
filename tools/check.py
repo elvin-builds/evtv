@@ -121,6 +121,20 @@ class Unknown(Exception):
     """The test service gave no answer, so nothing is known about the link."""
 
 
+def show_limit():
+    """Prints whether the token is used. Never prints the token itself."""
+    token = os.environ.get("GLOBALPING_TOKEN", "")
+    head = {"User-Agent": "evtv (github.com/elvin-builds/evtv)", **({"Authorization": "Bearer " + token} if token else {})}
+    try:
+        with urllib.request.urlopen(urllib.request.Request(API.replace("measurements", "limits"), headers=head), timeout=20) as r:
+            c = json.load(r)["rateLimit"]["measurements"]["create"]
+        print(f'Globalping: token {"set" if token else "not set"}, counted per {c["type"]}, {c["limit"]} tests an hour, {c["remaining"]} left')
+    except urllib.error.HTTPError as e:
+        print(f'Globalping: token {"set" if token else "not set"}, refused with {e.code}')
+    except Exception as e:
+        print(f"Globalping: limit not read ({type(e).__name__})")
+
+
 def globalping(url, where):
     p = urllib.parse.urlsplit(url)
     req = {"method": "GET", "path": p.path or "/"}
@@ -347,6 +361,7 @@ def main():
     if a.only:
         chs = [c for c in chs if c["name"] in a.only]
 
+    show_limit()
     results, start = {}, time.time()
     check_all(chs, 2, a.first, results)
     bad = [c for c in chs if suspect(results[c["name"]], known[c["name"]])]

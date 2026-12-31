@@ -15,7 +15,7 @@
 - Purpose: 500 tests an hour instead of 250. From 2027-02-22 Globalping needs an account for tests of full links, so without a token the check cannot see Azerbaijan any more.
 - Check before: a free account at https://dash.globalping.io (sign in with GitHub).
 - Steps: create a token there. In this repo: Settings, Secrets and variables, Actions, "New repository secret", name `GLOBALPING_TOKEN`. Never write the token in a file, an Issue or a chat.
-- How to know it worked: in the next run the lines say "Azerbaijan True", not "Azerbaijan None (401 ...)" or "(429 ...)".
+- How to know it worked: the first log line of the next run says "Globalping: token set, counted per user, 500 tests an hour".
 - Rollback: delete the secret.
 
 ### Add a link by hand

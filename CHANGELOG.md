@@ -1,5 +1,11 @@
 # Changelog
 
+## 2027-01-01, Globalping token
+
+- The secret `GLOBALPING_TOKEN` was added. Each check now prints whether the token is used, never the token itself.
+- Verified: accepted by Globalping, 500 tests an hour.
+- Roll back: delete the secret, the check then works with 250 tests an hour until 2027-02-22.
+
 ## 2026-12-31, automatic link check and repair
 
 - New: `tools/check.py` and the workflow "Check and repair links", every 6 hours. It checks all links, replaces bad ones and opens an Issue when no working link is known.
