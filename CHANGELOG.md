@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-31, automatic link check and repair
+
+- New: `tools/check.py` and the workflow "Check and repair links", every 6 hours. It checks all links, replaces bad ones and opens an Issue when no working link is known.
+- The channel list is now in `channels.json`. `evtv.m3u` is built from it with `tools/playlist.py` and did not change.
+- New: `docs/RUNBOOK.md`.
+- Verified: test runs on the branch `test/check` with all 54 channels. A dead test link was found and replaced, freezing of NOW TV was found in every check.
+- Roll back: disable the workflow, see docs/RUNBOOK.md, "Stop the automatic changes".
+
 ## 2026-12-31, new link for Show TV
 
 - Show TV did not play on the TV in Baku. Its link moved from `turknet.ercdn.net` to `ciner.daioncdn.net`, in both groups.

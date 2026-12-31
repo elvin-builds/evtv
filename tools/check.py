@@ -1,0 +1,411 @@
+"""Checks every channel, finds a new link for the bad ones, tests it and updates the playlist.
+
+A channel is bad when, in 3 checks within about one hour,
+- its link did not open from any test point in Azerbaijan (Globalping), or
+- it froze in at least 2 of the 3 checks (watched from the GitHub server).
+A new link is used only if it opens in Azerbaijan and does not freeze.
+See docs/RUNBOOK.md for operations and recovery.
+"""
+import argparse, json, os, re, subprocess, threading, time, urllib.error, urllib.parse, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+
+import playlist
+from playlist import ROOT
+
+API = "https://api.globalping.io/v1/measurements"
+UA = {"User-Agent": "Mozilla/5.0 (Linux; Android 9) ExoPlayer"}
+RAW = "https://raw.githubusercontent.com/"
+LISTS = {c: [f"{RAW}iptv-org/iptv/master/streams/{c}.m3u"] for c in ("az", "tr", "ru")}
+SHARED_LIST, SHARED_GROUPS = f"{RAW}Free-TV/IPTV/master/playlist.m3u8", {"Azerbaijan": "az", "Turkey": "tr", "Russia": "ru"}
+PROXIES = (".onrender.com", ".workers.dev", ".vercel.app", ".herokuapp.com")  # private relays that work around a site's own links
+MAX_BAD = 10          # more bad channels than this = the check itself is probably wrong, change nothing
+MAX_CANDIDATES = 5    # new links tested per channel
+START_BUFFER = 6.0    # seconds of video before the simulated player starts
+slots = threading.Semaphore(8)  # tests in Azerbaijan at the same time
+SECRET_KEYS = {"st", "e", "exp", "expires", "token", "tkn", "sig", "sign", "signature", "hash", "hdnts", "hdnea", "auth", "key",
+               "username", "user", "password", "pass", "wmsauthsign", "md5", "s", "t"}
+
+
+# ---------- reading streams ----------
+
+def get(url, timeout=15):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
+        return r.read(), r.geturl()
+
+
+def variant(text, base):
+    """URL of the smallest video variant (saves traffic), or None if this is already a media playlist."""
+    best, lines = None, text.splitlines()
+    for i, line in enumerate(lines):
+        if line.startswith("#EXT-X-STREAM-INF"):
+            m = re.search(r"[:,]BANDWIDTH=(\d+)", line)
+            rate = int(m[1]) if m else 0
+            uri = next((x for x in lines[i + 1:] if x and not x.startswith("#")), None)
+            if uri and (best is None or rate < best[0]):
+                best = (rate, urllib.parse.urljoin(base, uri))
+    return best[1] if best else None
+
+
+def segments(text, base, cut=False):
+    """[(sequence, seconds, url)] of a media playlist. cut = the text ends early, so its last line is unusable."""
+    m = re.search(r"#EXT-X-MEDIA-SEQUENCE:(\d+)", text)
+    seq, dur, out, lines = int(m[1]) if m else 0, 0.0, [], text.splitlines()
+    for line in lines[:-1] if cut else lines:
+        if line.startswith("#EXTINF:"):
+            m = re.match(r"#EXTINF:\s*([\d.]+)", line)
+            dur = float(m[1]) if m else 0.0
+        elif line and not line.startswith("#"):
+            out.append((seq, dur, urllib.parse.urljoin(base, line)))
+            seq += 1
+    return out
+
+
+def watch(url, minutes):
+    """Simulated player: the buffer grows with every segment and drains in real time. Counts freezes."""
+    res = {"opened": False, "freezes": 0, "frozen": 0.0}
+    try:
+        body, base = get(url)
+        media = variant(body.decode("utf-8", "replace"), base) or url
+    except Exception as e:
+        return dict(res, error=f"{type(e).__name__}: {e}"[:100])
+    end, last, buf, playing, frozen_at, clock, fails = time.time() + minutes * 60, None, 0.0, False, None, time.time(), 0
+
+    def drain():
+        nonlocal buf, clock, playing, frozen_at
+        now = time.time()
+        if playing:
+            buf -= now - clock
+            if buf <= 0:
+                res["freezes"] += 1
+                playing, frozen_at, buf = False, now + buf, 0.0
+        clock = now
+
+    while time.time() < end and not (fails >= 4 and not res["opened"]):
+        try:
+            body, base = get(media)
+            segs = segments(body.decode("utf-8", "replace"), base)
+            if last is not None and segs and segs[-1][0] < last:
+                last = None  # the server restarted its numbering
+            for seq, dur, u in (segs[-3:] if last is None else [s for s in segs if s[0] > last]):
+                try:
+                    get(u, 30)
+                except Exception:
+                    try:
+                        get(u, 15)
+                    except Exception as e:  # skip a broken piece, like the TV app does
+                        res["error"] = f"{type(e).__name__}: {e}"[:100]
+                        last = seq
+                        drain()
+                        continue
+                drain()
+                last, buf, res["opened"] = seq, buf + dur, True
+                if not playing and buf >= START_BUFFER:
+                    playing = True
+                    if frozen_at:
+                        res["frozen"] += time.time() - frozen_at
+                        frozen_at = None
+        except Exception as e:
+            fails += 1
+            res["error"] = f"{type(e).__name__}: {e}"[:100]
+        drain()
+        time.sleep(1.5)
+    if frozen_at:
+        res["frozen"] += time.time() - frozen_at
+    res["frozen"] = round(res["frozen"], 1)
+    return res
+
+
+# ---------- test points in Azerbaijan ----------
+
+class Unknown(Exception):
+    """The test service gave no answer, so nothing is known about the link."""
+
+
+def globalping(url, where):
+    p = urllib.parse.urlsplit(url)
+    req = {"method": "GET", "path": p.path or "/"}
+    if p.query:
+        req["query"] = p.query
+    payload = {"type": "http", "target": p.hostname, "locations": where, "measurementOptions": {
+        "protocol": p.scheme.upper(), "port": p.port or (443 if p.scheme == "https" else 80), "request": req}}
+    head = {"Content-Type": "application/json", "User-Agent": "evtv (github.com/elvin-builds/evtv)"}
+    if os.environ.get("GLOBALPING_TOKEN"):
+        head["Authorization"] = "Bearer " + os.environ["GLOBALPING_TOKEN"]
+    try:
+        with urllib.request.urlopen(urllib.request.Request(API, json.dumps(payload).encode(), head), timeout=30) as r:
+            mid = json.load(r)["id"]
+        for _ in range(30):
+            time.sleep(1.5)
+            with urllib.request.urlopen(urllib.request.Request(f"{API}/{mid}", headers=head), timeout=30) as r:
+                d = json.load(r)
+            if d["status"] != "in-progress":
+                return d["results"]
+    except urllib.error.HTTPError as e:
+        raise Unknown(f"{e.code} {e.read()[-160:]!r}")
+    except Exception as e:
+        raise Unknown(f"{type(e).__name__}: {e}"[:120])
+    raise Unknown("no result in time")
+
+
+def az_check(url, points):
+    """True = opens from at least one point in Azerbaijan, False = from none, None = unknown."""
+    try:
+        where, playlist_ok = [{"country": "AZ", "limit": points}], False
+        for _ in range(2):
+            good = [r for r in globalping(url, where) if r["result"].get("statusCode") == 200 and (r["result"].get("rawBody") or "").lstrip().startswith("#EXTM3U")]
+            if not good:
+                # The list of qualities opened but the next step did not: slow server, not a dead link.
+                return (True, "slow") if playlist_ok else (False, f"0 of {points} points")
+            playlist_ok = True
+            body, cut, probe = good[0]["result"]["rawBody"], good[0]["result"].get("truncated"), good[0]["probe"]
+            where = [{"country": "AZ", "asn": probe["asn"], "limit": 1}]
+            nxt = variant(body, url)
+            if not nxt:
+                break
+            url = nxt
+        else:
+            return True, "ok"
+        return (True, "ok") if segments(body, url, cut) else (False, "empty playlist")
+    except Unknown as e:
+        return None, str(e)
+
+
+# ---------- finding new links ----------
+
+FOLD = str.maketrans("ıəşçğöü", "iescgou")
+
+
+def norm(name):
+    name = re.sub(r"[(\[].*?[)\]]", " ", name).casefold().replace("i̇", "i").translate(FOLD)
+    return "".join(w for w in re.split(r"[^\w+]+", name) if w not in ("tv", "hd", "тв") or name.strip() in ("tv", "тв"))
+
+
+def usable(url):
+    """No logins, personal or expiring tokens, bare IP servers or other formats."""
+    p = urllib.parse.urlsplit(url)
+    keys = {k.lower() for k, _ in urllib.parse.parse_qsl(p.query, keep_blank_values=True)}
+    return (p.scheme in ("http", "https") and ".m3u8" in p.path and "@" not in p.netloc and not keys & SECRET_KEYS
+            and p.hostname and not p.hostname.endswith(PROXIES) and not re.fullmatch(r"[\d.]+", p.hostname) and not re.search(r"/(live|play|iptv)/[^/]+/[^/]+/", p.path))
+
+
+def parse_list(text):
+    """[(name, group, url)] of an m3u list. Entries that need special headers are skipped."""
+    out, info, special = [], None, False
+    for line in text.splitlines():
+        if line.startswith("#EXTINF"):
+            g = re.search(r'group-title="([^"]*)"', line)
+            info, special = (line.rsplit(",", 1)[-1], g[1] if g else ""), "http-" in line
+        elif line.startswith("#EXTVLCOPT"):
+            special = True
+        elif line.startswith("http") and info:
+            if not special:
+                out.append((*info, line.strip()))
+            info = None
+    return out
+
+
+def candidates(ch, cache={}):
+    """New links for a channel: own backup file first, then open lists of its country, exact names only."""
+    names = {norm(n) for n in [ch["name"], *ch.get("aliases", [])]}
+    found = []
+    for line in (ROOT / "BACKUP-LINKS.md").read_text(encoding="utf-8").splitlines():
+        cells = [c.strip(" `<>") for c in line.strip("| \n").split("|")]
+        if line.startswith("|") and cells[0] == ch["name"]:
+            found += [(c, "BACKUP-LINKS.md") for c in cells[1:] if c.startswith("http")][:1]
+    for src in LISTS[ch["country"]] + [SHARED_LIST]:
+        if src not in cache:
+            try:
+                cache[src] = parse_list(get(src, 30)[0].decode("utf-8", "replace"))
+            except Exception as e:
+                print("list not read:", src, e)
+                cache[src] = []
+        for name, group, url in cache[src]:
+            if norm(name) in names and (src != SHARED_LIST or SHARED_GROUPS.get(group) == ch["country"]):
+                found.append((url, src.split("/")[3]))
+    if ch.get("test_backup"):
+        found.insert(0, (ch["test_backup"], "BACKUP-LINKS.md"))
+    bare = lambda u: u.split("://", 1)[-1].replace(":80/", "/")
+    seen, out = {bare(ch["url"])}, []
+    for url, src in found:
+        if bare(url) not in seen and usable(url):
+            seen.add(bare(url))
+            out.append((url, src))
+    host = urllib.parse.urlsplit(ch["url"]).hostname
+    return sorted(out, key=lambda c: urllib.parse.urlsplit(c[0]).hostname == host)[:MAX_CANDIDATES]  # other servers first
+
+
+# ---------- decision ----------
+
+def froze(w):
+    """One short stop is normal; two stops, or 5 seconds in all, is a freezing link."""
+    return w["opened"] and (w["freezes"] >= 2 or w["frozen"] >= 5)
+
+
+def verdict(rounds, known_az):
+    """rounds = [(az, watch), ...]. Returns None (fine or cannot tell), "does not open" or "freezes"."""
+    az = [a for a, _ in rounds]
+    if known_az and len(az) >= 3 and all(a is False for a in az):
+        return "does not open"
+    if sum(froze(w) for _, w in rounds) >= 2:
+        return "freezes"
+    return None
+
+
+def check_all(chs, points, minutes, results):
+    """One round for the given channels; adds (az, watch) to results[name]."""
+    def one(c):
+        box = {}
+        t = threading.Thread(target=lambda: box.update(watch(c["url"], minutes)))
+        t.start()
+        with slots:
+            az, note = az_check(c["url"], points)
+            if az is False and points < 6:  # some servers open only from a part of the networks
+                az, note = az_check(c["url"], 6)
+        t.join()
+        results.setdefault(c["name"], []).append((az, box))
+        print(f'{c["name"]}: Azerbaijan {az} ({note}), opened {box["opened"]}, freezes {box["freezes"]}, frozen {box["frozen"]} s {box.get("error", "")}', flush=True)
+    with ThreadPoolExecutor(len(chs) or 1) as pool:
+        list(pool.map(one, chs))
+
+
+def suspect(res, known_az):
+    az, w = res[-1]
+    return (az is False and known_az) or (w["opened"] and w["freezes"] > 0)  # even one stop is worth a second look
+
+
+def pick(ch, reason, minutes):
+    """First candidate that passes the test, or None."""
+    cands = candidates(ch)
+    print(f'{ch["name"]} {reason}; {len(cands)} new links to test')
+    res = {}
+    check_all([{"name": f'{ch["name"]} <- {u}', "url": u} for u, _ in cands], 6, minutes, res)
+    ok = [(u, src, res[f'{ch["name"]} <- {u}'][0][1]) for u, src in cands if res[f'{ch["name"]} <- {u}'][0][0]]
+    best = [x for x in ok if x[2]["opened"] and x[2]["freezes"] == 0]
+    if reason == "does not open":
+        best += [x for x in ok if x[2]["opened"] and not froze(x[2])]
+        # Opens in Azerbaijan but cannot be watched from here: only from the own backup file.
+        best += [x for x in ok if not x[2]["opened"] and x[1] == "BACKUP-LINKS.md"]
+    return best[0][:2] if best else None
+
+
+# ---------- writing results ----------
+
+def add_backup(name, url, reason, day):
+    path = ROOT / "BACKUP-LINKS.md"
+    text = path.read_text(encoding="utf-8").rstrip("\n")
+    if "## Replaced links" not in text:
+        text += "\n\n## Replaced links\n\nLinks the automatic check took out. They are tested again when the channel needs a new link.\n\n| Channel | Link | Reason | Date |\n|---|---|---|---|"
+    path.write_text(f"{text}\n| {name} | `{url}` | {reason} | {day} |\n", encoding="utf-8")
+
+
+def add_changelog(changes, day):
+    path = ROOT / "CHANGELOG.md"
+    lines = [f"## {day}, automatic link repair", ""]
+    lines += [f'- {n}: old link {reason}. New link from {src}: `{new}`.' for n, _, new, reason, src in changes]
+    lines += ["- Verified: the new link opened in Azerbaijan and did not freeze in the test. To be checked on the TV: that it is the right channel.",
+              "- Roll back: see docs/RUNBOOK.md, \"Put an old link back\"."]
+    path.write_text(path.read_text(encoding="utf-8").replace("# Changelog\n", "# Changelog\n\n" + "\n".join(lines) + "\n", 1), encoding="utf-8")
+
+
+def gh(*args):
+    return subprocess.run(["gh", *args], capture_output=True, text=True, check=True).stdout
+
+
+def sync_issues(problems):
+    """One open Issue per title in problems {title: text}; closes the ones that are solved."""
+    mine = json.loads(gh("issue", "list", "--state", "open", "--author", "app/github-actions", "--limit", "100", "--json", "number,title"))
+    for title, text in problems.items():
+        if title not in {i["title"] for i in mine}:
+            gh("issue", "create", "--title", title, "--body", text)
+    for i in mine:
+        if i["title"] not in problems:
+            gh("issue", "close", str(i["number"]), "--comment", "Solved: the last check found no problem.")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--write", action="store_true", help="change files and Issues (default: only report)")
+    ap.add_argument("--gap", type=float, default=25, help="minutes between the 3 checks")
+    ap.add_argument("--minutes", type=float, default=10, help="minutes to watch a suspect or a new link")
+    ap.add_argument("--first", type=float, default=5, help="minutes to watch in the first check")
+    ap.add_argument("--only", nargs="*", help="check only these channels")
+    ap.add_argument("--override", nargs="*", default=[], metavar="NAME=URL", help="test only: pretend a channel has this link")
+    a = ap.parse_args()
+    if a.write and a.override:
+        ap.error("--override cannot be used with --write")
+    day = time.strftime("%Y-%m-%d", time.gmtime(time.time() + 4 * 3600))  # date in Baku
+
+    data = playlist.load()
+    chs = playlist.channels(data)
+    path = ROOT / "status.json"
+    status = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"month": "", "channels": {}}
+    known = {c["name"]: (s := status["channels"].get(c["name"], {})).get("url") == c["url"] and s.get("opens_in_az", False) for c in chs}
+    for o in a.override:
+        name, url = o.split("=", 1)
+        c = next(c for c in chs if c["name"] == name)
+        c["test_backup"], c["url"], known[name] = c["url"], url, True
+    if a.only:
+        chs = [c for c in chs if c["name"] in a.only]
+
+    results, start = {}, time.time()
+    check_all(chs, 2, a.first, results)
+    bad = [c for c in chs if suspect(results[c["name"]], known[c["name"]])]
+    for n in (1, 2):
+        if bad and len(bad) <= 2 * MAX_BAD:
+            print(f"-- check {n + 1}: {len(bad)} suspects", flush=True)
+            time.sleep(max(0, start + n * a.gap * 60 - time.time()))
+            check_all(bad, 6, a.minutes, results)
+    reasons = {c["name"]: r for c in bad if (r := verdict(results[c["name"]], known[c["name"]]))}
+    problems, changes = {}, []
+    if len(bad) > 2 * MAX_BAD or len(reasons) > MAX_BAD:
+        problems["Automatic check stopped: too many bad channels"] = f"{max(len(bad), len(reasons))} channels looked bad at once, so nothing was changed. The check itself or its network is probably the cause."
+        print("too many bad channels, nothing changed:", reasons or [c["name"] for c in bad])
+    else:
+        broken = [c for c in bad if c["name"] in reasons]
+        if broken:
+            with ThreadPoolExecutor(len(broken)) as pool:
+                picks = list(pool.map(lambda c: pick(c, reasons[c["name"]], a.minutes), broken))
+            for c, new in zip(broken, picks):
+                if new:
+                    changes.append((c["name"], c["url"], new[0], reasons[c["name"]], new[1]))
+                else:
+                    problems[f'No working link: {c["name"]}'] = f'The link {reasons[c["name"]]} and no better link was found. The playlist did not change for this channel.'
+
+    # What is known about each channel. "opens_in_az" = opened from Azerbaijan at least once with this link.
+    replaced = {n: new for n, _, new, _, _ in changes}
+    old = {} if a.only else status["channels"]
+    now = dict(status["channels"]) if a.only else {}
+    for c in chs:
+        rs, url = results[c["name"]], replaced.get(c["name"], c["url"])
+        same = old.get(c["name"], {}).get("url") == url
+        now[c["name"]] = {"url": url,
+                          "opens_in_az": c["name"] in replaced or known[c["name"]] or any(r[0] for r in rs),
+                          "opens_abroad": c["name"] in replaced or any(r[1]["opened"] for r in rs) or (same and old[c["name"]].get("opens_abroad", False)),
+                          "problem": None if c["name"] in replaced else reasons.get(c["name"])}
+    unknown = [n for n, s in now.items() if not s["opens_in_az"] and not s["opens_abroad"]]
+
+    report = [f"## Check {day}", "", f"- Channels: {len(chs)}", f'- Bad: {", ".join(f"{n} ({r})" for n, r in reasons.items()) or "none"}',
+              *[f"- Replaced: {n} → `{new}` ({src})" for n, _, new, _, src in changes], *[f"- {t}" for t in problems],
+              f'- Cannot be checked, so never changed: {", ".join(unknown) or "none"}']
+    print("\n".join(report))
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        open(os.environ["GITHUB_STEP_SUMMARY"], "a").write("\n".join(report) + "\n")
+    if not a.write:
+        return
+
+    if changes:
+        for g in data["groups"]:
+            for c in g["channels"]:
+                c["url"] = replaced.get(c["name"], c["url"])
+        playlist.save(data)
+        for n, was, _, reason, _ in changes:
+            add_backup(n, was, reason, day)
+        add_changelog(changes, day)
+    # "month" changes once a month: this commit keeps the GitHub schedule alive (it stops after 60 quiet days).
+    path.write_text(json.dumps({"month": day[:7], "channels": now}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    if not a.only:
+        sync_issues(problems)
+
+
+if __name__ == "__main__":
+    main()

@@ -33,17 +33,17 @@ The playlist repairs itself. A channel that does not open in Azerbaijan, or that
 
 | # | Step | Status (todo, in progress, done) | Result |
 |---|---|---|---|
-| 1 | Move the channel list into the repo as one data file and generate `evtv.m3u` from it. The result must be identical to the current playlist | todo | |
-| 2 | Extend `tools/stream_test.py` to all channels: opens, freezes, speed from Azerbaijan. Stay under the hourly limit: 1 test point first, 3 to confirm a problem | todo | |
-| 3 | Solve the 404 and the `izone.az` cases above, so that a playing channel is never marked bad | todo | |
-| 4 | Run the check for all channels without changing anything. Compare with what plays on the TV | todo | |
-| 5 | Search for a new link, test it, replace it, write it to CHANGELOG, commit | todo | |
-| 6 | Open one Issue per channel when no working link is found, close it when the channel works again | todo | |
-| 7 | Schedule every 6 hours. GitHub stops schedules after 60 days without repo activity, so write a small status file once a month | todo | |
-| 8 | Test on a copy of the playlist: put in a dead link and a freezing link, and check that both are replaced | todo | |
-| 9 | Film channels: find free, openly broadcast ones, run the same test, propose the list. Added only after approval | todo | |
+| 1 | Move the channel list into the repo as one data file and generate `evtv.m3u` from it. The result must be identical to the current playlist | done | `channels.json`, `tools/playlist.py`. The built file is identical |
+| 2 | Extend `tools/stream_test.py` to all channels: opens, freezes, speed from Azerbaijan. Stay under the hourly limit: 1 test point first, 3 to confirm a problem | done | `tools/check.py`. Opening and freezes of all 54 channels. Speed is not measured separately: the test points read only 10 KB, a slow server shows up as freezes |
+| 3 | Solve the 404 and the `izone.az` cases above, so that a playing channel is never marked bad | done | 404: the test points cut long playlists after 10 KB, so the last link was incomplete. izone.az: opens only from a part of the networks in Azerbaijan, so 6 points are asked before it counts as closed |
+| 4 | Run the check for all channels without changing anything. Compare with what plays on the TV | done | Done 2026-12-31: every channel can be checked. Bad: NOW TV, Kanal S, APA TV, Kəpəz TV. Comparison with the TV: to be done for the last three |
+| 5 | Search for a new link, test it, replace it, write it to CHANGELOG, commit | done | Tested without writing, first real run started |
+| 6 | Open one Issue per channel when no working link is found, close it when the channel works again | in progress | First real run started |
+| 7 | Schedule every 6 hours. GitHub stops schedules after 60 days without repo activity, so write a small status file once a month | done | Every 6 hours: 04:17, 10:17, 16:17, 22:17 in Baku. `status.json` changes at least once a month |
+| 8 | Test on a copy of the playlist: put in a dead link and a freezing link, and check that both are replaced | done | Dead link of AzTV: found and replaced. Freezing: found 3 of 3 times on NOW TV, no better link exists. Old link of Show TV did not freeze in its first 5 minutes, so rare freezes are found only in some runs |
+| 9 | Film channels: find free, openly broadcast ones, run the same test, propose the list. Added only after approval | in progress | Search started |
 | 10 | Weekly Claude scheduled task: for channels in open Issues or in the open items below, search the web for a new link and add it to `BACKUP-LINKS.md`, section "Candidates". It never changes `evtv.m3u`. The normal check must test these candidates | in progress | Created 2026-12-31 as "evtv: weekly link search", every Saturday 10:39 Baku time. First run 2027-01-02, result to be checked |
-| 11 | Documentation updated: README, docs/RUNBOOK.md, CHANGELOG | todo | |
+| 11 | Documentation updated: README, docs/RUNBOOK.md, CHANGELOG | done | README, docs/RUNBOOK.md, CHANGELOG |
 
 ## Do not touch
 

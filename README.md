@@ -3,7 +3,7 @@
 ## Overview
 
 A small TV playlist (M3U): 54 channels from Azerbaijan, Turkey and Russia.
-Second links for 11 channels are in [BACKUP-LINKS.md](BACKUP-LINKS.md) and do not show up in the TV app.
+Second links are in [BACKUP-LINKS.md](BACKUP-LINKS.md) and do not show up in the TV app.
 It contains only links to streams run by others. No video is stored here, and no logins or tokens.
 
 Playlist URL for the TV app:
@@ -19,11 +19,40 @@ Playlist URL for the TV app:
 | Türkiyə | 26 | main list, music channels at the end |
 | Rusiya | 7 | main list |
 
-## Changing a channel
+## Architecture
 
-1. Open `evtv.m3u` on GitHub and press the pencil icon.
-2. Replace only the link under the channel name, then commit. If the channel is also in Əsas kanallar, change it there too and keep `#fav` at the end of that link: without it the app drops the repeated channel.
-3. Reload the playlist in the TV app. If the channel plays, it worked.
-4. To undo, restore the old link from the file history.
+| File | Purpose |
+|---|---|
+| `channels.json` | the channel list, the only file to edit by hand |
+| `evtv.m3u` | built from `channels.json`, read by the TV app |
+| `tools/playlist.py` | builds `evtv.m3u` |
+| `tools/check.py` | checks all links, finds and tests new ones, updates the playlist |
+| `.github/workflows/check.yml` | runs the check every 6 hours |
+| `status.json` | what the last check knows about each channel |
+| `BACKUP-LINKS.md` | second links, new candidates and replaced links |
 
-Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+How a check works:
+
+1. Every link is opened from test points in Azerbaijan ([Globalping](https://globalping.io)) and watched for 5 minutes from the GitHub server, which counts freezes.
+2. A suspect is checked 2 more times within about an hour.
+3. If it stays bad, links with exactly the same channel name are taken from `BACKUP-LINKS.md` and open lists, and tested the same way.
+4. The first link that opens in Azerbaijan and does not freeze goes into the playlist, and into the changelog.
+5. If there is none, the playlist does not change and an Issue is opened. It closes by itself when the channel works again.
+
+Limits: the check cannot see problems of the TV box or its Wi-Fi, freezes that happen only on the way to one home network, or whether a new link shows the right channel. Channels that open neither from Azerbaijan nor from GitHub are never changed.
+
+## Getting started
+
+Change a channel:
+
+1. Edit its `url` in `channels.json`.
+2. Run `python3 tools/playlist.py`. No other software is needed.
+3. Commit `channels.json` and `evtv.m3u` together.
+4. After 5 minutes reload the playlist in the TV app. If the channel plays, it worked.
+5. To undo, revert the commit.
+
+## Documentation
+
+- [docs/RUNBOOK.md](docs/RUNBOOK.md): operations, recovery, troubleshooting
+- [CHANGELOG.md](CHANGELOG.md): what changed and how to roll back
+- [BRIEF.md](BRIEF.md): current task
