@@ -57,6 +57,7 @@ The playlist repairs itself. A channel that does not open in Azerbaijan, or that
 
 ## Open items
 
+- Proposed 2027-01-01, not approved yet, to come closer to paid TV services: (1) group "Kino" with the film channels below, (2) more children's, documentary and news channels, only ones that pass the check, about 80 to 100 channels in all, (3) a TV guide for Azerbaijani and Russian channels, today only the Turkish ones have it. Not possible for free: paid sport and film channels, archive of all channels, a film library. No film links without permission of the owner.
 - First real run started 2026-12-31 at 23:43 in Baku. Its result and the first Issues are to be checked.
 - Links of the proposed film channels: A2 `https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/a2tv/a2tv.m3u8`, 360 `https://360tv-live.lg.mncdn.com/tv360_turkmedya/live.m3u8`, TV4 `https://tv4-live.lg.mncdn.com/tv4_turkmedya/live.m3u8`, CNBC-e `https://hnpsechtsc.turknet.ercdn.net/xpnvudnlsv/cnbc-e/cnbc-e.m3u8`, Смотрим 100% Сериал `https://stream.smotrim.ru/hls3/fasttv10/playlist_1.m3u8`, TV8 `https://tv8.daioncdn.net/tv8/tv8.m3u8?app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3`, Kanal 7 `https://kanal7-live.daioncdn.net/kanal7/kanal7.m3u8`.
 - Old test branches `test/check`, `test/stream-check`, `test/film` can be deleted by the owner.
