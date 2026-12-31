@@ -42,7 +42,7 @@ The playlist repairs itself. A channel that does not open in Azerbaijan, or that
 | 7 | Schedule every 6 hours. GitHub stops schedules after 60 days without repo activity, so write a small status file once a month | todo | |
 | 8 | Test on a copy of the playlist: put in a dead link and a freezing link, and check that both are replaced | todo | |
 | 9 | Film channels: find free, openly broadcast ones, run the same test, propose the list. Added only after approval | todo | |
-| 10 | Weekly Claude scheduled task on one account: only when an Issue is open, search the web for a new link and add it to the backup links. The normal check then tests it | todo | |
+| 10 | Weekly Claude scheduled task: for channels in open Issues or in the open items below, search the web for a new link and add it to `BACKUP-LINKS.md`, section "Candidates". It never changes `evtv.m3u`. The normal check must test these candidates | in progress | Created 2026-12-31 as "evtv: weekly link search", every Saturday 10:39 Baku time. First run 2027-01-02, result to be checked |
 | 11 | Documentation updated: README, docs/RUNBOOK.md, CHANGELOG | todo | |
 
 ## Do not touch
