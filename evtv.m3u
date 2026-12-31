@@ -1,0 +1,115 @@
+#EXTM3U x-tvg-url="https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz" url-tvg="https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz"
+#EXTINF:-1 tvg-chno="1" tvg-id="AZ.TV.1.tr" tvg-name="AzTV" tvg-logo="https://i.imgur.com/snBMMeH.png" group-title="Azərbaycan",AzTV
+https://operativmm.az/tvs/az/stream9/index.m3u8
+#EXTINF:-1 tvg-chno="2" tvg-id="" tvg-name="İctimai TV" tvg-logo="https://i.imgur.com/HzY4VMo.png" group-title="Azərbaycan",İctimai TV
+https://operativmm.az/tvs/ictimai/stream6/index.m3u8
+#EXTINF:-1 tvg-chno="3" tvg-id="" tvg-name="ATV Azərbaycan" tvg-logo="https://i.imgur.com/rDYSoRL.png" group-title="Azərbaycan",ATV Azərbaycan
+https://lives.atv.az:5443/ATV_TV_STREAM/streams/atvcanli.m3u8
+#EXTINF:-1 tvg-chno="4" tvg-id="" tvg-name="Xəzər TV" tvg-logo="https://yoda.az/logos/xazar.png" group-title="Azərbaycan",Xəzər TV
+https://operativmm.az/tvs/xezer/stream/index.m3u8
+#EXTINF:-1 tvg-chno="5" tvg-id="" tvg-name="Space TV" tvg-logo="https://i.imgur.com/ufvVQJH.png" group-title="Azərbaycan",Space TV
+https://operativmm.az/tvs/space/stream8/index.m3u8
+#EXTINF:-1 tvg-chno="6" tvg-id="" tvg-name="ARB" tvg-logo="https://i.imgur.com/E97M2OL.png" group-title="Azərbaycan",ARB
+https://operativmm.az/tvs/arb/stream5/index.m3u8
+#EXTINF:-1 tvg-chno="7" tvg-id="" tvg-name="Real TV" tvg-logo="https://i.imgur.com/e2KFL0R.png" group-title="Azərbaycan",Real TV
+https://operativmm.az/tvs/realtv/stream2/index.m3u8
+#EXTINF:-1 tvg-chno="8" tvg-id="" tvg-name="İdman TV" tvg-logo="https://i.imgur.com/fM9FOrZ.png" group-title="Azərbaycan",İdman TV
+https://operativmm.az/tvs/idman/stream4/index.m3u8
+#EXTINF:-1 tvg-chno="9" tvg-id="" tvg-name="CBC Sport" tvg-logo="https://i.imgur.com/3mEdjuq.png" group-title="Azərbaycan",CBC Sport
+https://cbcsports-live.lg.mncdn.com/cbcsports_live/cbcsports/playlist.m3u8
+#EXTINF:-1 tvg-chno="10" tvg-id="" tvg-name="Mədəniyyət TV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/f/fc/M%C9%99d%C9%99niyy%C9%99t_TV_logo.png" group-title="Azərbaycan",Mədəniyyət TV
+http://flussonic.izone.az:80/medeniyyet/index.m3u8
+#EXTINF:-1 tvg-chno="11" tvg-id="" tvg-name="ARB 24" tvg-logo="https://i.imgur.com/mtvIFyq.png" group-title="Azərbaycan",ARB 24
+https://operativmm.az/tvs/arb24/stream/index.m3u8
+#EXTINF:-1 tvg-chno="12" tvg-id="" tvg-name="ARB Günəş" tvg-logo="https://i.imgur.com/dSg7KUK.png" group-title="Azərbaycan",ARB Günəş
+http://flussonic.izone.az:80/arbgunesh/index.m3u8
+#EXTINF:-1 tvg-chno="13" tvg-id="" tvg-name="CBC" tvg-logo="https://i.imgur.com/wVT0dwO.png" group-title="Azərbaycan",CBC
+http://flussonic.izone.az:80/cbc/index.m3u8
+#EXTINF:-1 tvg-chno="14" tvg-id="" tvg-name="Baku TV" tvg-logo="https://i.imgur.com/r4FzxSg.png" group-title="Azərbaycan",Baku TV
+https://rtmp.baku.tv/hls/bakutv.m3u8
+#EXTINF:-1 tvg-chno="15" tvg-id="" tvg-name="Dünya TV" tvg-logo="https://dunyatv.az/logo.png" group-title="Azərbaycan",Dünya TV
+https://stream.dunyatv.az/live/dunyatv.m3u8
+#EXTINF:-1 tvg-chno="16" tvg-id="" tvg-name="Kanal S" tvg-logo="https://yoda.az/logos/start.png" group-title="Azərbaycan",Kanal S
+https://lives.atv.az:5443/KANAL-S/streams/kanals.m3u8
+#EXTINF:-1 tvg-chno="17" tvg-id="" tvg-name="APA TV" tvg-logo="https://yoda.az/logos/apatv.png" group-title="Azərbaycan",APA TV
+http://stream.apa.tv/apastream/index.m3u8
+#EXTINF:-1 tvg-chno="18" tvg-id="" tvg-name="Kəpəz TV" tvg-logo="https://upload.wikimedia.org/wikipedia/az/thumb/3/3e/K%C9%99p%C9%99z_TV_%282019-h.h.%29.png/500px-K%C9%99p%C9%99z_TV_%282019-h.h.%29.png" group-title="Azərbaycan",Kəpəz TV
+http://85.132.78.122:8050/hls/stream/index.m3u8
+#EXTINF:-1 tvg-chno="19" tvg-id="" tvg-name="MTV Azərbaycan" tvg-logo="https://i.imgur.com/lSBMeBU.png" group-title="Azərbaycan",MTV Azərbaycan
+http://flussonic.izone.az:80/muztvaz/index.m3u8
+#EXTINF:-1 tvg-chno="20" tvg-id="" tvg-name="Show Plus TV" tvg-logo="https://i.imgur.com/Je2DGSG.jpg" group-title="Azərbaycan",Show Plus TV
+https://rtmp.showplus.tv/hls/myshow.m3u8
+#EXTINF:-1 tvg-chno="21" tvg-id="" tvg-name="Biznes TV" tvg-logo="https://yoda.az/logos/biznestv.png" group-title="Azərbaycan",Biznes TV
+https://biznestv.az/hls/live.m3u8
+#EXTINF:-1 tvg-chno="22" tvg-id="TRT.1.HD.tr" tvg-name="TRT 1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/TRT_1_logo_%282021-%29.svg/960px-TRT_1_logo_%282021-%29.svg.png" group-title="Türkiyə",TRT 1
+https://tv-trt1.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-chno="23" tvg-id="KANAL.D.HD.tr" tvg-name="Kanal D" tvg-logo="https://i.imgur.com/9o1atM6.png" group-title="Türkiyə",Kanal D
+https://demiroren.daioncdn.net/kanald/kanald.m3u8?app=kanald_web&ce=3
+#EXTINF:-1 tvg-chno="24" tvg-id="SHOW.TV.HD.tr" tvg-name="Show TV" tvg-logo="https://i.imgur.com/1l7SCCu.png" group-title="Türkiyə",Show TV
+https://rmtftbjlne.turknet.ercdn.net/bpeytmnqyp/showtv/showtv.m3u8
+#EXTINF:-1 tvg-chno="25" tvg-id="STAR.TV.HD.tr" tvg-name="Star TV" tvg-logo="https://i.imgur.com/9O3DHRB.png" group-title="Türkiyə",Star TV
+https://dogus.daioncdn.net/startv/startv.m3u8?app=startv_web
+#EXTINF:-1 tvg-chno="26" tvg-id="FOX.HD.tr" tvg-name="NOW TV" tvg-logo="https://i.imgur.com/5EYjWK7.png" group-title="Türkiyə",NOW TV
+https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv.m3u8
+#EXTINF:-1 tvg-chno="27" tvg-id="BEYAZ.TV.HD.tr" tvg-name="Beyaz TV" tvg-logo="https://i.imgur.com/uykIdML.png" group-title="Türkiyə",Beyaz TV
+https://beyaztv-live.daioncdn.net/beyaztv/beyaztv.m3u8
+#EXTINF:-1 tvg-chno="28" tvg-id="TRT.HABER.HD.tr" tvg-name="TRT Haber" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/TRT_Haber_Eyl%C3%BCl_2020_Logo.svg/960px-TRT_Haber_Eyl%C3%BCl_2020_Logo.svg.png" group-title="Türkiyə",TRT Haber
+https://tv-trthaber.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-chno="29" tvg-id="NTV.HD.tr" tvg-name="NTV Türkiye" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/NTV_%28Turkey%29_logo.svg/960px-NTV_%28Turkey%29_logo.svg.png" group-title="Türkiyə",NTV Türkiye
+https://dogus.daioncdn.net/ntv/ntv.m3u8?app=ntv_web
+#EXTINF:-1 tvg-chno="30" tvg-id="A.HABER.HD.tr" tvg-name="A Haber" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/7/7c/Ahaber_Logo.png" group-title="Türkiyə",A Haber
+https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/ahaber/ahaber.m3u8
+#EXTINF:-1 tvg-chno="31" tvg-id="TRT.MÜZİK.tr" tvg-name="TRT Müzik" tvg-logo="https://i.imgur.com/JgUzRH8.png" group-title="Türkiyə",TRT Müzik
+https://tv-trtmuzik.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-chno="32" tvg-id="MİNİKA.ÇOCUK.tr" tvg-name="Minika Çocuk" tvg-logo="https://i.imgur.com/VCywMTv.png" group-title="Türkiyə",Minika Çocuk
+https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/minikago_cocuk/minikago_cocuk.m3u8
+#EXTINF:-1 tvg-chno="33" tvg-id="TRT.AVAZ.HD.tr" tvg-name="TRT Avaz" group-title="Türkiyə",TRT Avaz
+https://tv-trtavaz.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-chno="34" tvg-id="TRT.TÜRK.tr" tvg-name="TRT Türk" group-title="Türkiyə",TRT Türk
+https://tv-trtturk.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-chno="35" tvg-id="" tvg-name="Euro D" group-title="Türkiyə",Euro D
+https://live.duhnet.tv/S2/HLS_LIVE/eurodnp/playlist.m3u8
+#EXTINF:-1 tvg-chno="36" tvg-id="" tvg-name="Россия 1" tvg-logo="https://i.imgur.com/Osd2JHL.png" group-title="Rusiya",Россия 1
+https://live.smotrim.ru/vgtrk/0/russia1-hd/index.m3u8
+#EXTINF:-1 tvg-chno="37" tvg-id="" tvg-name="НТВ" tvg-logo="https://i.imgur.com/9r1BKzK.png" group-title="Rusiya",НТВ
+https://cdn-dvr.ntv.ru/ntv0_hd/index.m3u8
+#EXTINF:-1 tvg-chno="38" tvg-id="RUSSIA.24.tr" tvg-name="Россия 24" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Rossiya-24_Logo.svg/960px-Rossiya-24_Logo.svg.png" group-title="Rusiya",Россия 24
+https://live.smotrim.ru/vgtrk/0/russia24-hd/index.m3u8
+#EXTINF:-1 tvg-chno="39" tvg-id="" tvg-name="Россия К (Культура)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Russia-Cultura.svg/960px-Russia-Cultura.svg.png" group-title="Rusiya",Россия К (Культура)
+https://live.smotrim.ru/vgtrk/0/kultura-hd/index.m3u8
+#EXTINF:-1 tvg-chno="40" tvg-id="" tvg-name="ТВ Центр" group-title="Rusiya",ТВ Центр
+https://tvc-hls.cdnvideo.ru/tvc-res/smil:vd9221_2.smil/playlist.m3u8
+#EXTINF:-1 tvg-chno="41" tvg-id="" tvg-name="Звезда" tvg-logo="https://i.imgur.com/4PAcpfM.png" group-title="Rusiya",Звезда
+https://tvchannelstream1.tvzvezda.ru/cdn/tvzvezda/playlist.m3u8
+#EXTINF:-1 tvg-chno="42" tvg-id="" tvg-name="Смотрим 100% Детское" tvg-logo="https://i.imgur.com/1hsNeTa.png" group-title="Rusiya",Смотрим 100% Детское
+https://stream.smotrim.ru/hls2/fasttv05/playlist_3.m3u8
+#EXTINF:-1 tvg-chno="43" tvg-id="ATV.HD.tr" tvg-name="ATV Türkiye" tvg-logo="https://i.imgur.com/HyVUwFC.png" group-title="Yoxlanacaq",ATV Türkiye
+https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/atv/atv.m3u8
+#EXTINF:-1 tvg-chno="44" tvg-id="TRT.BELGESEL.HD.tr" tvg-name="TRT Belgesel" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/TRT_Belgesel_logo_%282019-%29.svg/960px-TRT_Belgesel_logo_%282019-%29.svg.png" group-title="Yoxlanacaq",TRT Belgesel
+https://tv-trtbelgesel.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-chno="45" tvg-id="TRT.ÇOCUK.HD.tr" tvg-name="TRT Çocuk" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/TRT_%C3%87ocuk_logo_%282021%29.svg/960px-TRT_%C3%87ocuk_logo_%282021%29.svg.png" group-title="Yoxlanacaq",TRT Çocuk
+https://tv-trtcocuk.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-chno="46" tvg-id="HABERTÜRK.HD.tr" tvg-name="Habertürk" tvg-logo="https://i.imgur.com/6Tw3rUp.png" group-title="Yoxlanacaq",Habertürk
+https://tv.ensonhaber.com/haberturk/haberturk.m3u8
+#EXTINF:-1 tvg-chno="47" tvg-id="" tvg-name="AzTV (ehtiyat)" tvg-logo="https://i.imgur.com/snBMMeH.png" group-title="Ehtiyat",AzTV (ehtiyat)
+http://flussonic.izone.az:80/aztv/index.m3u8
+#EXTINF:-1 tvg-chno="48" tvg-id="" tvg-name="İctimai TV (ehtiyat)" tvg-logo="https://i.imgur.com/HzY4VMo.png" group-title="Ehtiyat",İctimai TV (ehtiyat)
+https://live.itv.az/itv.m3u8
+#EXTINF:-1 tvg-chno="49" tvg-id="" tvg-name="ATV Azərbaycan (ehtiyat)" tvg-logo="https://i.imgur.com/rDYSoRL.png" group-title="Ehtiyat",ATV Azərbaycan (ehtiyat)
+http://flussonic.izone.az:80/azadazerbaycan/index.m3u8
+#EXTINF:-1 tvg-chno="50" tvg-id="" tvg-name="Xəzər TV (ehtiyat)" tvg-logo="https://yoda.az/logos/xazar.png" group-title="Ehtiyat",Xəzər TV (ehtiyat)
+http://flussonic.izone.az:80/xezertv/index.m3u8
+#EXTINF:-1 tvg-chno="51" tvg-id="" tvg-name="Space TV (ehtiyat)" tvg-logo="https://i.imgur.com/ufvVQJH.png" group-title="Ehtiyat",Space TV (ehtiyat)
+http://flussonic.izone.az:80/spacetv/index.m3u8
+#EXTINF:-1 tvg-chno="52" tvg-id="" tvg-name="ARB (ehtiyat)" tvg-logo="https://i.imgur.com/E97M2OL.png" group-title="Ehtiyat",ARB (ehtiyat)
+http://flussonic.izone.az:80/arb/index.m3u8
+#EXTINF:-1 tvg-chno="53" tvg-id="" tvg-name="Real TV (ehtiyat)" tvg-logo="https://i.imgur.com/e2KFL0R.png" group-title="Ehtiyat",Real TV (ehtiyat)
+http://flussonic.izone.az:80/realtv/index.m3u8
+#EXTINF:-1 tvg-chno="54" tvg-id="" tvg-name="İdman TV (ehtiyat)" tvg-logo="https://i.imgur.com/fM9FOrZ.png" group-title="Ehtiyat",İdman TV (ehtiyat)
+http://flussonic.izone.az:80/idmanaz/index.m3u8
+#EXTINF:-1 tvg-chno="55" tvg-id="" tvg-name="ARB 24 (ehtiyat)" tvg-logo="https://i.imgur.com/mtvIFyq.png" group-title="Ehtiyat",ARB 24 (ehtiyat)
+http://flussonic.izone.az:80/arb24/index.m3u8
+#EXTINF:-1 tvg-chno="56" tvg-id="" tvg-name="CBC Sport (ehtiyat)" tvg-logo="https://i.imgur.com/3mEdjuq.png" group-title="Ehtiyat",CBC Sport (ehtiyat)
+http://erlyvideo.izone.az:80/cbcsporthd/index.m3u8
+#EXTINF:-1 tvg-chno="57" tvg-id="" tvg-name="Dünya TV (ehtiyat)" tvg-logo="https://dunyatv.az/logo.png" group-title="Ehtiyat",Dünya TV (ehtiyat)
+http://flussonic.izone.az:80/dunyatv/index.m3u8
