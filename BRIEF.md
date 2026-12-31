@@ -1,6 +1,6 @@
 # evtv: current task
 
-**Status:** ready
+**Status:** in progress
 **Date:** 2026-12-31
 
 Automatic link check and repair.
@@ -21,7 +21,7 @@ The playlist repairs itself. A channel that does not open in Azerbaijan, or that
 ## Rules
 
 - Runs in GitHub Actions every 6 hours. No Claude needed.
-- A link is replaced only after 3 bad checks in a row, and only by a link that passed the same test.
+- A bad channel is checked again within the same run: 3 checks in about one hour. It is replaced only if it stays bad, and only by a link that passed the same test. (Decided 2026-12-31: waiting for the next runs would take 12 to 18 hours.)
 - A channel that never opened from the test points is marked "cannot be checked" and is not touched.
 - New links come from `BACKUP-LINKS.md` and open public lists, matched by exact channel name or guide id.
 - Never used: links with logins or personal or expiring tokens, paid channels, ways around a block.
