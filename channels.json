@@ -1,0 +1,450 @@
+{
+ "epg": "https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz",
+ "main_group": {
+  "name": "Əsas kanallar",
+  "channels": [
+   "AzTV",
+   "İctimai TV",
+   "ATV Azərbaycan",
+   "Xəzər TV",
+   "Space TV",
+   "ARB",
+   "Real TV",
+   "İdman TV",
+   "CBC Sport",
+   "TRT 1",
+   "Kanal D",
+   "Show TV",
+   "Star TV",
+   "NOW TV",
+   "TRT Müzik",
+   "Kral Pop TV",
+   "Power Türk",
+   "Dream Türk",
+   "Power Türk Akustik",
+   "Power Türk Slow",
+   "Power Türk Taptaze",
+   "Number 1 Aşk",
+   "Number 1 TV",
+   "Power TV",
+   "MTV Azərbaycan",
+   "Россия 1",
+   "НТВ"
+  ]
+ },
+ "groups": [
+  {
+   "name": "Azərbaycan",
+   "country": "az",
+   "channels": [
+    {
+     "name": "AzTV",
+     "id": "AZ.TV.1.tr",
+     "logo": "https://i.imgur.com/snBMMeH.png",
+     "url": "https://operativmm.az/tvs/az/stream9/index.m3u8"
+    },
+    {
+     "name": "İctimai TV",
+     "id": "",
+     "logo": "https://i.imgur.com/HzY4VMo.png",
+     "url": "https://operativmm.az/tvs/ictimai/stream6/index.m3u8",
+     "aliases": [
+      "ITV",
+      "Ictimai Televiziya"
+     ]
+    },
+    {
+     "name": "ATV Azərbaycan",
+     "id": "",
+     "logo": "https://i.imgur.com/rDYSoRL.png",
+     "url": "https://lives.atv.az:5443/ATV_TV_STREAM/streams/atvcanli.m3u8",
+     "aliases": [
+      "ATV",
+      "Azad Azərbaycan"
+     ]
+    },
+    {
+     "name": "Xəzər TV",
+     "id": "",
+     "logo": "https://yoda.az/logos/xazar.png",
+     "url": "https://operativmm.az/tvs/xezer/stream/index.m3u8"
+    },
+    {
+     "name": "Space TV",
+     "id": "",
+     "logo": "https://i.imgur.com/ufvVQJH.png",
+     "url": "https://operativmm.az/tvs/space/stream8/index.m3u8"
+    },
+    {
+     "name": "ARB",
+     "id": "",
+     "logo": "https://i.imgur.com/E97M2OL.png",
+     "url": "https://operativmm.az/tvs/arb/stream5/index.m3u8"
+    },
+    {
+     "name": "Real TV",
+     "id": "",
+     "logo": "https://i.imgur.com/e2KFL0R.png",
+     "url": "https://operativmm.az/tvs/realtv/stream2/index.m3u8"
+    },
+    {
+     "name": "İdman TV",
+     "id": "",
+     "logo": "https://i.imgur.com/fM9FOrZ.png",
+     "url": "https://operativmm.az/tvs/idman/stream4/index.m3u8"
+    },
+    {
+     "name": "CBC Sport",
+     "id": "",
+     "logo": "https://i.imgur.com/3mEdjuq.png",
+     "url": "https://cbcsports-live.lg.mncdn.com/cbcsports_live/cbcsports/playlist.m3u8"
+    },
+    {
+     "name": "Mədəniyyət TV",
+     "id": "",
+     "logo": "https://upload.wikimedia.org/wikipedia/commons/f/fc/M%C9%99d%C9%99niyy%C9%99t_TV_logo.png",
+     "url": "http://flussonic.izone.az:80/medeniyyet/index.m3u8"
+    },
+    {
+     "name": "ARB 24",
+     "id": "",
+     "logo": "https://i.imgur.com/mtvIFyq.png",
+     "url": "https://operativmm.az/tvs/arb24/stream/index.m3u8"
+    },
+    {
+     "name": "ARB Günəş",
+     "id": "",
+     "logo": "https://i.imgur.com/dSg7KUK.png",
+     "url": "http://flussonic.izone.az:80/arbgunesh/index.m3u8"
+    },
+    {
+     "name": "CBC",
+     "id": "",
+     "logo": "https://i.imgur.com/wVT0dwO.png",
+     "url": "http://flussonic.izone.az:80/cbc/index.m3u8"
+    },
+    {
+     "name": "Baku TV",
+     "id": "",
+     "logo": "https://i.imgur.com/r4FzxSg.png",
+     "url": "https://rtmp.baku.tv/hls/bakutv.m3u8"
+    },
+    {
+     "name": "Dünya TV",
+     "id": "",
+     "logo": "https://dunyatv.az/logo.png",
+     "url": "https://stream.dunyatv.az/live/dunyatv.m3u8"
+    },
+    {
+     "name": "Kanal S",
+     "id": "",
+     "logo": "https://yoda.az/logos/start.png",
+     "url": "https://lives.atv.az:5443/KANAL-S/streams/kanals.m3u8"
+    },
+    {
+     "name": "APA TV",
+     "id": "",
+     "logo": "https://yoda.az/logos/apatv.png",
+     "url": "http://stream.apa.tv/apastream/index.m3u8"
+    },
+    {
+     "name": "Kəpəz TV",
+     "id": "",
+     "logo": "https://upload.wikimedia.org/wikipedia/az/thumb/3/3e/K%C9%99p%C9%99z_TV_%282019-h.h.%29.png/500px-K%C9%99p%C9%99z_TV_%282019-h.h.%29.png",
+     "url": "http://85.132.78.122:8050/hls/stream/index.m3u8"
+    },
+    {
+     "name": "MTV Azərbaycan",
+     "id": "",
+     "logo": "https://i.imgur.com/lSBMeBU.png",
+     "url": "http://flussonic.izone.az:80/muztvaz/index.m3u8",
+     "aliases": [
+      "MTV Azerbaijan"
+     ]
+    },
+    {
+     "name": "Show Plus TV",
+     "id": "",
+     "logo": "https://i.imgur.com/Je2DGSG.jpg",
+     "url": "https://rtmp.showplus.tv/hls/myshow.m3u8"
+    },
+    {
+     "name": "Biznes TV",
+     "id": "",
+     "logo": "https://yoda.az/logos/biznestv.png",
+     "url": "https://biznestv.az/hls/live.m3u8"
+    }
+   ]
+  },
+  {
+   "name": "Türkiyə",
+   "country": "tr",
+   "channels": [
+    {
+     "name": "TRT 1",
+     "id": "TRT.1.HD.tr",
+     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/TRT_1_logo_%282021-%29.svg/960px-TRT_1_logo_%282021-%29.svg.png",
+     "url": "https://tv-trt1.medya.trt.com.tr/master.m3u8"
+    },
+    {
+     "name": "Kanal D",
+     "id": "KANAL.D.HD.tr",
+     "logo": "https://i.imgur.com/9o1atM6.png",
+     "url": "https://demiroren.daioncdn.net/kanald/kanald.m3u8?app=kanald_web&ce=3"
+    },
+    {
+     "name": "Show TV",
+     "id": "SHOW.TV.HD.tr",
+     "logo": "https://i.imgur.com/1l7SCCu.png",
+     "url": "https://ciner.daioncdn.net/showtv/showtv.m3u8?app=showtv_web"
+    },
+    {
+     "name": "Star TV",
+     "id": "STAR.TV.HD.tr",
+     "logo": "https://i.imgur.com/9O3DHRB.png",
+     "url": "https://dogus.daioncdn.net/startv/startv.m3u8?app=startv_web"
+    },
+    {
+     "name": "NOW TV",
+     "id": "FOX.HD.tr",
+     "logo": "https://i.imgur.com/5EYjWK7.png",
+     "url": "https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv.m3u8",
+     "aliases": [
+      "NOW"
+     ]
+    },
+    {
+     "name": "Beyaz TV",
+     "id": "BEYAZ.TV.HD.tr",
+     "logo": "https://i.imgur.com/uykIdML.png",
+     "url": "https://beyaztv-live.daioncdn.net/beyaztv/beyaztv.m3u8"
+    },
+    {
+     "name": "TRT Haber",
+     "id": "TRT.HABER.HD.tr",
+     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/TRT_Haber_Eyl%C3%BCl_2020_Logo.svg/960px-TRT_Haber_Eyl%C3%BCl_2020_Logo.svg.png",
+     "url": "https://tv-trthaber.medya.trt.com.tr/master.m3u8"
+    },
+    {
+     "name": "NTV Türkiye",
+     "id": "NTV.HD.tr",
+     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/NTV_%28Turkey%29_logo.svg/960px-NTV_%28Turkey%29_logo.svg.png",
+     "url": "https://dogus.daioncdn.net/ntv/ntv.m3u8?app=ntv_web",
+     "aliases": [
+      "NTV"
+     ]
+    },
+    {
+     "name": "A Haber",
+     "id": "A.HABER.HD.tr",
+     "logo": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Ahaber_Logo.png",
+     "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/ahaber/ahaber.m3u8"
+    },
+    {
+     "name": "Minika Çocuk",
+     "id": "MİNİKA.ÇOCUK.tr",
+     "logo": "https://i.imgur.com/VCywMTv.png",
+     "url": "https://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/minikago_cocuk/minikago_cocuk.m3u8",
+     "aliases": [
+      "Minika Cocuk"
+     ]
+    },
+    {
+     "name": "TRT Avaz",
+     "id": "TRT.AVAZ.HD.tr",
+     "logo": "",
+     "url": "https://tv-trtavaz.medya.trt.com.tr/master.m3u8"
+    },
+    {
+     "name": "TRT Türk",
+     "id": "TRT.TÜRK.tr",
+     "logo": "",
+     "url": "https://tv-trtturk.medya.trt.com.tr/master.m3u8"
+    },
+    {
+     "name": "Euro D",
+     "id": "",
+     "logo": "",
+     "url": "https://live.duhnet.tv/S2/HLS_LIVE/eurodnp/playlist.m3u8"
+    },
+    {
+     "name": "Habertürk",
+     "id": "HABERTÜRK.HD.tr",
+     "logo": "https://i.imgur.com/6Tw3rUp.png",
+     "url": "https://tv.ensonhaber.com/haberturk/haberturk.m3u8"
+    },
+    {
+     "name": "TRT Belgesel",
+     "id": "TRT.BELGESEL.HD.tr",
+     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/TRT_Belgesel_logo_%282019-%29.svg/960px-TRT_Belgesel_logo_%282019-%29.svg.png",
+     "url": "http://flussonic.izone.az:80/trtbelgesel/index.m3u8"
+    },
+    {
+     "name": "TRT Çocuk",
+     "id": "TRT.ÇOCUK.HD.tr",
+     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/TRT_%C3%87ocuk_logo_%282021%29.svg/960px-TRT_%C3%87ocuk_logo_%282021%29.svg.png",
+     "url": "https://tv-trtcocuk.medya.trt.com.tr/master_720.m3u8"
+    },
+    {
+     "name": "TRT Müzik",
+     "id": "TRT.MÜZİK.tr",
+     "logo": "https://i.imgur.com/JgUzRH8.png",
+     "url": "https://tv-trtmuzik.medya.trt.com.tr/master.m3u8"
+    },
+    {
+     "name": "Kral Pop TV",
+     "id": "",
+     "logo": "https://i.imgur.com/ch365lh.png",
+     "url": "https://dogus.daioncdn.net/kralpoptv/kralpoptv.m3u8?app=kralpoptv_web",
+     "aliases": [
+      "Kral Pop"
+     ]
+    },
+    {
+     "name": "Power Türk",
+     "id": "",
+     "logo": "https://i.imgur.com/9OPoXQG.png",
+     "url": "https://livetv.powerapp.com.tr/powerturkTV/powerturkhd.smil/playlist.m3u8",
+     "aliases": [
+      "PowerTürk TV"
+     ]
+    },
+    {
+     "name": "Dream Türk",
+     "id": "",
+     "logo": "https://i.imgur.com/vJ8VaZi.png",
+     "url": "https://live.duhnet.tv/S2/HLS_LIVE/dreamturknp/playlist.m3u8",
+     "aliases": [
+      "Dream Turk TV"
+     ]
+    },
+    {
+     "name": "Power Türk Akustik",
+     "id": "",
+     "logo": "https://i.imgur.com/driabBO.png",
+     "url": "https://livetv.powerapp.com.tr/pturkakustik/akustik.smil/playlist.m3u8",
+     "aliases": [
+      "PowerTürk Akustik"
+     ]
+    },
+    {
+     "name": "Power Türk Slow",
+     "id": "",
+     "logo": "https://i.imgur.com/tQSoQXW.png",
+     "url": "https://livetv.powerapp.com.tr/pturkslow/slow.smil/playlist.m3u8",
+     "aliases": [
+      "PowerTürk Slow"
+     ]
+    },
+    {
+     "name": "Power Türk Taptaze",
+     "id": "",
+     "logo": "https://i.imgur.com/a5nW3HU.png",
+     "url": "https://livetv.powerapp.com.tr/pturktaptaze/taptaze.smil/playlist.m3u8",
+     "aliases": [
+      "PowerTürk Taptaze"
+     ]
+    },
+    {
+     "name": "Number 1 Aşk",
+     "id": "",
+     "logo": "https://i.imgur.com/slwbux7.png",
+     "url": "https://b01c02nl.mediatriple.net/videoonlylive/mtkgeuihrlfwlive/u_stream_5c9e18f9cea15_1/playlist.m3u8",
+     "aliases": [
+      "NR1 Aşk",
+      "Number1 Ask"
+     ]
+    },
+    {
+     "name": "Number 1 TV",
+     "id": "",
+     "logo": "https://i.imgur.com/02cDIBi.png",
+     "url": "https://b01c02nl.mediatriple.net/videoonlylive/mtkgeuihrlfwlive/broadcast_5c9e17cd59e8b.smil/playlist.m3u8",
+     "aliases": [
+      "Number1 TV",
+      "NR1 TV"
+     ]
+    },
+    {
+     "name": "Power TV",
+     "id": "",
+     "logo": "https://i.imgur.com/XSL1gd7.png",
+     "url": "https://livetv.powerapp.com.tr/powerTV/powerhd.smil/playlist.m3u8"
+    }
+   ]
+  },
+  {
+   "name": "Rusiya",
+   "country": "ru",
+   "channels": [
+    {
+     "name": "Россия 1",
+     "id": "",
+     "logo": "https://i.imgur.com/Osd2JHL.png",
+     "url": "https://live.smotrim.ru/vgtrk/0/russia1-hd/index.m3u8",
+     "aliases": [
+      "Russia 1",
+      "Rossiya 1"
+     ]
+    },
+    {
+     "name": "НТВ",
+     "id": "",
+     "logo": "https://i.imgur.com/9r1BKzK.png",
+     "url": "https://cdn-dvr.ntv.ru/ntv0_hd/index.m3u8",
+     "aliases": [
+      "NTV"
+     ]
+    },
+    {
+     "name": "Россия 24",
+     "id": "RUSSIA.24.tr",
+     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Rossiya-24_Logo.svg/960px-Rossiya-24_Logo.svg.png",
+     "url": "https://live.smotrim.ru/vgtrk/0/russia24-hd/index.m3u8",
+     "aliases": [
+      "Russia 24",
+      "Rossiya 24"
+     ]
+    },
+    {
+     "name": "Россия К (Культура)",
+     "id": "",
+     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Russia-Cultura.svg/960px-Russia-Cultura.svg.png",
+     "url": "https://live.smotrim.ru/vgtrk/0/kultura-hd/index.m3u8",
+     "aliases": [
+      "Россия К",
+      "Russia K",
+      "Россия-Культура",
+      "Rossiya Kultura"
+     ]
+    },
+    {
+     "name": "ТВ Центр",
+     "id": "",
+     "logo": "",
+     "url": "https://tvc-hls.cdnvideo.ru/tvc-res/smil:vd9221_2.smil/playlist.m3u8",
+     "aliases": [
+      "ТВЦ",
+      "TV Centre",
+      "TV Center"
+     ]
+    },
+    {
+     "name": "Звезда",
+     "id": "",
+     "logo": "https://i.imgur.com/4PAcpfM.png",
+     "url": "https://tvchannelstream1.tvzvezda.ru/cdn/tvzvezda/playlist.m3u8",
+     "aliases": [
+      "Zvezda"
+     ]
+    },
+    {
+     "name": "Смотрим 100% Детское",
+     "id": "",
+     "logo": "https://i.imgur.com/1hsNeTa.png",
+     "url": "https://stream.smotrim.ru/hls2/fasttv05/playlist_3.m3u8"
+    }
+   ]
+  }
+ ]
+}
