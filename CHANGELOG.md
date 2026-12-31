@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-31, backup links moved out, new links to check
+
+- Group "Ehtiyat" removed from the playlist. Its 11 links are now in `BACKUP-LINKS.md`.
+- Group "Yoxlanacaq": Habertürk was confirmed on the TV in Baku. The old links of ATV Türkiye, TRT Belgesel and TRT Çocuk did not play there and were replaced with 7 other links, numbered per channel.
+- Verified: file format and number of entries. None of the 7 new links could be confirmed from outside Azerbaijan. To be checked in Baku.
+- Roll back: restore the previous version of `evtv.m3u` from the file history.
+
 ## 2026-12-31, group renamed
 
 - Group "Favorilər" is now "Əsas kanallar", so it is not confused with the built-in Favourites list of the app. Channels and order did not change.

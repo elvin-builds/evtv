@@ -2,7 +2,8 @@
 
 ## Overview
 
-A small TV playlist (M3U): 55 channels from Azerbaijan, Turkey and Russia, plus 11 backup links.
+A small TV playlist (M3U): 55 channels from Azerbaijan, Turkey and Russia.
+Second links for 11 channels are in [BACKUP-LINKS.md](BACKUP-LINKS.md) and do not show up in the TV app.
 It contains only links to streams run by others. No video is stored here, and no logins or tokens.
 
 Playlist URL for the TV app:
@@ -17,8 +18,7 @@ Playlist URL for the TV app:
 | Azərbaycan | 21 | main list |
 | Türkiyə | 23 | main list, music channels at the end |
 | Rusiya | 7 | main list |
-| Yoxlanacaq | 4 | not confirmed yet, to be checked in Baku |
-| Ehtiyat | 11 | second link for channels of the main list |
+| Yoxlanacaq | 8 | Habertürk (plays in Baku) and 7 links to be checked for ATV Türkiye, TRT Belgesel, TRT Çocuk; the working ones move to Türkiyə |
 
 ## Changing a channel
 
