@@ -48,7 +48,7 @@
 
 | What you see | Cause | What to do |
 |---|---|---|
-| Issue "No working link: ..." | the link is bad and no better one is known | add a link by hand, or wait for the weekly search |
+| Issue "No working link: ..." | the link is bad and no better one is known | add a link by hand, or wait for the daily search (new Issues: 3 days, older ones: Saturdays) |
 | Issue "Automatic check stopped: too many bad channels" | usually the test service or the network of the run | run the check again. If it repeats, read the log |
 | A channel does not play on the TV, the check says it is fine | TV box, Wi-Fi or home network | open the link in a phone browser on the same Wi-Fi |
 | "Azerbaijan None (429 ...)" in the log | hourly test limit | add the token |

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2027-01-01, daily link search
+
+- The Claude search for new links runs every day at 10:39 in Baku instead of once a week, and only when there is an open Issue.
+- Verified: the schedule was saved. The first run is to be checked.
+- Roll back: turn the scheduled task off in Claude. The automatic check keeps working without it.
+
 ## 2027-01-01, Globalping token
 
 - The secret `GLOBALPING_TOKEN` was added. Each check now prints whether the token is used, never the token itself.
