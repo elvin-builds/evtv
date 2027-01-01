@@ -1,0 +1,105 @@
+name: TV app
+on:
+  push:
+    branches: [test/player]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: evtv}
+      - name: Original source with our change
+        run: |
+          git clone -q https://github.com/Axon07/Channelbox app-src && cd app-src
+          git checkout -q "$(cat ../evtv/player/UPSTREAM)"
+          git -c user.name=ci -c user.email=ci@ci am ../evtv/player/channelbox.patch
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 17}
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Playlists of the real channels, as they are now
+        run: |
+          mkdir real && python3 - <<'P'
+          import sys, re; sys.path.insert(0, "evtv/tools")
+          import check, playlist
+          from concurrent.futures import ThreadPoolExecutor
+          def one(c):
+              n = re.sub(r"\W+", "_", c["name"])
+              try:
+                  b, base = check.get(c["url"]); open(f"real/{n}-1.m3u8", "wb").write(b)
+                  m = check.variant(b.decode("utf-8", "replace"), base)
+                  if m: open(f"real/{n}-2.m3u8", "wb").write(check.get(m)[0])
+              except Exception as e: print(c["name"], str(e)[:80])
+          with ThreadPoolExecutor(20) as p: list(p.map(one, playlist.channels(playlist.load())))
+          P
+          ls real | wc -l
+      - name: All existing tests and the new ones
+        working-directory: app-src
+        env:
+          REAL_PLAYLISTS: ${{ github.workspace }}/real
+          REAL_MAY_CHANGE: "Xəzər_TV-2;CBC-1"
+        run: |
+          ./gradlew --no-daemon testDebugUnitTest -i > ../unit.txt 2>&1; code=$?
+          grep -E '^ *REAL|FAILED|BUILD|tests completed|AssertionError|^e: |error:' ../unit.txt | sed 's/^/TEST /'
+          exit $code
+        shell: bash {0}
+      - name: Count
+        if: always()
+        run: |
+          python3 - <<'P'
+          import glob, xml.etree.ElementTree as E
+          t = f = 0
+          for x in sorted(glob.glob("app-src/app/build/test-results/testDebugUnitTest/*.xml")):
+              r = E.parse(x).getroot(); t += int(r.get("tests")); f += int(r.get("failures")) + int(r.get("errors")); print("UNIT", r.get("name").split(".")[-1], r.get("tests"), "tests,", r.get("failures"), "failed")
+          print("UNIT all:", t, "tests,", f, "failed")
+          P
+      - name: Build
+        working-directory: app-src
+        run: |
+          sudo apt-get -qq install -y ffmpeg >/dev/null
+          tools/testtv/make.sh
+          ./gradlew --no-daemon -q assembleDebug assembleDebugAndroidTest assembleRelease
+          mkdir ../apk && cp app/build/outputs/apk/debug/*.apk app/build/outputs/apk/androidTest/debug/*.apk app/build/outputs/apk/release/*.apk ../apk/ && ls -la ../apk
+      - uses: actions/upload-artifact@v4
+        with: {name: apk, path: apk, retention-days: 7}
+  device:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {api: 28, arch: x86, target: default}      # Android 9, like the Mi TV Stick
+          - {api: 34, arch: x86_64, target: google_apis}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {name: apk, path: apk}
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          cat > run.sh <<'S'
+          set -u
+          adb install -r -g apk/app-debug.apk && adb install -r apk/app-debug-androidTest.apk || exit 1
+          adb logcat -c
+          adb shell am instrument -w -r io.github.elvinbuilds.channelbox.test/androidx.test.runner.AndroidJUnitRunner > out.txt
+          adb logcat -d > log.txt
+          grep -oE 'PLAY .*' log.txt | sort -u
+          grep -E 'INSTRUMENTATION_STATUS: (test|stack)=|AssertionError|INSTRUMENTATION_STATUS_CODE: -2|^OK|^FAILURES|Tests run' out.txt | sed 's/^/DEVICE /' | uniq
+          tail -5 out.txt | sed 's/^/DEVICE /'
+          grep -q '^OK (' out.txt
+          S
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          arch: ${{ matrix.arch }}
+          target: ${{ matrix.target }}
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: bash run.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "device-${{ matrix.api }}", path: "*.txt", retention-days: 7}
