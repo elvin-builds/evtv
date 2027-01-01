@@ -1,0 +1,2 @@
+# Two entries written at the same time are both kept
+CHANGELOG.md merge=union
