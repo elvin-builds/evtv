@@ -1,5 +1,14 @@
 # Changelog
 
+## 2027-01-01, freezing is checked from Azerbaijan too
+
+- GitHub's servers are abroad, so local channels looked frozen there while they played well in Baku. Now a channel that freezes at GitHub is also followed for about 3 minutes from a test point in Azerbaijan: do new pieces keep coming, and do they load?
+- Local channels that move on normally are no longer called bad. Turkish and Russian channels still get a better link when they freeze at GitHub.
+- A stream that has stopped in Azerbaijan as well counts as "stands still": a new link is searched, and without one the channel is hidden. A hidden channel comes back only if its stream moves on.
+- Verified from Azerbaijan on 10 links: AzTV, ATV Azərbaycan, CBC, Baku TV, Kanal S, APA TV and Kəpəz TV moved on 94 to 100% of the time with every piece loading. The old NOW TV link missed 2 of 6 playlists and was not called healthy. Stopped streams only in a local test.
+- Not possible: counting freezes from Azerbaijan like a player, because a test point reads only 10 KB at a time. About 15 tests per channel.
+- Roll back: revert the commit.
+
 ## 2027-01-01, channels that do not work are hidden and come back by themselves
 
 - Approved by the owner: the TV list holds only working channels. A channel that does not open, or has no sound or no picture, and for which no better link is found, is hidden on the TV. It stays in `channels.json` with `hidden`, is checked in every run, and links for it are still searched. When a link works it comes back to its old place and number. No group is added.

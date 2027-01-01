@@ -20,8 +20,9 @@ SHARED_LIST, SHARED_GROUPS = f"{RAW}Free-TV/IPTV/master/playlist.m3u8", {"Azerba
 PROXIES = (".onrender.com", ".workers.dev", ".vercel.app", ".herokuapp.com")  # private relays that work around a site's own links
 MAX_BAD = 10          # more bad channels than this = the check itself is probably wrong, change nothing
 MAX_CANDIDATES = 5    # new links tested per channel
-HIDE = ("does not open", "has no sound", "has no picture")  # a channel with one of these and no better link is hidden.
-# Freezing does not hide: it is measured from GitHub, far away, and such a channel often plays well in Azerbaijan.
+HIDE = ("does not open", "has no sound", "has no picture", "stands still")  # a channel with one of these and no better link is hidden.
+# Freezing alone does not hide: it is measured from GitHub, far away, and such a channel often plays well in Azerbaijan.
+# az_flow() looks from Azerbaijan whether the stream itself has stopped ("stands still").
 START_BUFFER = 6.0    # seconds of video before the simulated player starts
 slots = threading.Semaphore(8)  # tests in Azerbaijan at the same time
 SECRET_KEYS = {"st", "e", "exp", "expires", "token", "tkn", "sig", "sign", "signature", "hash", "hdnts", "hdnea", "auth", "key",
@@ -292,6 +293,56 @@ def az_live(url, points=6, tries=2, pause=40):
         return None, str(e), None
 
 
+def moved(polls):
+    """Share of real time that a live stream moved on. polls = [(time, media playlist, cut)]. None = cannot tell."""
+    points = []
+    for t, text, cut in polls:
+        segs = segments(text, "", cut)
+        if segs:
+            points.append((t, segs[0][0], segs[-1][0], cut, sum(s[1] for s in segs) / len(segs)))
+    if len(points) < 2 or points[-1][0] - points[0][0] < 60:
+        return None
+    a, b = points[0], points[-1]
+    # A playlist that was cut shows only its start, so the start is compared then, otherwise the newest piece.
+    steps = b[1] - a[1] if a[3] or b[3] else b[2] - a[2]
+    if steps < 0:
+        return None  # the server restarted its numbering
+    return steps * (a[4] + b[4]) / 2 / (b[0] - a[0])
+
+
+def az_flow(url, polls=6, pause=33):
+    """Opens the playlist from one point in Azerbaijan for about 3 minutes: do new pieces keep coming, and do they load?
+
+    Returns (True = moves on, False = stands still, None = cannot tell, note).
+    """
+    try:
+        first = next((r for r in globalping(url, [{"country": "AZ", "limit": 6}]) if text_of(r)), None)
+        if not first:
+            return None, "does not open"
+        r = globalping(url, [{"country": "AZ", "asn": first["probe"]["asn"], "limit": 1}])[0]
+        same, media = r["mid"], variant(text_of(r), url) or url
+        seen, missed, pieces = [], 0, []
+        for n in range(polls):
+            if n:
+                time.sleep(pause)
+            r = globalping(media, same)[0]
+            body = text_of(r)
+            if not body:
+                missed += 1
+                continue
+            seen.append((time.time(), body, bool(r["result"].get("truncated"))))
+            if n % 2 == 0 and (segs := segments(*[body, media, seen[-1][2]])):
+                pieces.append(globalping(segs[-1][2], same)[0]["result"].get("statusCode") in (200, 206))
+        share = moved(seen)
+        note = f"moved {share:.0%} of the time, " if share is not None else "movement not clear, "
+        note += f"{missed} of {polls} playlists missed, {pieces.count(False)} of {len(pieces)} pieces did not load"
+        if missed > 1 or pieces.count(False) > 1:
+            return False if missed >= polls - 1 or (pieces and not any(pieces)) else None, note
+        return None if share is None else share >= 0.75, note
+    except Unknown as e:
+        return None, str(e)
+
+
 # ---------- finding new links ----------
 
 FOLD = str.maketrans("ıəşçğöü", "iescgou")
@@ -522,6 +573,21 @@ def main():
     reasons = {c["name"]: r for c in bad if (r := verdict(results[c["name"]], known[c["name"]]))}
     back = [c["name"] for c in bad if c["name"] in hidden and c["url"] not in c.get("bad_links", []) and works(results[c["name"]])]
     reasons = {n: r for n, r in {**reasons, **{n: reasons.get(n, r) for n, r in hidden.items()}}.items() if n not in back}
+    look = [c for c in bad if c["name"] in back or reasons.get(c["name"]) in ("freezes", "stands still")]
+    if many <= 2 * MAX_BAD and look:
+        with ThreadPoolExecutor(3) as pool:
+            flows = dict(zip([c["name"] for c in look], pool.map(lambda c: az_flow(c["url"]), look)))
+        for c in look:
+            n, (flow, note) = c["name"], flows[c["name"]]
+            print(f"{n}: from Azerbaijan over 3 minutes: {note}")
+            if n in hidden:
+                if n in back and flow is not True:  # back only when it is sure
+                    back.remove(n)
+                    reasons[n] = hidden[n]
+            elif flow is False:
+                reasons[n] = "stands still"
+            elif flow and c["country"] == "az":  # local servers are far from GitHub: fine in Azerbaijan is fine
+                del reasons[n]
     problems, changes, hide = {}, [], {}
     if many > 2 * MAX_BAD or len(reasons.keys() - hidden.keys()) > MAX_BAD:
         back = []
