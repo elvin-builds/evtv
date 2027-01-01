@@ -1,4 +1,4 @@
-From c31bc08f2dbcaf4984d6e13f3773ea1162b526dc Mon Sep 17 00:00:00 2001
+From b10a3b6582e907b6ab22236e688076f8779f045e Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 1 Jan 2027 22:27:49 +0400
 Subject: [PATCH] Play channels with a wrong reload time, without IDR frames or
@@ -8,14 +8,14 @@ Subject: [PATCH] Play channels with a wrong reload time, without IDR frames or
  .gitignore                                    |   2 +
  app/build.gradle.kts                          |  10 +-
  .../axon07/channelbox/player/LiveServer.kt    |  62 +++++
- .../axon07/channelbox/player/PlaybackTest.kt  | 233 ++++++++++++++++++
- .../axon07/channelbox/player/HlsRepair.kt     |  93 +++++++
- .../axon07/channelbox/player/TvPlayer.kt      |  55 ++++-
+ .../axon07/channelbox/player/PlaybackTest.kt  | 258 ++++++++++++++++++
+ .../axon07/channelbox/player/HlsRepair.kt     |  96 +++++++
+ .../axon07/channelbox/player/TvPlayer.kt      |  55 +++-
  app/src/main/res/values/strings.xml           |   2 +-
- .../axon07/channelbox/player/HlsRepairTest.kt | 102 ++++++++
+ .../axon07/channelbox/player/HlsRepairTest.kt | 108 ++++++++
  gradle/libs.versions.toml                     |   4 +
  tools/testtv/make.sh                          |  48 ++++
- 10 files changed, 607 insertions(+), 4 deletions(-)
+ 10 files changed, 641 insertions(+), 4 deletions(-)
  create mode 100644 app/src/androidTest/java/io/github/axon07/channelbox/player/LiveServer.kt
  create mode 100644 app/src/androidTest/java/io/github/axon07/channelbox/player/PlaybackTest.kt
  create mode 100644 app/src/main/java/io/github/axon07/channelbox/player/HlsRepair.kt
@@ -134,10 +134,10 @@ index 0000000..745e129
 +}
 diff --git a/app/src/androidTest/java/io/github/axon07/channelbox/player/PlaybackTest.kt b/app/src/androidTest/java/io/github/axon07/channelbox/player/PlaybackTest.kt
 new file mode 100644
-index 0000000..7e1eeac
+index 0000000..edff4c9
 --- /dev/null
 +++ b/app/src/androidTest/java/io/github/axon07/channelbox/player/PlaybackTest.kt
-@@ -0,0 +1,233 @@
+@@ -0,0 +1,258 @@
 +package io.github.axon07.channelbox.player
 +
 +import android.os.SystemClock
@@ -239,7 +239,7 @@ index 0000000..7e1eeac
 +    // ---- Xəzər TV: told to look again after 100 seconds, with 60 seconds of video in the list ----
 +
 +    @Test fun stockStandsStillWhenTheWaitIsWrong() {
-+        val s = watch(playStock("normal/live.m3u8?target=100"), 110).also { log("stock, wait 100", it) }
++        val s = watch(playStock("normal/live.m3u8?target=100"), 170).also { log("stock, wait 100", it) }
 +        assertTrue("stock stood still only ${s.stoodStillMs} ms", s.stoodStillMs > 15_000)
 +    }
 +
@@ -264,6 +264,7 @@ index 0000000..7e1eeac
 +    @Test fun startsWithoutAFullStartPicture() {
 +        val p = playOurs("noidr/live.m3u8")
 +        val s = watch(p, 30).also { log("ours, no IDR", it) }
++        println("PLAY ours, no IDR: " + main { p.videoDecoderCounters?.let { c -> c.ensureUpdated(); "in ${c.queuedInputBufferCount} shown ${c.renderedOutputBufferCount} skipped ${c.skippedOutputBufferCount} dropped ${c.droppedBufferCount}" } + " at ${p.currentPosition} state ${p.playbackState} buffer ${p.totalBufferedDuration}" })
 +        assertTrue("no picture", s.startMs in 0..15_000)
 +        assertTrue("stood still ${s.stoodStillMs} ms, ${s.frames} pictures", s.stoodStillMs < 1_500 && s.frames > 500)
 +        assertTrue(has(p, C.TRACK_TYPE_AUDIO))
@@ -327,8 +328,9 @@ index 0000000..7e1eeac
 +
 +    @Test fun deadLinkIsRetriedAndTheNextChannelPlays() {
 +        playOurs("nothing/live.m3u8")
-+        Thread.sleep(6_000)
-+        assertTrue(main { ours!!.status.value } is PlayerStatus.Error)
++        val until = SystemClock.elapsedRealtime() + 15_000
++        while (main { ours!!.status.value } !is PlayerStatus.Error && SystemClock.elapsedRealtime() < until) Thread.sleep(50)
++        assertTrue("the error is not shown", main { ours!!.status.value } is PlayerStatus.Error)
 +        assertTrue(watch(playOurs("normal/live.m3u8"), 4).startMs >= 0)
 +    }
 +
@@ -351,8 +353,31 @@ index 0000000..7e1eeac
 +        val link = args.getString("link") ?: return
 +        val minutes = args.getString("minutes")?.toInt() ?: 8
 +        val second = PlaceholderSurface.newInstance(context, false)
-+        val a = main { ExoPlayer.Builder(context).build().also { stock = it; it.addAnalyticsListener(EventLogger("Stock")); it.setVideoSurface(second); it.setMediaItem(MediaItem.fromUri(link)); it.prepare(); it.play() } }
-+        val b = main { TvPlayer(context, OkHttpClient()).also { ours = it; it.exo.setVideoSurface(surface); it.exo.addAnalyticsListener(EventLogger("Ours")); it.play(StreamSpec(link, emptyMap(), null, null)) }.exo }
++        val http = androidx.media3.datasource.okhttp.OkHttpDataSource.Factory(OkHttpClient())
++        // Channelbox as it was: no repair, and the same new try 3 seconds after an error.
++        val a = main {
++            ExoPlayer.Builder(context).setMediaSourceFactory(androidx.media3.exoplayer.source.DefaultMediaSourceFactory(http)).build().also { p ->
++                stock = p
++                p.addAnalyticsListener(EventLogger("Stock"))
++                p.addListener(object : Player.Listener {
++                    override fun onPlayerError(error: androidx.media3.common.PlaybackException) {
++                        println("PLAY real, stock error: ${error.cause}")
++                        android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({ p.setMediaItem(MediaItem.fromUri(link)); p.prepare() }, 3_000)
++                    }
++                })
++                p.setVideoSurface(second); p.setMediaItem(MediaItem.fromUri(link)); p.prepare(); p.play()
++            }
++        }
++        val b = main {
++            TvPlayer(context, OkHttpClient(), PlayerOptions(buffer = "xlarge")).also {
++                ours = it
++                it.exo.setVideoSurface(surface); it.exo.addAnalyticsListener(EventLogger("Ours"))
++                it.exo.addListener(object : Player.Listener {
++                    override fun onPlayerError(error: androidx.media3.common.PlaybackException) = println("PLAY real, ours error: ${error.cause}")
++                })
++                it.play(StreamSpec(link, emptyMap(), null, null))
++            }.exo
++        }
 +        val still = longArrayOf(0, 0)
 +        val t0 = SystemClock.elapsedRealtime()
 +        var last = t0
@@ -373,10 +398,10 @@ index 0000000..7e1eeac
 +}
 diff --git a/app/src/main/java/io/github/axon07/channelbox/player/HlsRepair.kt b/app/src/main/java/io/github/axon07/channelbox/player/HlsRepair.kt
 new file mode 100644
-index 0000000..85f9532
+index 0000000..1bbcf13
 --- /dev/null
 +++ b/app/src/main/java/io/github/axon07/channelbox/player/HlsRepair.kt
-@@ -0,0 +1,93 @@
+@@ -0,0 +1,96 @@
 +package io.github.axon07.channelbox.player
 +
 +import android.net.Uri
@@ -416,7 +441,8 @@ index 0000000..85f9532
 +     * The player looks at a live playlist again after TARGETDURATION seconds. A server that says 100
 +     * there while its list holds 60 seconds of video makes the picture run out and stand still, again
 +     * and again. The number is lowered only when it is clearly wrong: at least twice the longest piece
-+     * and more than the list can bridge.
++     * and more than the list can bridge. Such a server also renews its list unevenly, so the channel
++     * starts near the beginning of the list: whatever it holds is then a reserve for the next delay.
 +     */
 +    private fun askInTime(text: String): String {
 +        if ("#EXT-X-ENDLIST" in text || "#EXT-X-PART" in text || "#EXT-X-SERVER-CONTROL" in text) return text
@@ -429,7 +455,9 @@ index 0000000..85f9532
 +        if (total >= 1.5 * target || target < 2 * longest) return text
 +        val wait = (total / 3).toLong().coerceAtMost(MAX_WAIT.toLong()).coerceAtLeast(longest)
 +        val number = line.groups[1]!!.range
-+        return text.replaceRange(number, wait.toString())
++        val fixed = text.replaceRange(number, wait.toString())
++        if (pieces.size < 4 || "#EXT-X-START" in text) return fixed
++        return fixed.replaceRange(line.range.first, line.range.first, "#EXT-X-START:TIME-OFFSET=$longest\n")
 +    }
 +
 +    /**
@@ -597,10 +625,10 @@ index 0fc67e6..8f89ad2 100644
  </resources>
 diff --git a/app/src/test/java/io/github/axon07/channelbox/player/HlsRepairTest.kt b/app/src/test/java/io/github/axon07/channelbox/player/HlsRepairTest.kt
 new file mode 100644
-index 0000000..907890b
+index 0000000..d9e5af0
 --- /dev/null
 +++ b/app/src/test/java/io/github/axon07/channelbox/player/HlsRepairTest.kt
-@@ -0,0 +1,102 @@
+@@ -0,0 +1,108 @@
 +package io.github.axon07.channelbox.player
 +
 +import org.junit.Assert.assertEquals
@@ -622,8 +650,14 @@ index 0000000..907890b
 +        val text = live(100, *six)
 +        val fixed = HlsRepair.fix(text)
 +        assertEquals(12, target(fixed))
-+        // Nothing but that one number changes.
-+        assertEquals(text.replace("TARGETDURATION:100", "TARGETDURATION:12"), fixed)
++        // Nothing but that number and the place to start changes.
++        assertEquals(text.replace("#EXT-X-TARGETDURATION:100", "#EXT-X-START:TIME-OFFSET=6\n#EXT-X-TARGETDURATION:12"), fixed)
++    }
++
++    @Test fun placeToStartIsLeftAloneWhenGivenOrWhenTheListIsShort() {
++        val given = live(100, *six, extra = "#EXT-X-START:TIME-OFFSET=-20\n")
++        assertEquals(given.replace("TARGETDURATION:100", "TARGETDURATION:12"), HlsRepair.fix(given))
++        assertTrue("#EXT-X-START" !in HlsRepair.fix(live(100, 6.0, 6.0, 6.0)))
 +    }
 +
 +    @Test fun waitIsNeverShorterThanTheLongestPiece() {

@@ -88,14 +88,17 @@ jobs:
           adb logcat -c
           [ -n "$LINK" ] && WHAT="-e class io.github.axon07.channelbox.player.PlaybackTest#realLinksSideBySide -e link $LINK -e minutes 12" || WHAT=""
           adb logcat -G 16M
+          if [ -n "$LINK" ]; then   # how the server itself renews the list
+            (t0=$(date +%s); old=; for i in $(seq 1 400); do new=$(curl -sL -m 5 "$LINK" | tr -d '\r' | awk -F: '/MEDIA-SEQUENCE/{m=$2} /^#EXTINF/{n++; s+=$2} END{print m, n, s}'); [ "$new" != "$old" ] && echo "PLAY server $(printf %04d $(( $(date +%s) - t0 ))) s: first piece, pieces, seconds: $new"; old=$new; sleep 2; done) > server.txt &
+          fi
           adb shell am instrument -w -r $WHAT io.github.elvinbuilds.channelbox.test/androidx.test.runner.AndroidJUnitRunner > out.txt
           adb logcat -d > log.txt
-          grep -oE 'PLAY .*' log.txt | sort -u
+          grep -oE 'PLAY .*' log.txt | sort -u; [ -f server.txt ] && cat server.txt
           grep -E 'INSTRUMENTATION_STATUS: (test|stack)=|AssertionError|INSTRUMENTATION_STATUS_CODE: -2|^OK|^FAILURES|Tests run' out.txt | sed 's/^/DEVICE /' | uniq
           # what happened inside each test that failed
           for t in $(tr -d '\r' < out.txt | awk -F'test=' '/STATUS: test=/{t=$2} /STATUS_CODE: -2/{print t}' | sort -u) ${LINK:+realLinksSideBySide}; do
             echo "WHY ==== $t"
-            sed -n "/TestRunner: started: $t(/,/TestRunner: finished: $t(/p" log.txt | grep -E ' (Ours|Stock) *:|SERVER|FATAL|CodecException|PlaybackTest.kt|MediaCodecRenderer|ExoPlayerImplInternal' | grep -vE 'loadStarted|downstreamFormat|volume|surfaceSize|audioAttributes|audioSession' | cut -c7-240 | head -$([ -n "$LINK" ] && echo 400 || echo 70) | sed 's/^/WHY /'
+            sed -n "/TestRunner: started: $t(/,/TestRunner: finished: $t(/p" log.txt | grep -E ' (Ours|Stock) *:|SERVER|FATAL|CodecException|PlaybackTest.kt|MediaCodecRenderer|ExoPlayerImplInternal' | grep -vE 'loadStarted|downstreamFormat|volume|surfaceSize|      at |: +(period|window|group) \[|: +\]|: \]|timeline|Metadata|loading \[|audioAttributes|audioSession' | cut -c7-240 | head -$([ -n "$LINK" ] && echo 150 || echo 110) | sed 's/^/WHY /'
           done
           grep -E 'PlaybackTest.kt:' out.txt | sort -u | sed 's/^/DEVICE /'
           tail -5 out.txt | sed 's/^/DEVICE /'
