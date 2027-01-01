@@ -1,5 +1,13 @@
 # Changelog
 
+## 2027-01-02, own build of Channelbox against standing pictures
+
+- New in `player/`: a patch for Channelbox (GPLv3), its tests, the workflow "TV app" and the release script. Not on the TV yet.
+- Xəzər TV measured with the real link, 12 minutes, both players side by side on a virtual Android 14: the player as it was stood still 281 seconds in 7 stops, ours 0 seconds after the 4 seconds of opening. Besides the wrong number of 100 the server renews its list unevenly, once not for about 45 seconds. So the app looks again after 12 seconds at most and starts near the beginning of the list, to have a reserve.
+- Also: channels without IDR frames start, and sound that the list of qualities does not name is found.
+- Verified: all tests of Channelbox and the new ones, the playlists of all real channels (only Xəzər TV and the original CBC link may change), 13 playback tests on Android 14 and on Android 9. Limit: the software decoder of the virtual Android 9 stops on a channel without IDR frames, so MTV Azərbaycan has to be tried on the TV itself.
+- Roll back: the original Channelbox stays on the TV; revert the commit.
+
 ## 2027-01-01, the result of a check is no longer lost when the repo changes meanwhile
 
 - The run of 19:52 to 21:43 checked everything but could not save: the repo was edited during the run and both had changed the same lines. Nothing broke, the older result stayed.

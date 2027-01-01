@@ -44,6 +44,18 @@ How a check works:
 
 Limits: the check cannot see problems of the TV box or its Wi-Fi, freezes that happen only on the way to one home network, or whether a new link shows the right channel. Channels that open neither from Azerbaijan nor from GitHub are never changed.
 
+### The TV app
+
+`player/` holds our own build of [Channelbox](https://github.com/Axon07/Channelbox) (GPLv3), named **Channelbox EV**. It installs beside the original and does not replace it. Three faults of channels are bridged, every other channel is played as before:
+
+| Fault of the channel | Example | What the app does |
+|---|---|---|
+| tells the player to look again after 100 seconds but lists only 60 seconds of video | Xəzər TV | looks again in time and keeps more in reserve |
+| never sends a full start picture (IDR frame) | MTV Azərbaycan | starts from an ordinary I frame, only if nothing reached the decoder |
+| its list of qualities does not name the sound | CBC (original link) | lets the player find the sound itself |
+
+`.github/workflows/player.yml` takes the original source (`player/UPSTREAM`), applies `player/channelbox.patch`, runs all tests, plays test channels on Android 9 and 14 and, only if all passed, signs and publishes the release (`player/release.sh`).
+
 ## Getting started
 
 Change a channel:

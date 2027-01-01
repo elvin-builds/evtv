@@ -42,6 +42,38 @@
 - How to know it worked: the channel is gone from, or back in, `evtv.m3u`. All other channels keep their numbers.
 - Rollback: revert the commit.
 
+### Make the signing key (once)
+
+Purpose: Android installs a new version over the old one only if both carry the same signature.
+
+1. Check before: Settings, Secrets and variables, Actions has no `APK_PASSWORD`.
+2. In the password manager make a random password of at least 24 characters, item name `evtv APK_PASSWORD`. It is never written in the repo or in a chat.
+3. Add it as repository secret `APK_PASSWORD`.
+4. Actions, TV app, newest run, "Re-run failed jobs".
+
+Worked if: `player/signing-key.enc` is in the repo and there is a release with `evtv.apk`. Rollback: delete the secret, the file and the release, only as long as the app is not on the TV. If the password is lost, later versions need an uninstall and a new install.
+
+### Install the TV app
+
+Check before: on the TV, in the original Channelbox, Settings, Backup: save the settings to a file.
+
+1. On the TV install "Downloader" (AFTVnews) from Google Play and allow it to install unknown apps.
+2. Address: `github.com/elvin-builds/evtv/releases/latest/download/evtv.apk`. The Google TV app on a phone can type it.
+3. Open Channelbox EV, restore the backup or add the playlist address from the README, set the reload to 6 hours.
+
+Worked if: Xəzər TV plays 10 minutes without standing still. Rollback: open the original Channelbox, it stays as it was; remove Channelbox EV.
+
+### New version of the TV app
+
+1. Change the source: clone Channelbox at `player/UPSTREAM`, `git am player/channelbox.patch`, change, amend the commit, `git format-patch -1 --stdout > player/channelbox.patch`. For a newer original: rebase the commit and write the new commit id to `player/UPSTREAM`.
+2. Raise `player/VERSION` and push. The workflow tests, signs and publishes.
+
+Worked if: the run is green and the release is there. The app on the TV offers the update itself. Rollback: a higher version with the old patch, because Android does not install a lower version over a higher one.
+
+### Compare one real channel in the old and the new player
+
+Actions, TV app, "Run workflow", link of the channel. Result: lines `PLAY real` in the log of the job `real`, every 10 seconds, with the seconds both players stood still.
+
 ## Recovery
 
 ### Put an old link back

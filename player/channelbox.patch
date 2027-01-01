@@ -1,0 +1,830 @@
+From ef86e88bab931973deb832117dcfe12e46fb88c2 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 1 Jan 2027 22:27:49 +0400
+Subject: [PATCH] Play channels with a wrong reload time, without IDR frames or
+ with unnamed sound
+
+---
+ .gitignore                                    |   2 +
+ app/build.gradle.kts                          |  10 +-
+ .../axon07/channelbox/player/LiveServer.kt    |  62 ++++
+ .../axon07/channelbox/player/PlaybackTest.kt  | 270 ++++++++++++++++++
+ .../axon07/channelbox/player/HlsRepair.kt     |  96 +++++++
+ .../axon07/channelbox/player/TvPlayer.kt      |  55 +++-
+ app/src/main/res/values/strings.xml           |   2 +-
+ .../axon07/channelbox/player/HlsRepairTest.kt | 108 +++++++
+ gradle/libs.versions.toml                     |   4 +
+ tools/testtv/make.sh                          |  48 ++++
+ 10 files changed, 653 insertions(+), 4 deletions(-)
+ create mode 100644 app/src/androidTest/java/io/github/axon07/channelbox/player/LiveServer.kt
+ create mode 100644 app/src/androidTest/java/io/github/axon07/channelbox/player/PlaybackTest.kt
+ create mode 100644 app/src/main/java/io/github/axon07/channelbox/player/HlsRepair.kt
+ create mode 100644 app/src/test/java/io/github/axon07/channelbox/player/HlsRepairTest.kt
+ create mode 100755 tools/testtv/make.sh
+
+diff --git a/.gitignore b/.gitignore
+index a6b18b9..6bf4393 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -11,3 +11,5 @@
+ .cxx/
+ *.keystore
+ *.jks
++
++app/src/androidTest/assets/
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index d8f26c4..c83a60d 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -23,14 +23,16 @@ android {
+     compileSdk = 35
+ 
+     defaultConfig {
+-        applicationId = "io.github.axon07.channelbox"
++        // Its own id: installs beside the original Channelbox instead of replacing it.
++        applicationId = "io.github.elvinbuilds.channelbox"
++        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+         // 21 = Android 5.0, so old/cheap Android TV boxes still work.
+         minSdk = 21
+         targetSdk = 35
+         versionCode = appVersionCode
+         versionName = appVersionName
+         // GitHub repo the in-app updater checks for new releases.
+-        buildConfigField("String", "UPDATE_REPO", "\"Axon07/Channelbox\"")
++        buildConfigField("String", "UPDATE_REPO", "\"elvin-builds/evtv\"")
+     }
+ 
+     signingConfigs {
+@@ -140,4 +142,8 @@ dependencies {
+     testImplementation(libs.junit)
+     testImplementation(libs.kxml2)
+     testImplementation(libs.okhttp.mockwebserver)
++
++    androidTestImplementation(libs.androidx.test.runner)
++    androidTestImplementation(libs.androidx.test.junit)
++    androidTestImplementation(libs.okhttp.mockwebserver)
+ }
+diff --git a/app/src/androidTest/java/io/github/axon07/channelbox/player/LiveServer.kt b/app/src/androidTest/java/io/github/axon07/channelbox/player/LiveServer.kt
+new file mode 100644
+index 0000000..745e129
+--- /dev/null
++++ b/app/src/androidTest/java/io/github/axon07/channelbox/player/LiveServer.kt
+@@ -0,0 +1,62 @@
++package io.github.axon07.channelbox.player
++
++import androidx.test.platform.app.InstrumentationRegistry
++import okhttp3.mockwebserver.Dispatcher
++import okhttp3.mockwebserver.MockResponse
++import okhttp3.mockwebserver.MockWebServer
++import okhttp3.mockwebserver.RecordedRequest
++import okio.Buffer
++
++/**
++ * A small TV station: serves the prepared pieces as live channels whose playlist moves on with the
++ * clock, one 6 second piece at a time, with a choice of the mistakes real servers make.
++ *
++ * /CHANNEL/live.m3u8?target=100&window=10   live playlist
++ * /CHANNEL/master.m3u8?codecs=avc1.42c01e   list of qualities pointing at it
++ * /CHANNEL/film.m3u8                        finished playlist
++ */
++class LiveServer {
++    private val assets = InstrumentationRegistry.getInstrumentation().context.assets
++    private val startedAt = System.currentTimeMillis()
++    private val server = MockWebServer()
++    val playlistLooks = java.util.concurrent.atomic.AtomicInteger()
++
++    init {
++        server.dispatcher = object : Dispatcher() {
++            override fun dispatch(request: RecordedRequest): MockResponse = runCatching { answer(request) }
++                .getOrElse { MockResponse().setResponseCode(404) }
++                .also { println("SERVER ${request.path} ${it.status}") }
++        }
++        server.start(java.net.InetAddress.getByName("127.0.0.1"), 0)
++    }
++
++    private val base = "http://127.0.0.1:${server.port}/"
++    fun url(path: String) = base + path
++    fun stop() = server.shutdown()
++
++    private fun answer(request: RecordedRequest): MockResponse {
++        val url = request.requestUrl!!
++        val (channel, file) = url.pathSegments
++        val pieces = assets.list(channel)!!.filter { it.startsWith("p") }.sorted()
++        val init = if ("init.mp4" in assets.list(channel)!!) "#EXT-X-MAP:URI=\"init.mp4\"\n" else ""
++        fun text(s: String) = MockResponse().setHeader("Content-Type", "application/vnd.apple.mpegurl").setBody(s)
++        return when (file) {
++            "master.m3u8" -> text(
++                "#EXTM3U\n" + (url.queryParameter("audio")?.let { "#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"a\",NAME=\"az\",DEFAULT=YES,AUTOSELECT=YES,URI=\"/$it/live.m3u8\"\n" } ?: "") +
++                    "#EXT-X-STREAM-INF:BANDWIDTH=400000,RESOLUTION=320x180" +
++                    (url.queryParameter("codecs")?.let { ",CODECS=\"$it\"" } ?: "") +
++                    (url.queryParameter("audio")?.let { ",AUDIO=\"a\"" } ?: "") + "\nlive.m3u8\n"
++            )
++            "film.m3u8" -> text("#EXTM3U\n#EXT-X-VERSION:7\n#EXT-X-TARGETDURATION:6\n$init" + pieces.take(3).joinToString("") { "#EXTINF:6.0,\n$it\n" } + "#EXT-X-ENDLIST\n")
++            "live.m3u8" -> {
++                playlistLooks.incrementAndGet()
++                val window = url.queryParameter("window")?.toInt() ?: 10
++                val first = ((System.currentTimeMillis() - startedAt) / 6000).toInt()
++                check(first + window <= pieces.size) { "the recording is over" }
++                text("#EXTM3U\n#EXT-X-VERSION:7\n#EXT-X-TARGETDURATION:${url.queryParameter("target") ?: 6}\n#EXT-X-MEDIA-SEQUENCE:$first\n$init" +
++                    pieces.subList(first, first + window).joinToString("") { "#EXTINF:6.0,\n$it\n" })
++            }
++            else -> MockResponse().setBody(Buffer().write(assets.open("$channel/$file").readBytes()))
++        }
++    }
++}
+diff --git a/app/src/androidTest/java/io/github/axon07/channelbox/player/PlaybackTest.kt b/app/src/androidTest/java/io/github/axon07/channelbox/player/PlaybackTest.kt
+new file mode 100644
+index 0000000..e135c0a
+--- /dev/null
++++ b/app/src/androidTest/java/io/github/axon07/channelbox/player/PlaybackTest.kt
+@@ -0,0 +1,270 @@
++package io.github.axon07.channelbox.player
++
++import android.os.SystemClock
++import androidx.annotation.OptIn
++import androidx.media3.common.C
++import androidx.media3.common.MediaItem
++import androidx.media3.common.Player
++import androidx.media3.common.util.UnstableApi
++import androidx.media3.exoplayer.ExoPlayer
++import androidx.media3.exoplayer.util.EventLogger
++import androidx.media3.exoplayer.video.PlaceholderSurface
++import androidx.test.ext.junit.runners.AndroidJUnit4
++import androidx.test.platform.app.InstrumentationRegistry
++import io.github.axon07.channelbox.data.StreamSpec
++import okhttp3.OkHttpClient
++import org.junit.After
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertFalse
++import org.junit.Assert.assertTrue
++import org.junit.Before
++import org.junit.Test
++import org.junit.runner.RunWith
++
++/**
++ * Plays real video on a device. Each fault is first shown to break the player as it was ("stock…"),
++ * then the same channel has to play in ours. If a stock test ever fails, the fault is not
++ * reproduced any more and the test beside it proves nothing.
++ */
++@OptIn(UnstableApi::class)
++@RunWith(AndroidJUnit4::class)
++class PlaybackTest {
++    private val instrumentation = InstrumentationRegistry.getInstrumentation()
++    private val context = instrumentation.targetContext
++    private lateinit var server: LiveServer
++    /** A real screen surface: it takes the pictures away, so the decoder never has to wait for it. */
++    private val surface = PlaceholderSurface.newInstance(context, false)
++    private var ours: TvPlayer? = null
++    private var stock: ExoPlayer? = null
++    @Volatile private var decoder = ""
++
++    private fun <T> main(block: () -> T): T {
++        var result: Result<T>? = null
++        instrumentation.runOnMainSync { result = runCatching(block) }
++        return result!!.getOrThrow()
++    }
++
++    @Before fun open() {
++        server = LiveServer()
++        TvPlayer.startFromAnyFrame.clear()
++    }
++
++    @After fun close() {
++        main { ours?.release(); stock?.release() }
++        server.stop()
++        surface.release()
++    }
++
++    private val noteDecoder = object : androidx.media3.exoplayer.analytics.AnalyticsListener {
++        override fun onVideoDecoderInitialized(
++            eventTime: androidx.media3.exoplayer.analytics.AnalyticsListener.EventTime,
++            decoderName: String, initializedTimestampMs: Long, initializationDurationMs: Long,
++        ) { decoder = decoderName }
++    }
++
++    private fun playOurs(path: String): ExoPlayer = main {
++        val p = ours ?: TvPlayer(context, OkHttpClient()).also { ours = it; it.exo.setVideoSurface(surface); it.exo.addAnalyticsListener(EventLogger("Ours")); it.exo.addAnalyticsListener(noteDecoder) }
++        p.play(StreamSpec(server.url(path), emptyMap(), null, null))
++        p.exo
++    }
++
++    private fun playStock(path: String): ExoPlayer = main {
++        ExoPlayer.Builder(context).build().also {
++            stock = it
++            it.addAnalyticsListener(EventLogger("Stock"))
++            it.setVideoSurface(surface)
++            it.setMediaItem(MediaItem.fromUri(server.url(path)))
++            it.prepare()
++            it.play()
++        }
++    }
++
++    private class Seen(val startMs: Long, val playedMs: Long, val stoodStillMs: Long, val frames: Int)
++
++    /** Watches for [seconds] after the first picture. startMs = -1 when there was none within 20 s. */
++    private fun watch(p: ExoPlayer, seconds: Int): Seen {
++        val t0 = SystemClock.elapsedRealtime()
++        while (!main { p.isPlaying && (p.videoDecoderCounters?.renderedOutputBufferCount ?: 0) > 0 }) {
++            if (SystemClock.elapsedRealtime() - t0 > 20_000) return Seen(-1, 0, 0, 0)
++            Thread.sleep(50)
++        }
++        val begin = SystemClock.elapsedRealtime()
++        var still = 0L
++        var played = 0L
++        var last = begin
++        while (last - begin < seconds * 1000L) {
++            Thread.sleep(50)
++            val now = SystemClock.elapsedRealtime()
++            if (main { p.isPlaying }) played += now - last else still += now - last
++            last = now
++        }
++        return Seen(begin - t0, played, still, main { p.videoDecoderCounters?.renderedOutputBufferCount ?: 0 })
++    }
++
++    private fun has(p: ExoPlayer, type: Int) = main { p.currentTracks.groups.any { it.type == type && it.isSelected } }
++    private fun log(name: String, s: Seen) = println("PLAY $name: start ${s.startMs} ms, played ${s.playedMs} ms, stood still ${s.stoodStillMs} ms, ${s.frames} pictures")
++
++    // ---- Xəzər TV: told to look again after 100 seconds, with 60 seconds of video in the list ----
++
++    @Test fun stockStandsStillWhenTheWaitIsWrong() {
++        val s = watch(playStock("normal/live.m3u8?target=100"), 170).also { log("stock, wait 100", it) }
++        assertTrue("stock stood still only ${s.stoodStillMs} ms", s.stoodStillMs > 15_000)
++    }
++
++    @Test fun wrongWaitPlaysWithoutStopping() {
++        val s = watch(playOurs("normal/live.m3u8?target=100"), 150).also { log("ours, wait 100", it) }
++        assertTrue("no picture", s.startMs in 0..15_000)
++        assertTrue("stood still ${s.stoodStillMs} ms", s.stoodStillMs < 1_500)
++    }
++
++    @Test fun wrongWaitBehindAListOfQualities() {
++        val s = watch(playOurs("normal/master.m3u8?codecs=avc1.42c01e,mp4a.40.2"), 20).also { log("ours, list of qualities", it) }
++        assertTrue(s.startMs in 0..15_000 && s.stoodStillMs < 1_500)
++    }
++
++    // ---- MTV Azərbaycan: no IDR frames ----
++
++    @Test fun stockNeverStartsWithoutAFullStartPicture() {
++        val s = watch(playStock("noidr/live.m3u8"), 3).also { log("stock, no IDR", it) }
++        assertEquals("stock played it", -1L, s.startMs)
++    }
++
++    @Test fun startsWithoutAFullStartPicture() {
++        val p = playOurs("noidr/live.m3u8")
++        val s = watch(p, 30).also { log("ours, no IDR", it) }
++        println("PLAY ours, no IDR: " + main { p.videoDecoderCounters?.let { c -> c.ensureUpdated(); "in ${c.queuedInputBufferCount} shown ${c.renderedOutputBufferCount} skipped ${c.skippedOutputBufferCount} dropped ${c.droppedBufferCount}" } + " at ${p.currentPosition} state ${p.playbackState} buffer ${p.totalBufferedDuration}" })
++        assertTrue("no picture", s.startMs in 0..15_000)
++        assertTrue("the decoder gets no pictures", main { (p.videoDecoderCounters?.queuedInputBufferCount ?: 0) > 100 })
++        // The software decoder of Android 9 stops after the first pictures of such a channel. That is the
++        // device's part: what this app has to do, hand the pictures over, is checked above.
++        if (decoder.startsWith("OMX.google.")) { println("PLAY ours, no IDR: $decoder cannot show it"); return }
++        assertTrue("stood still ${s.stoodStillMs} ms, ${s.frames} pictures", s.stoodStillMs < 1_500 && s.frames > 500)
++        assertTrue(has(p, C.TRACK_TYPE_AUDIO))
++    }
++
++    @Test fun withoutStartPictureAfterAnotherChannelAndBack() {
++        assertTrue(watch(playOurs("normal/live.m3u8"), 5).startMs >= 0)
++        assertTrue(watch(playOurs("noidr/live.m3u8"), 5).startMs >= 0)
++        assertTrue(watch(playOurs("normal/live.m3u8"), 5).startMs >= 0)
++        val again = watch(playOurs("noidr/live.m3u8"), 5).also { log("ours, no IDR, second visit", it) }
++        assertTrue("second visit took ${again.startMs} ms", again.startMs in 0..4_000)
++        assertEquals(setOf(server.url("noidr/live.m3u8")), TvPlayer.startFromAnyFrame.toSet())
++    }
++
++    // ---- CBC: the list of qualities does not name the sound ----
++
++    @Test fun stockIsSilentWhenTheSoundIsNotNamed() {
++        val p = playStock("normal/master.m3u8?codecs=avc1.42c01e")
++        assertTrue(watch(p, 3).startMs >= 0)
++        assertFalse("stock found the sound", has(p, C.TRACK_TYPE_AUDIO))
++    }
++
++    @Test fun soundThatIsNotNamedIsPlayed() {
++        for (channel in listOf("normal", "mp2")) {
++            val p = playOurs("$channel/master.m3u8?codecs=avc1.42c01e")
++            assertTrue(watch(p, 6).also { log("ours, sound not named, $channel", it) }.startMs >= 0)
++            assertTrue("$channel: no sound", has(p, C.TRACK_TYPE_AUDIO))
++            assertTrue("$channel: sound not decoded", main { (p.audioDecoderCounters?.renderedOutputBufferCount ?: 0) > 50 })
++        }
++    }
++
++    // ---- Everything that worked before ----
++
++    @Test fun healthyChannelsPlayAndAreNotTouched() {
++        val paths = listOf(
++            "normal/live.m3u8", "normal/live.m3u8?window=3", "normal/master.m3u8", "mp2/live.m3u8", "fmp4/live.m3u8",
++            "normal/master.m3u8?codecs=avc1.42c01e,mp4a.40.2", "picture/master.m3u8?codecs=avc1.42c01e,mp4a.40.2&audio=sound",
++        )
++        for (path in paths) {
++            val p = playOurs(path)
++            val s = watch(p, 12).also { log("ours, healthy $path", it) }
++            assertTrue("$path: no picture", s.startMs in 0..10_000)
++            assertTrue("$path: stood still ${s.stoodStillMs} ms", s.stoodStillMs < 1_500)
++            assertTrue("$path: no sound", has(p, C.TRACK_TYPE_AUDIO))
++        }
++        assertTrue("opened in the special way without need: ${TvPlayer.startFromAnyFrame}", TvPlayer.startFromAnyFrame.isEmpty())
++    }
++
++    @Test fun finishedPlaylistPlaysAndPictureWithoutSoundToo() {
++        assertTrue(watch(playOurs("normal/film.m3u8"), 8).startMs >= 0)
++        assertTrue(watch(playOurs("picture/live.m3u8"), 5).startMs >= 0)
++        assertTrue(TvPlayer.startFromAnyFrame.isEmpty())
++    }
++
++    @Test fun soundOnlyChannelIsNotReopened() {
++        val p = playOurs("sound/live.m3u8")
++        Thread.sleep(9_000)
++        assertTrue("does not play", main { p.isPlaying && p.playbackState == Player.STATE_READY })
++        assertTrue(TvPlayer.startFromAnyFrame.isEmpty())
++    }
++
++    @Test fun deadLinkIsRetriedAndTheNextChannelPlays() {
++        playOurs("nothing/live.m3u8")
++        val until = SystemClock.elapsedRealtime() + 15_000
++        while (main { ours!!.status.value } !is PlayerStatus.Error && SystemClock.elapsedRealtime() < until) Thread.sleep(50)
++        assertTrue("the error is not shown", main { ours!!.status.value } is PlayerStatus.Error)
++        assertTrue(watch(playOurs("normal/live.m3u8"), 4).startMs >= 0)
++    }
++
++    @Test fun fastZapping() {
++        val paths = listOf("normal/live.m3u8?target=100", "noidr/live.m3u8", "mp2/master.m3u8?codecs=avc1.42c01e", "fmp4/live.m3u8", "nothing/live.m3u8", "sound/live.m3u8")
++        for (i in 0 until 60) {
++            playOurs(paths[i % paths.size])
++            Thread.sleep(longArrayOf(40, 150, 400, 900, 3_200)[i % 5])
++        }
++        val s = watch(playOurs("normal/live.m3u8"), 8).also { log("ours, after zapping", it) }
++        assertTrue("does not play after zapping", s.startMs in 0..10_000 && s.stoodStillMs < 1_500)
++        val n = watch(playOurs("noidr/live.m3u8"), 5)
++        assertTrue("no IDR channel does not play after zapping", n.startMs >= 0)
++    }
++
++    // ---- Only on request (-e links): the real channel in both players side by side, as a report ----
++
++    @Test fun realLinksSideBySide() {
++        val args = androidx.test.platform.app.InstrumentationRegistry.getArguments()
++        val link = args.getString("link") ?: return
++        val minutes = args.getString("minutes")?.toInt() ?: 8
++        val second = PlaceholderSurface.newInstance(context, false)
++        val http = androidx.media3.datasource.okhttp.OkHttpDataSource.Factory(OkHttpClient())
++        // Channelbox as it was: no repair, and the same new try 3 seconds after an error.
++        val a = main {
++            ExoPlayer.Builder(context).setMediaSourceFactory(androidx.media3.exoplayer.source.DefaultMediaSourceFactory(http)).build().also { p ->
++                stock = p
++                p.addAnalyticsListener(EventLogger("Stock"))
++                p.addListener(object : Player.Listener {
++                    override fun onPlayerError(error: androidx.media3.common.PlaybackException) {
++                        println("PLAY real, stock error: ${error.cause}")
++                        android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({ p.setMediaItem(MediaItem.fromUri(link)); p.prepare() }, 3_000)
++                    }
++                })
++                p.setVideoSurface(second); p.setMediaItem(MediaItem.fromUri(link)); p.prepare(); p.play()
++            }
++        }
++        val b = main {
++            TvPlayer(context, OkHttpClient(), PlayerOptions(buffer = "xlarge")).also {
++                ours = it
++                it.exo.setVideoSurface(surface); it.exo.addAnalyticsListener(EventLogger("Ours"))
++                it.exo.addListener(object : Player.Listener {
++                    override fun onPlayerError(error: androidx.media3.common.PlaybackException) = println("PLAY real, ours error: ${error.cause}")
++                })
++                it.play(StreamSpec(link, emptyMap(), null, null))
++            }.exo
++        }
++        val still = longArrayOf(0, 0)
++        val t0 = SystemClock.elapsedRealtime()
++        var last = t0
++        var line = 0
++        while (last - t0 < minutes * 60_000L) {
++            Thread.sleep(100)
++            val now = SystemClock.elapsedRealtime()
++            listOf(a, b).forEachIndexed { i, p -> if (!main { p.isPlaying }) still[i] += now - last }
++            last = now
++            if ((now - t0) / 10_000 > line) {
++                line++
++                fun say(p: ExoPlayer) = main { "${if (p.isPlaying) "plays" else "STILL"} buffer ${p.totalBufferedDuration / 1000}s err=${p.playerError?.errorCodeName}" }
++                println("PLAY real %03d s | stock %s, still %d s | ours %s, still %d s".format((now - t0) / 1000, say(a), still[0] / 1000, say(b), still[1] / 1000))
++            }
++        }
++        second.release()
++    }
++}
+diff --git a/app/src/main/java/io/github/axon07/channelbox/player/HlsRepair.kt b/app/src/main/java/io/github/axon07/channelbox/player/HlsRepair.kt
+new file mode 100644
+index 0000000..1bbcf13
+--- /dev/null
++++ b/app/src/main/java/io/github/axon07/channelbox/player/HlsRepair.kt
+@@ -0,0 +1,96 @@
++package io.github.axon07.channelbox.player
++
++import android.net.Uri
++import androidx.annotation.OptIn
++import androidx.media3.common.util.UnstableApi
++import androidx.media3.exoplayer.hls.playlist.DefaultHlsPlaylistParserFactory
++import androidx.media3.exoplayer.hls.playlist.HlsMediaPlaylist
++import androidx.media3.exoplayer.hls.playlist.HlsMultivariantPlaylist
++import androidx.media3.exoplayer.hls.playlist.HlsPlaylist
++import androidx.media3.exoplayer.hls.playlist.HlsPlaylistParserFactory
++import androidx.media3.exoplayer.upstream.ParsingLoadable
++import java.io.InputStream
++import kotlin.math.ceil
++
++/**
++ * Corrects two mistakes some servers make in their HLS playlists. A playlist without these
++ * mistakes is returned exactly as it came, so healthy channels are not touched.
++ */
++object HlsRepair {
++
++    /** Longest wait between two looks at a playlist whose own number is wrong. */
++    private const val MAX_WAIT = 12
++
++    private val TARGET = Regex("""(?m)^#EXT-X-TARGETDURATION:[ \t]*(\d+(?:\.\d+)?)[ \t]*\r?$""")
++    private val PIECE = Regex("""(?m)^#EXTINF:[ \t]*(\d+(?:\.\d+)?)""")
++    private val VARIANT = Regex("""(?m)^#EXT-X-STREAM-INF:.*$""")
++    private val CODECS = Regex("""(?<=[:,])CODECS="([^"]*)"""")
++    private val VIDEO = setOf("avc1", "avc3", "hvc1", "hev1", "dvh1", "dvhe", "dva1", "dvav", "vp08", "vp09", "av01", "mp4v")
++
++    fun fix(text: String): String = when {
++        !text.trimStart('\uFEFF').startsWith("#EXTM3U") -> text
++        "#EXT-X-STREAM-INF" in text -> letSoundBeFound(text)
++        else -> askInTime(text)
++    }
++
++    /**
++     * The player looks at a live playlist again after TARGETDURATION seconds. A server that says 100
++     * there while its list holds 60 seconds of video makes the picture run out and stand still, again
++     * and again. The number is lowered only when it is clearly wrong: at least twice the longest piece
++     * and more than the list can bridge. Such a server also renews its list unevenly, so the channel
++     * starts near the beginning of the list: whatever it holds is then a reserve for the next delay.
++     */
++    private fun askInTime(text: String): String {
++        if ("#EXT-X-ENDLIST" in text || "#EXT-X-PART" in text || "#EXT-X-SERVER-CONTROL" in text) return text
++        val line = TARGET.find(text) ?: return text
++        val target = line.groupValues[1].toDoubleOrNull() ?: return text
++        val pieces = PIECE.findAll(text).map { it.groupValues[1].toDouble() }.toList()
++        if (pieces.isEmpty()) return text
++        val total = pieces.sum()
++        val longest = ceil(pieces.max()).toLong().coerceAtLeast(1)
++        if (total >= 1.5 * target || target < 2 * longest) return text
++        val wait = (total / 3).toLong().coerceAtMost(MAX_WAIT.toLong()).coerceAtLeast(longest)
++        val number = line.groups[1]!!.range
++        val fixed = text.replaceRange(number, wait.toString())
++        if (pieces.size < 4 || "#EXT-X-START" in text) return fixed
++        return fixed.replaceRange(line.range.first, line.range.first, "#EXT-X-START:TIME-OFFSET=$longest\n")
++    }
++
++    /**
++     * When the list of qualities names the picture's format but no sound at all, the player believes
++     * it and plays without sound. Without those names it looks into the video itself and finds it.
++     */
++    private fun letSoundBeFound(text: String): String {
++        if (Regex("""(?m)^#EXT-X-MEDIA:.*TYPE=AUDIO""").containsMatchIn(text)) return text
++        val named = VARIANT.findAll(text).mapNotNull { CODECS.find(it.value)?.groupValues?.get(1) }.toList()
++        val onlyPicture = named.isNotEmpty() && named.all { list ->
++            val names = list.split(',').map { it.trim().substringBefore('.').lowercase() }.filter { it.isNotEmpty() }
++            names.isNotEmpty() && names.all { it in VIDEO }
++        }
++        if (!onlyPicture) return text
++        return VARIANT.replace(text) { m ->
++            m.value.replace(Regex(""",CODECS="[^"]*""""), "").replace(Regex("""(?<=:)CODECS="[^"]*",?"""), "")
++        }
++    }
++}
++
++/** Media3's own playlist parser, fed through [HlsRepair]. */
++@OptIn(UnstableApi::class)
++class RepairingHlsParserFactory : HlsPlaylistParserFactory {
++    private val standard = DefaultHlsPlaylistParserFactory()
++
++    override fun createPlaylistParser(): ParsingLoadable.Parser<HlsPlaylist> = repairing(standard.createPlaylistParser())
++
++    override fun createPlaylistParser(
++        multivariantPlaylist: HlsMultivariantPlaylist,
++        previousMediaPlaylist: HlsMediaPlaylist?,
++    ): ParsingLoadable.Parser<HlsPlaylist> = repairing(standard.createPlaylistParser(multivariantPlaylist, previousMediaPlaylist))
++
++    private fun repairing(parser: ParsingLoadable.Parser<HlsPlaylist>) =
++        ParsingLoadable.Parser { uri: Uri, input: InputStream ->
++            val bytes = input.readBytes()
++            val text = bytes.decodeToString()
++            val fixed = HlsRepair.fix(text)
++            parser.parse(uri, (if (fixed === text) bytes else fixed.encodeToByteArray()).inputStream())
++        }
++}
+diff --git a/app/src/main/java/io/github/axon07/channelbox/player/TvPlayer.kt b/app/src/main/java/io/github/axon07/channelbox/player/TvPlayer.kt
+index f43947c..07938f4 100644
+--- a/app/src/main/java/io/github/axon07/channelbox/player/TvPlayer.kt
++++ b/app/src/main/java/io/github/axon07/channelbox/player/TvPlayer.kt
+@@ -26,11 +26,14 @@ import androidx.media3.exoplayer.drm.ExoMediaDrm
+ import androidx.media3.exoplayer.drm.FrameworkMediaDrm
+ import androidx.media3.exoplayer.drm.HttpMediaDrmCallback
+ import androidx.media3.exoplayer.drm.UnsupportedDrmException
++import androidx.media3.exoplayer.hls.DefaultHlsExtractorFactory
++import androidx.media3.exoplayer.hls.HlsMediaSource
+ import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
+ import androidx.media3.exoplayer.source.MediaSource
+ import androidx.media3.exoplayer.upstream.DefaultBandwidthMeter
+ import androidx.media3.extractor.DefaultExtractorsFactory
+ import androidx.media3.extractor.ExtractorsFactory
++import androidx.media3.extractor.ts.DefaultTsPayloadReaderFactory
+ import androidx.media3.extractor.ts.TsExtractor
+ import io.github.axon07.channelbox.data.StorageSettings
+ import io.github.axon07.channelbox.data.StreamSpec
+@@ -111,6 +114,13 @@ class TvPlayer(
+     private var widevineL3 = false
+     private var onDemand = false
+ 
++    /** True while the source being played is HLS. */
++    private var hls = false
++    /** Pieces of video loaded since the channel was opened. */
++    private var piecesLoaded = 0
++    /** The channel reached a picture or sound since it was opened. */
++    private var started = false
++
+     /**
+      * The stream may carry several channels (MPTS: udp/rtp multicast, udpxy links, recordings of
+      * those, or a playlist entry with a program). Then every program's tracks are read and the
+@@ -264,6 +274,7 @@ class TvPlayer(
+                 override fun onPlaybackStateChanged(playbackState: Int) {
+                     when (playbackState) {
+                         Player.STATE_READY -> {
++                            started = true
+                             retries = 0
+                             refusals = 0
+                             confirmed = true
+@@ -288,8 +299,35 @@ class TvPlayer(
+ 
+                 override fun onVideoSizeChanged(videoSize: androidx.media3.common.VideoSize) = updateFrameRate()
+             })
++            addAnalyticsListener(object : androidx.media3.exoplayer.analytics.AnalyticsListener {
++                override fun onLoadCompleted(
++                    eventTime: androidx.media3.exoplayer.analytics.AnalyticsListener.EventTime,
++                    loadEventInfo: androidx.media3.exoplayer.source.LoadEventInfo,
++                    mediaLoadData: androidx.media3.exoplayer.source.MediaLoadData,
++                ) {
++                    if (mediaLoadData.dataType == C.DATA_TYPE_MEDIA && mediaLoadData.trackType != C.TRACK_TYPE_AUDIO) pieceLoaded()
++                }
++            })
+         }
+ 
++    /**
++     * Some channels never send a full start picture (IDR frame), only ordinary I frames. The player
++     * waits for one for ever: pieces arrive, but nothing reaches the decoder. Only when exactly that
++     * is seen the channel is opened again, starting from any I frame. Other channels never get here.
++     */
++    private fun pieceLoaded() {
++        piecesLoaded++
++        val s = spec ?: return
++        if (piecesLoaded != 2 || !hls || !isLive || started || s.url in startFromAnyFrame) return
++        val token = startToken
++        handler.postDelayed({
++            val reachedDecoder = (exo.videoDecoderCounters?.queuedInputBufferCount ?: 0) > 0
++            if (token != startToken || spec !== s || started || reachedDecoder) return@postDelayed
++            startFromAnyFrame += s.url
++            start()
++        }, NO_PICTURE_MS)
++    }
++
+     private val _frameRate = MutableStateFlow(0f)
+ 
+     /** Frame rate of the video playing (0 = unknown / nothing), for auto frame rate. */
+@@ -455,6 +493,8 @@ class TvPlayer(
+ 
+     private fun prepare(s: StreamSpec, mime: String?) {
+         try {
++            piecesLoaded = 0
++            started = false
+             multicast(StreamSpecs.isUdp(s.url))
+             val source = buildSource(s, mime)
+             if (onDemand && startPosition > 0) exo.setMediaSource(source, startPosition) else exo.setMediaSource(source)
+@@ -478,7 +518,16 @@ class TvPlayer(
+             StreamSpecs.isUdp(s.url) -> MulticastDataSource.Factory() // multicast, with RTP removed
+             else -> DefaultDataSource.Factory(context, httpSource)
+         }
+-        val sources = DefaultMediaSourceFactory(dataSource, extractors(multiProgram))
++        hls = androidx.media3.common.util.Util.inferContentTypeForUriAndMimeType(android.net.Uri.parse(s.url), mime) == C.CONTENT_TYPE_HLS
++        val sources: MediaSource.Factory = if (hls) {
++            HlsMediaSource.Factory(dataSource).setPlaylistParserFactory(RepairingHlsParserFactory()).apply {
++                if (s.url in startFromAnyFrame) {
++                    setExtractorFactory(DefaultHlsExtractorFactory(DefaultTsPayloadReaderFactory.FLAG_ALLOW_NON_IDR_KEYFRAMES, true))
++                }
++            }
++        } else {
++            DefaultMediaSourceFactory(dataSource, extractors(multiProgram))
++        }
+         val item = MediaItem.Builder().setUri(s.url)
+         if (mime != null) item.setMimeType(mime)
+ 
+@@ -884,6 +933,10 @@ class TvPlayer(
+     companion object {
+         /** HTTP codes providers use for "refused" / "too many connections". */
+         private val REFUSED = setOf(401, 403, 429, 456, 458, 509)
++        /** Two pieces are there but nothing reached the decoder: wait this long before acting on it. */
++        private const val NO_PICTURE_MS = 3_000L
++        /** Links that need [pieceLoaded]'s help, remembered so the next visit starts at once. */
++        internal val startFromAnyFrame: MutableSet<String> = java.util.Collections.synchronizedSet(HashSet())
+         const val DEFAULT_USER_AGENT = UserAgent.DEFAULT
+         private const val KEY_SPEED = "bandwidth_estimate"
+         /** + stream link: the program last picked in a multi-channel stream. */
+diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
+index 0fc67e6..8f89ad2 100644
+--- a/app/src/main/res/values/strings.xml
++++ b/app/src/main/res/values/strings.xml
+@@ -1,4 +1,4 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources>
+-    <string name="app_name">Channelbox</string>
++    <string name="app_name">Channelbox EV</string>
+ </resources>
+diff --git a/app/src/test/java/io/github/axon07/channelbox/player/HlsRepairTest.kt b/app/src/test/java/io/github/axon07/channelbox/player/HlsRepairTest.kt
+new file mode 100644
+index 0000000..d9e5af0
+--- /dev/null
++++ b/app/src/test/java/io/github/axon07/channelbox/player/HlsRepairTest.kt
+@@ -0,0 +1,108 @@
++package io.github.axon07.channelbox.player
++
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertSame
++import org.junit.Assert.assertTrue
++import org.junit.Test
++import java.io.File
++
++class HlsRepairTest {
++    private fun live(target: Any, vararg pieces: Double, extra: String = "", end: String = "") =
++        "#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:$target\n#EXT-X-MEDIA-SEQUENCE:7\n$extra" +
++            pieces.withIndex().joinToString("") { (i, d) -> "#EXTINF:$d,\np$i.ts\n" } + end
++
++    private fun target(text: String) = Regex("TARGETDURATION:(\\d+)").find(text)!!.groupValues[1].toInt()
++    private val six = DoubleArray(10) { 6.0 }
++    private fun same(text: String) = assertSame(text, HlsRepair.fix(text))
++
++    @Test fun wrongWaitIsLowered() {
++        val text = live(100, *six)
++        val fixed = HlsRepair.fix(text)
++        assertEquals(12, target(fixed))
++        // Nothing but that number and the place to start changes.
++        assertEquals(text.replace("#EXT-X-TARGETDURATION:100", "#EXT-X-START:TIME-OFFSET=6\n#EXT-X-TARGETDURATION:12"), fixed)
++    }
++
++    @Test fun placeToStartIsLeftAloneWhenGivenOrWhenTheListIsShort() {
++        val given = live(100, *six, extra = "#EXT-X-START:TIME-OFFSET=-20\n")
++        assertEquals(given.replace("TARGETDURATION:100", "TARGETDURATION:12"), HlsRepair.fix(given))
++        assertTrue("#EXT-X-START" !in HlsRepair.fix(live(100, 6.0, 6.0, 6.0)))
++    }
++
++    @Test fun waitIsNeverShorterThanTheLongestPiece() {
++        assertEquals(20, target(HlsRepair.fix(live(90, 19.5, 6.0, 6.0))))
++        assertEquals(6, target(HlsRepair.fix(live(60, 6.0))))
++    }
++
++    @Test fun windowsLineEndsAndDecimals() {
++        assertEquals(12, target(HlsRepair.fix(live(100, *six).replace("\n", "\r\n"))))
++        assertTrue("#EXT-X-TARGETDURATION:12\n" in HlsRepair.fix(live("100.0", *six)))
++    }
++
++    @Test fun healthyLivePlaylistsStayAsTheyAre() {
++        same(live(6, 6.0, 6.0, 6.0))
++        same(live(7, *six))
++        same(live(13, 10.4, 10.4, 10.4))       // Power Türk
++        same(live(12, *DoubleArray(6) { 10.0 }))
++        same(live(10, 9.0))                    // one piece only, but the number is right
++        same(live(8, 7.5, 2.0))
++    }
++
++    @Test fun finishedAndLowLatencyPlaylistsStayAsTheyAre() {
++        same(live(100, *six, end = "#EXT-X-ENDLIST\n"))
++        same(live(100, *six, extra = "#EXT-X-SERVER-CONTROL:CAN-BLOCK-RELOAD=YES\n"))
++        same(live(100, *six, end = "#EXT-X-PART:DURATION=1,URI=\"a\"\n"))
++    }
++
++    @Test fun brokenTextIsLeftToThePlayer() {
++        same(""); same("<html>403</html>"); same("#EXTM3U"); same("#EXTM3U\n#EXTINF:6,\na.ts\n")
++        same("#EXTM3U\n#EXT-X-TARGETDURATION:\n#EXTINF:6,\na.ts\n")
++        same("#EXTM3U\n#EXT-X-TARGETDURATION:100\n")
++    }
++
++    /** The player's own parser gives up on such a number, so lowering it makes the channel play. */
++    @Test fun absurdNumberIsLoweredToo() {
++        assertEquals(6, target(HlsRepair.fix("#EXTM3U\n#EXT-X-TARGETDURATION:99999999999999999999\n#EXTINF:6,\na.ts\n")))
++    }
++
++    private fun master(vararg attributes: String, media: String = "") =
++        "#EXTM3U\n$media" + attributes.withIndex().joinToString("") { (i, a) -> "#EXT-X-STREAM-INF:$a\nq$i.m3u8\n" }
++
++    @Test fun soundThatIsNotNamedCanBeFound() {
++        val cbc = master("""AVERAGE-BANDWIDTH=1780000,BANDWIDTH=2220000,RESOLUTION=1280x720,FRAME-RATE=25.000,CODECS="avc1.64001f",CLOSED-CAPTIONS=NONE""")
++        assertEquals(cbc.replace(""",CODECS="avc1.64001f"""", ""), HlsRepair.fix(cbc))
++        assertEquals(master("BANDWIDTH=1"), HlsRepair.fix(master("""CODECS="avc1.64001f",BANDWIDTH=1""")))
++        assertEquals(master("BANDWIDTH=1", "BANDWIDTH=2"), HlsRepair.fix(master("""BANDWIDTH=1,CODECS="avc1.4d401f"""", """BANDWIDTH=2,CODECS="hvc1.1.6.L93.B0"""")))
++    }
++
++    @Test fun listsThatNameTheSoundStayAsTheyAre() {
++        same(master("""BANDWIDTH=1,CODECS="avc1.4d401f,mp4a.40.2""""))
++        same(master("""BANDWIDTH=1,CODECS="mp4a.40.2"""", """BANDWIDTH=2,CODECS="avc1.4d401f""""))
++        same(master("""BANDWIDTH=1,CODECS="avc1.4d401f"""", """BANDWIDTH=2,CODECS="avc1.4d401f,ac-3""""))
++        same(master("BANDWIDTH=1,RESOLUTION=640x360"))
++        same(master("""BANDWIDTH=1,CODECS="""""))
++        same(master("""BANDWIDTH=1,CODECS="something.new""""))
++        same(master("""BANDWIDTH=1,CODECS="avc1.4d401f",AUDIO="a"""", media = "#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"a\",NAME=\"az\",URI=\"a.m3u8\"\n"))
++    }
++
++    @Test fun supplementalCodecsAreNotMistaken() {
++        val text = master("""BANDWIDTH=1,CODECS="hvc1.2.4.L153",SUPPLEMENTAL-CODECS="dvh1.08.07/db4h"""")
++        assertEquals(master("""BANDWIDTH=1,SUPPLEMENTAL-CODECS="dvh1.08.07/db4h""""), HlsRepair.fix(text))
++    }
++
++    @Test fun fixingTwiceChangesNothingMore() {
++        val once = HlsRepair.fix(live(100, *six))
++        assertSame(once, HlsRepair.fix(once))
++    }
++
++    /** Playlists of the real channels, saved by the workflow just before. Only known faulty ones may change. */
++    @Test fun realChannels() {
++        val dir = File(System.getenv("REAL_PLAYLISTS") ?: return)
++        val files = dir.listFiles { f -> f.extension == "m3u8" }!!.sortedBy { it.name }
++        assertTrue("only ${files.size} playlists", files.size > 50)
++        val changed = files.filter { f -> f.readText().let { HlsRepair.fix(it) !== it } }.map { it.nameWithoutExtension }
++        println("REAL ${files.size} playlists, changed: $changed")
++        val allowed = System.getenv("REAL_MAY_CHANGE").orEmpty().split(';').toSet()
++        assertTrue("changed without need: ${changed - allowed}", changed.all { it in allowed })
++    }
++}
+diff --git a/gradle/libs.versions.toml b/gradle/libs.versions.toml
+index 03a675f..1fa8d6f 100644
+--- a/gradle/libs.versions.toml
++++ b/gradle/libs.versions.toml
+@@ -18,6 +18,8 @@ serializationJson = "1.7.3"
+ gson = "2.11.0"
+ xz = "1.10"
+ junit = "4.13.2"
++testRunner = "1.6.2"
++testJunit = "1.2.1"
+ kxml2 = "2.3.0"
+ # Jellyfin's build of the Media3 FFmpeg audio decoder (AC3, E-AC3, DTS, TrueHD…); GPL-3.0.
+ ffmpegDecoder = "1.5.0+1"
+@@ -57,6 +59,8 @@ coil-compose = { module = "io.coil-kt:coil-compose", version.ref = "coil" }
+ zxing-core = { module = "com.google.zxing:core", version.ref = "zxing" }
+ kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serializationJson" }
+ junit = { module = "junit:junit", version.ref = "junit" }
++androidx-test-runner = { module = "androidx.test:runner", version.ref = "testRunner" }
++androidx-test-junit = { module = "androidx.test.ext:junit", version.ref = "testJunit" }
+ gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
+ xz = { module = "org.tukaani:xz", version.ref = "xz" }
+ okhttp-mockwebserver = { module = "com.squareup.okhttp3:mockwebserver", version.ref = "okhttp" }
+diff --git a/tools/testtv/make.sh b/tools/testtv/make.sh
+new file mode 100755
+index 0000000..37b61d0
+--- /dev/null
++++ b/tools/testtv/make.sh
+@@ -0,0 +1,48 @@
++#!/bin/bash
++# Makes the pieces of video that the device tests play, in app/src/androidTest/assets. Needs ffmpeg and python3.
++set -euo pipefail
++cd "$(dirname "$0")/../../app/src/androidTest"
++rm -rf assets && mkdir -p assets && cd assets
++SECONDS_LONG=306
++PICTURE=(-f lavfi -i "testsrc2=size=320x180:rate=25:duration=$SECONDS_LONG")
++SOUND=(-f lavfi -i "sine=frequency=440:sample_rate=48000:duration=$SECONDS_LONG")
++X264=(-c:v libx264 -preset veryfast -profile:v main -pix_fmt yuv420p -b:v 250k)
++FF=(ffmpeg -hide_banner -loglevel error -y)
++CUT=(-f segment -segment_time 6 -segment_format mpegts)
++mkdir normal mp2 noidr picture sound fmp4
++"${FF[@]}" "${PICTURE[@]}" "${SOUND[@]}" "${X264[@]}" -x264-params keyint=50:min-keyint=50:scenecut=0:open-gop=0 -c:a aac -ac 2 -b:a 64k "${CUT[@]}" normal/p%03d.ts
++"${FF[@]}" "${PICTURE[@]}" "${SOUND[@]}" "${X264[@]}" -x264-params keyint=50:min-keyint=50:scenecut=0:open-gop=0 -c:a mp2 -ac 2 -b:a 128k "${CUT[@]}" mp2/p%03d.ts
++# Like MTV Azərbaycan: ordinary I frames only, no recovery points, no start marks in the stream.
++"${FF[@]}" "${PICTURE[@]}" "${SOUND[@]}" "${X264[@]}" -x264-params keyint=50:min-keyint=50:scenecut=0:open-gop=1:bframes=2:slices=2 -bsf:v dump_extra=freq=keyframe,filter_units=remove_types=6 -c:a mp2 -ac 2 -b:a 128k "${CUT[@]}" noidr/p%03d.ts
++rm noidr/p000.ts # the very first picture is always an IDR frame
++"${FF[@]}" "${PICTURE[@]}" "${X264[@]}" -x264-params keyint=50:min-keyint=50:scenecut=0:open-gop=0 -an "${CUT[@]}" picture/p%03d.ts
++"${FF[@]}" "${SOUND[@]}" -vn -c:a aac -ac 2 -b:a 64k "${CUT[@]}" sound/p%03d.ts
++"${FF[@]}" "${PICTURE[@]}" "${SOUND[@]}" "${X264[@]}" -x264-params keyint=50:min-keyint=50:scenecut=0:open-gop=0 -c:a aac -ac 2 -b:a 64k \
++  -f hls -hls_time 6 -hls_list_size 0 -hls_segment_type fmp4 -hls_segment_filename 'fmp4/p%03d.m4s' fmp4/list.m3u8
++rm fmp4/list.m3u8
++python3 - <<'P'
++import glob
++def nals(d):
++    """Types of the NAL units of the picture, from the packets that carry it."""
++    es = bytearray()
++    for i in range(0, len(d), 188):
++        p = d[i:i + 188]
++        if ((p[1] & 31) << 8 | p[2]) == 256 and p[3] & 16:
++            es += p[4 + (1 + p[4] if p[3] & 32 else 0):]
++    out, i = [], es.find(b"\0\0\1")
++    while i >= 0 and i + 3 < len(es):
++        if es[i + 3] < 0x80: out.append(es[i + 3] & 31)
++        i = es.find(b"\0\0\1", i + 3)
++    return out
++for f in sorted(glob.glob("noidr/*.ts")):
++    d = bytearray(open(f, "rb").read())
++    for i in range(0, len(d), 188):
++        if d[i + 3] & 32 and d[i + 4] > 0: d[i + 5] &= ~0x40  # random access indicator
++    open(f, "wb").write(d)
++    n = nals(d); assert 5 not in n and 6 not in n and 7 in n and 8 in n and n.count(1) > 100, (f, sorted(set(n)))
++for f in sorted(glob.glob("normal/*.ts")):
++    assert 5 in nals(open(f, "rb").read()), f
++for c in ("normal", "mp2", "noidr", "picture", "sound", "fmp4"):
++    n = len(glob.glob(c + "/p*")); assert n >= 49, (c, n); print(c, n, "pieces")
++P
++du -sh .
+-- 
+2.43.0
+
