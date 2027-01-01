@@ -24,7 +24,7 @@
 - TV8: the list opened but the video pieces answered 401. New link on another server.
 - The check now finds channels without sound or without picture, and tries the inner link of a silent stream by itself.
 - When the hourly limit of the test points is used up, the check waits for the next hour. Before, it skipped those channels and they looked fine. The report now names every channel that was not tested.
-- Verified: video pieces of all three new links arrive in Azerbaijan. TV8 played on a computer in Baku with picture, logo and sound. The new check found by itself that Biznes TV has no picture. Not verified yet: sound of CBC and MTV Azərbaycan on the TV, the automatic repair of a silent channel.
+- Verified: video pieces of all three new links arrive in Azerbaijan. TV8 played on a computer in Baku with picture, logo and sound. The new check found by itself that Biznes TV has no picture. A test run with the old links found CBC, MTV Azərbaycan (no sound) and TV8 (does not open) by itself, chose the same new links, and waited correctly for the hourly limit. Not verified yet: sound of CBC on the TV.
 - Roll back: revert the commit.
 
 ## 2027-01-01, real video test for links that GitHub cannot open
