@@ -39,4 +39,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Automatic link check"
-          git push || { git pull --rebase && git push; }
+          for i in 1 2 3; do
+            git push && exit 0
+            # somebody changed the repo during the check: keep both changes, and where they touch the same lines, the newer measurement
+            git pull --rebase -X theirs
+            python3 tools/playlist.py
+            git diff --quiet || git commit -am "Automatic link check: playlist built again"
+          done
+          exit 1

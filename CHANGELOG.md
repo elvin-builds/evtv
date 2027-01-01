@@ -1,5 +1,11 @@
 # Changelog
 
+## 2027-01-01, the result of a check is no longer lost when the repo changes meanwhile
+
+- The run of 19:52 to 21:43 checked everything but could not save: the repo was edited during the run and both had changed the same lines. Nothing broke, the older result stayed.
+- Now the save step joins both changes, builds `evtv.m3u` again from `channels.json` and tries up to 3 times.
+- Verified: the same kind of conflict in a local copy. Roll back: revert the commit.
+
 ## 2027-01-01, the check now finds streams that stop every few minutes
 
 - Reported from the TV: Xəzər TV plays about 5 minutes and then stands still for about 1 minute. The check had called it fine.
