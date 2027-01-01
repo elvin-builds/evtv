@@ -45,7 +45,7 @@ The playlist repairs itself. A channel that does not open in Azerbaijan, or that
 | 10 | Daily Claude scheduled task: looks that the check runs every 6 hours, repairs it when it fails, searches the web for links for channels in open Issues, tells the owner which links changed | done | "evtv: daily health check and link search", every day 10:39 in Baku. New Issues are searched for 3 days, older ones on Saturdays. It never changes channels or groups. First run 2027-01-01, 10:39 to 10:49, worked to the end: moved the schedule, added 2 candidate links, pushed to main |
 | 12 | Hide channels that do not work, keep searching, bring them back automatically (approved 2027-01-01) | done | First real run 2027-01-01 11:30 to 12:51: MTV Azərbaycan and Biznes TV stayed hidden, no working channel was hidden. To be seen: a channel that comes back |
 | 13 | Check freezing from Azerbaijan too, so that local channels are not called bad by mistake (approved 2027-01-01) | done | First real run: Kanal S, APA TV and Kəpəz TV freeze at GitHub, move on 97 to 100% in Azerbaijan, no longer called bad |
-| 14 | Start the check without GitHub's schedule: timer of 6 hours (asked for 2027-01-01) | in progress | `timer.yml` is in place. The wait timer is set to 360 minutes and waits. First start expected 2027-01-01 about 19:00 in Baku, to be checked |
+| 14 | Start the check without GitHub's schedule: timer of 6 hours (asked for 2027-01-01) | done | The timer started a check by itself on 2027-01-01 at 18:58, 6 hours after it was set. GitHub's own schedule also started its first run that day, at 19:52, about 2.5 hours late |
 | 11 | Documentation updated: README, docs/RUNBOOK.md, CHANGELOG | done | README, docs/RUNBOOK.md, CHANGELOG |
 
 ## Do not touch
@@ -66,6 +66,8 @@ The playlist repairs itself. A channel that does not open in Azerbaijan, or that
 - Baku TV: the server cuts the end of its playlist, so the newest piece cannot be loaded. To be checked on the TV.
 - TRT 1 and TRT Avaz: playlist and video arrive, but the browser did not play them. To be checked on the TV. A working second link for TRT 1 is in `BACKUP-LINKS.md`.
 - To be checked on the TV: sound of CBC and TRT Belgesel, NOW TV without freezing, TV8.
+- Run of 2027-01-01 18:58 to 20:19: TRT Çocuk replaced (403), Halk TV hidden (stood still: 49% from Azerbaijan, 268 of 300 seconds frozen at GitHub). At 20:35 Halk TV played normally on the home network, so it should come back by itself: to be checked.
+- TV8 freezes at GitHub. On the home network it played for 4 minutes like the other links beside it. The two TV8 links of izone.az were not better (`tv8hd` stopped 6 times), so the link stays.
 - The check cannot see a missing start picture or a cut playlist yet.
 - Biznes TV sends only sound, no picture. Hidden since 2027-01-01, comes back when a picture arrives or another link is found.
 - The automatic repair of a silent and of a dead channel was tested with the old links of CBC, MTV Azərbaycan and TV8: all three found and replaced.
