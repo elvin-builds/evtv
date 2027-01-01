@@ -6,7 +6,7 @@ A channel is bad when, in 3 checks within about one hour,
 A new link is used only if it opens in Azerbaijan and does not freeze.
 See docs/RUNBOOK.md for operations and recovery.
 """
-import argparse, json, os, re, subprocess, threading, time, urllib.error, urllib.parse, urllib.request
+import argparse, gzip, json, os, re, subprocess, threading, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 import playlist
@@ -30,7 +30,8 @@ SECRET_KEYS = {"st", "e", "exp", "expires", "token", "tkn", "sig", "sign", "sign
 
 def get(url, timeout=15):
     with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
-        return r.read(), r.geturl()
+        body = r.read()
+        return gzip.decompress(body) if body[:2] == b"\x1f\x8b" else body, r.geturl()  # some servers always compress
 
 
 def variant(text, base):
@@ -363,7 +364,7 @@ def main():
 
     show_limit()
     results, start = {}, time.time()
-    check_all(chs, 2, a.first, results)
+    check_all(chs, 1, a.first, results)
     bad = [c for c in chs if suspect(results[c["name"]], known[c["name"]])]
     for n in (1, 2):
         if bad and len(bad) <= 2 * MAX_BAD:

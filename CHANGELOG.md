@@ -1,5 +1,14 @@
 # Changelog
 
+## 2027-01-01, 29 more channels
+
+- Added news, sport, children's, documentary, film, series and music channels: 2 Azerbaijani, 14 Turkish, 13 Russian. 90 channels in all. The 3 new music channels are also in "Əsas kanallar".
+- Fixed in the check: some servers, such as НТВ, always send compressed answers. They were read as broken and counted as freezing.
+- The first look at each channel now asks 1 test point in Azerbaijan instead of 2, and 6 if that one fails, to stay under the hourly limit with more channels.
+- Verified: 8 minutes without freezing and opened in Azerbaijan, all of them. Picture and logo seen for most. To be checked on the TV: 24 TV, TGRT Haber, A Para, Power Love, Power Dance, Number 1 Dance.
+- Not added: CNN Türk, A News, Tele 1, РБК, TRT 3 (did not open), Мир 24, Известия, Большая Азия (freezing), Москва 24 (test picture only), Bi Kanal (black picture), Ayaz TV and TRT Diyanet Çocuk (no picture seen).
+- Roll back: revert the commit.
+
 ## 2027-01-01, film channels
 
 - Added to "Türkiyə": TV8, TV4, A2, 360, Kanal 7, CNBC-e. Added to "Rusiya": Смотрим 100% Сериал. No separate group.
