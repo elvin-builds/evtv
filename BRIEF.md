@@ -47,6 +47,7 @@ The playlist repairs itself. A channel that does not open in Azerbaijan, or that
 
 ## Do not touch
 
+- The groups: no new group (tab) without the owner's permission. New channels go into the existing country groups.
 - The address of `evtv.m3u` (the TV app reads it), the channel names, their order and the group names.
 - Channels that play today, until step 8 has passed.
 
