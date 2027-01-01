@@ -1,0 +1,31 @@
+# Starts the next check 6 hours after the last one started. GitHub's own schedule (cron) did not start any run in this repo.
+# The waiting is done by the environment "every-6-hours": Settings, Environments, "Wait timer", 360 minutes. It uses no server time.
+name: Timer for the next check
+on:
+  workflow_dispatch:   # check.yml starts it at the beginning of every check
+permissions:
+  actions: write
+concurrency:
+  group: timer
+  cancel-in-progress: true   # a new check starts the 6 hours again, so there is never more than one timer
+jobs:
+  next:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: every-6-hours
+      deployment: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Start the next check
+        run: |
+          began=$(date -d "$(gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID" -q .created_at)" +%s)
+          waited=$(( ($(date +%s) - began) / 60 ))
+          echo "Waited $waited minutes"
+          if [ "$waited" -lt 180 ]; then   # without the wait timer the checks would start each other without a pause
+            echo "::error::The wait timer of the environment every-6-hours is missing or too short. No check started."
+            exit 1
+          fi
+          gh workflow run check.yml --ref main

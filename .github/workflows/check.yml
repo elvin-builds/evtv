@@ -10,6 +10,16 @@ concurrency:
   group: check
   cancel-in-progress: false
 jobs:
+  timer:   # the next check, 6 hours from now (see timer.yml). A job of its own, so it also runs when the check fails
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - run: gh workflow run timer.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 300
