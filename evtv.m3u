@@ -54,7 +54,7 @@ https://livetv.powerapp.com.tr/dance/dance.smil/playlist.m3u8#fav
 #EXTINF:-1 tvg-chno="27" tvg-id="" tvg-name="Number 1 Dance" tvg-logo="https://i.imgur.com/ZM4PSyq.png" group-title="Əsas kanallar",Number 1 Dance
 https://b01c02nl.mediatriple.net/videoonlylive/mtkgeuihrlfwlive/u_stream_5c9e2aa8acf44_1/playlist.m3u8#fav
 #EXTINF:-1 tvg-chno="28" tvg-id="" tvg-name="MTV Azərbaycan" tvg-logo="https://i.imgur.com/lSBMeBU.png" group-title="Əsas kanallar",MTV Azərbaycan
-http://flussonic.izone.az:80/muztvaz/index.m3u8#fav
+http://flussonic.izone.az:80/muztvaz/tracks-v1a1/mono.m3u8#fav
 #EXTINF:-1 tvg-chno="29" tvg-id="" tvg-name="Россия 1" tvg-logo="https://i.imgur.com/Osd2JHL.png" group-title="Əsas kanallar",Россия 1
 https://live.smotrim.ru/vgtrk/0/russia1-hd/index.m3u8#fav
 #EXTINF:-1 tvg-chno="30" tvg-id="" tvg-name="НТВ" tvg-logo="https://i.imgur.com/9r1BKzK.png" group-title="Əsas kanallar",НТВ
@@ -86,7 +86,7 @@ https://operativmm.az/tvs/arb24/stream/index.m3u8
 #EXTINF:-1 tvg-chno="43" tvg-id="" tvg-name="ARB Günəş" tvg-logo="https://i.imgur.com/dSg7KUK.png" group-title="Azərbaycan",ARB Günəş
 http://flussonic.izone.az:80/arbgunesh/index.m3u8
 #EXTINF:-1 tvg-chno="44" tvg-id="" tvg-name="CBC" tvg-logo="https://i.imgur.com/wVT0dwO.png" group-title="Azərbaycan",CBC
-http://flussonic.izone.az:80/cbc/index.m3u8
+http://flussonic.izone.az:80/cbc/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-chno="45" tvg-id="" tvg-name="Baku TV" tvg-logo="https://i.imgur.com/r4FzxSg.png" group-title="Azərbaycan",Baku TV
 https://rtmp.baku.tv/hls/bakutv.m3u8
 #EXTINF:-1 tvg-chno="46" tvg-id="" tvg-name="Dünya TV" tvg-logo="https://dunyatv.az/logo.png" group-title="Azərbaycan",Dünya TV
@@ -98,7 +98,7 @@ http://stream.apa.tv/apastream/index.m3u8
 #EXTINF:-1 tvg-chno="49" tvg-id="" tvg-name="Kəpəz TV" tvg-logo="https://upload.wikimedia.org/wikipedia/az/thumb/3/3e/K%C9%99p%C9%99z_TV_%282019-h.h.%29.png/500px-K%C9%99p%C9%99z_TV_%282019-h.h.%29.png" group-title="Azərbaycan",Kəpəz TV
 http://85.132.78.122:8050/hls/stream/index.m3u8
 #EXTINF:-1 tvg-chno="50" tvg-id="" tvg-name="MTV Azərbaycan" tvg-logo="https://i.imgur.com/lSBMeBU.png" group-title="Azərbaycan",MTV Azərbaycan
-http://flussonic.izone.az:80/muztvaz/index.m3u8
+http://flussonic.izone.az:80/muztvaz/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-chno="51" tvg-id="" tvg-name="Show Plus TV" tvg-logo="https://i.imgur.com/Je2DGSG.jpg" group-title="Azərbaycan",Show Plus TV
 https://rtmp.showplus.tv/hls/myshow.m3u8
 #EXTINF:-1 tvg-chno="52" tvg-id="" tvg-name="Biznes TV" tvg-logo="https://yoda.az/logos/biznestv.png" group-title="Azərbaycan",Biznes TV
@@ -138,7 +138,7 @@ http://flussonic.izone.az:80/trtbelgesel/index.m3u8
 #EXTINF:-1 tvg-chno="69" tvg-id="TRT.ÇOCUK.HD.tr" tvg-name="TRT Çocuk" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/TRT_%C3%87ocuk_logo_%282021%29.svg/960px-TRT_%C3%87ocuk_logo_%282021%29.svg.png" group-title="Türkiyə",TRT Çocuk
 https://tv-trtcocuk.medya.trt.com.tr/master_720.m3u8
 #EXTINF:-1 tvg-chno="70" tvg-id="TV8.HD.tr" tvg-name="TV8" tvg-logo="https://upload.wikimedia.org/wikipedia/tr/thumb/6/68/Tv8_Yeni_Logo.png/960px-Tv8_Yeni_Logo.png" group-title="Türkiyə",TV8
-https://tv8.daioncdn.net/tv8/tv8.m3u8?app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3
+https://rkhubpaomb.turknet.ercdn.net/fwjkgpasof/tv8/tv8_1080p.m3u8
 #EXTINF:-1 tvg-chno="71" tvg-id="" tvg-name="TV4" tvg-logo="https://i.imgur.com/UpsQsbd.png" group-title="Türkiyə",TV4
 https://tv4-live.lg.mncdn.com/tv4_turkmedya/live.m3u8
 #EXTINF:-1 tvg-chno="72" tvg-id="A2.HD.tr" tvg-name="A2" tvg-logo="https://iatv.tmgrup.com.tr/site/v2/a2tv/i/a2tv-logo.png" group-title="Türkiyə",A2

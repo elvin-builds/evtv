@@ -1,5 +1,15 @@
 # Changelog
 
+## 2027-01-01, TV8, CBC and MTV Azərbaycan repaired, the check now looks for sound and picture
+
+- Reported from the TV: CBC without sound, TV8 and MTV Azərbaycan do not play. The check had called all three fine.
+- CBC and MTV Azərbaycan: their video holds sound (MP2), but the list of qualities does not name it. The TV app most likely believes that list and leaves the sound out. Now the playlist uses the inner link of the same stream, without that list.
+- TV8: the list opened but the video pieces answered 401. New link on another server.
+- The check now finds channels without sound or without picture, and tries the inner link of a silent stream by itself.
+- When the hourly limit of the test points is used up, the check waits for the next hour. Before, it skipped those channels and they looked fine. The report now names every channel that was not tested.
+- Verified: video pieces of all three new links arrive in Azerbaijan. TV8 played on a computer in Baku with picture, logo and sound. The new check found by itself that Biznes TV has no picture. Not verified yet: sound of CBC and MTV Azərbaycan on the TV, the automatic repair of a silent channel.
+- Roll back: revert the commit.
+
 ## 2027-01-01, real video test for links that GitHub cannot open
 
 - MTV Azərbaycan did not play on the TV although the check called it fine. For links that do not open from GitHub the check only looked whether the playlist opens in Azerbaijan, not whether video arrives.

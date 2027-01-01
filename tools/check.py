@@ -34,17 +34,18 @@ def get(url, timeout=15):
         return gzip.decompress(body) if body[:2] == b"\x1f\x8b" else body, r.geturl()  # some servers always compress
 
 
-def variant(text, base):
-    """URL of the smallest video variant (saves traffic), or None if this is already a media playlist."""
-    best, lines = None, text.splitlines()
+def variant(text, base, best=False):
+    """URL of the smallest video variant (saves traffic) or the best one, None if this is already a media playlist."""
+    found, lines = [], text.splitlines()
     for i, line in enumerate(lines):
         if line.startswith("#EXT-X-STREAM-INF"):
             m = re.search(r"[:,]BANDWIDTH=(\d+)", line)
-            rate = int(m[1]) if m else 0
+            pixels = re.search(r"RESOLUTION=(\d+)", line)
             uri = next((x for x in lines[i + 1:] if x and not x.startswith("#")), None)
-            if uri and (best is None or rate < best[0]):
-                best = (rate, urllib.parse.urljoin(base, uri))
-    return best[1] if best else None
+            if uri:
+                found.append((bool(pixels), int(m[1]) if m else 0, urllib.parse.urljoin(base, uri)))
+    found = [f for f in found if f[0]] or found  # a list can also hold a variant with sound only
+    return (max if best else min)(found, key=lambda f: f[1])[2] if found else None
 
 
 def segments(text, base, cut=False):
@@ -61,12 +62,50 @@ def segments(text, base, cut=False):
     return out
 
 
+SOUND = re.compile(r"mp4a|ac-3|ec-3|mp3|opus|flac", re.I)
+
+
+def silent(text):
+    """True if the list of qualities names formats but no sound. The TV app then plays the picture without sound."""
+    named = re.findall(r'CODECS="([^"]*)"', text)
+    return bool(named) and not any(SOUND.search(c) for c in named) and "TYPE=AUDIO" not in text
+
+
+def tracks(data):
+    """What a piece of MPEG-TS video holds: a set of "picture" and "sound", or None if that cannot be read."""
+    table, i = None, data.find(b"\x47")
+    while 0 <= i and i + 188 <= len(data) and data[i] == 0x47:
+        p = data[i:i + 188]
+        i += 188
+        pid, at = (p[1] & 31) << 8 | p[2], 4 + (1 + p[4] if p[3] & 32 else 0)
+        if not p[1] & 64 or at >= 187 or pid not in (0, table):
+            continue
+        t = p[at + 1 + p[at]:]
+        if len(t) < 12:
+            continue
+        if pid == 0:
+            table = (t[10] & 31) << 8 | t[11]
+            continue
+        end, j, found = 3 + ((t[1] & 15) << 8 | t[2]) - 4, 12 + ((t[10] & 15) << 8 | t[11]), set()
+        while j + 5 <= min(end, len(t)):
+            if t[j] in (1, 2, 16, 27, 36):
+                found.add("picture")
+            elif t[j] in (3, 4, 15, 17, 129, 135):
+                found.add("sound")
+            j += 5 + ((t[j + 3] & 15) << 8 | t[j + 4])
+        return found if end <= len(t) else None
+    return None
+
+
 def watch(url, minutes):
     """Simulated player: the buffer grows with every segment and drains in real time. Counts freezes."""
-    res = {"opened": False, "freezes": 0, "frozen": 0.0}
+    res = {"opened": False, "freezes": 0, "frozen": 0.0, "lacks": None}
     try:
         body, base = get(url)
-        media = variant(body.decode("utf-8", "replace"), base) or url
+        top = body.decode("utf-8", "replace")
+        media = variant(top, base) or url
+        if silent(top):
+            res["lacks"] = "sound"
     except Exception as e:
         return dict(res, error=f"{type(e).__name__}: {e}"[:100])
     end, last, buf, playing, frozen_at, clock, fails = time.time() + minutes * 60, None, 0.0, False, None, time.time(), 0
@@ -89,15 +128,20 @@ def watch(url, minutes):
                 last = None  # the server restarted its numbering
             for seq, dur, u in (segs[-3:] if last is None else [s for s in segs if s[0] > last]):
                 try:
-                    get(u, 30)
+                    piece = get(u, 30)[0]
                 except Exception:
                     try:
-                        get(u, 15)
+                        piece = get(u, 15)[0]
                     except Exception as e:  # skip a broken piece, like the TV app does
                         res["error"] = f"{type(e).__name__}: {e}"[:100]
                         last = seq
                         drain()
                         continue
+                if not res["opened"] and (has := tracks(piece)) is not None:
+                    if "picture" not in has:
+                        res["lacks"] = "picture"
+                    elif "sound" not in has and "TYPE=AUDIO" not in top:
+                        res["lacks"] = "sound"
                 drain()
                 last, buf, res["opened"] = seq, buf + dur, True
                 if not playing and buf >= START_BUFFER:
@@ -136,7 +180,8 @@ def show_limit():
         print(f"Globalping: limit not read ({type(e).__name__})")
 
 
-def globalping(url, where):
+def globalping(url, where, waits=2):
+    """HTTP test from the given places. When the hourly limit is used up it waits for the next hour."""
     p = urllib.parse.urlsplit(url)
     req = {"method": "GET", "path": p.path or "/"}
     if p.query:
@@ -158,7 +203,15 @@ def globalping(url, where):
                     x["mid"] = mid  # pass it as "where" to use the same test points again
                 return d["results"]
     except urllib.error.HTTPError as e:
-        raise Unknown(f"{e.code} {e.read()[-160:]!r}")
+        if e.code == 429 and waits:
+            try:
+                pause = int(e.headers.get("X-RateLimit-Reset") or 600)
+            except ValueError:
+                pause = 600
+            print(f"Globalping: hourly limit used up, waiting {pause} s", flush=True)
+            time.sleep(min(pause, 3600) + 5)
+            return globalping(url, where, waits - 1)
+        raise Unknown("hourly limit used up" if e.code == 429 else f"{e.code} {e.read()[-160:]!r}")
     except Exception as e:
         raise Unknown(f"{type(e).__name__}: {e}"[:120])
     raise Unknown("no result in time")
@@ -197,19 +250,21 @@ def az_live(url, points=6, tries=2, pause=40):
     """For links that cannot be watched from GitHub: does video really arrive in Azerbaijan, and does it move on?
 
     Uses one test point at a time: opens the playlist, loads a piece of video, waits, and looks for new pieces.
-    Returns (True / False / None, note) like az_check.
+    Returns (True / False / None, note, what is missing: "sound" or None).
     """
     try:
-        nets, notes = [], []
+        nets, notes, lacks = [], [], None
         for r in globalping(url, [{"country": "AZ", "limit": points}]):
             if text_of(r) and r["probe"]["asn"] not in nets:
                 nets.append(r["probe"]["asn"])
         if not nets:
-            return False, f"0 of {points} points"
+            return False, f"0 of {points} points", None
         for asn in nets[:tries]:
             r = globalping(url, [{"country": "AZ", "asn": asn, "limit": 1}])[0]
             same, media, body = r["mid"], url, text_of(r)
             nxt = variant(body, url) if body else None
+            if silent(body):
+                lacks = "sound"
             if nxt:
                 media, r = nxt, globalping(nxt, same)[0]
                 body = text_of(r)
@@ -229,10 +284,10 @@ def az_live(url, points=6, tries=2, pause=40):
             elif (new[0][0], new[0][2]) == (segs[0][0], segs[0][2]):
                 notes.append(f"picture stands still, nothing new in {pause} s")
             else:
-                return True, "video arrives"
-        return False, "; ".join(notes)
+                return True, "video arrives", lacks
+        return False, "; ".join(notes), None
     except Unknown as e:
-        return None, str(e)
+        return None, str(e), None
 
 
 # ---------- finding new links ----------
@@ -307,10 +362,13 @@ def froze(w):
 
 
 def verdict(rounds, known_az):
-    """rounds = [(az, watch), ...]. Returns None (fine or cannot tell), "does not open" or "freezes"."""
+    """rounds = [(az, watch), ...]. Returns None (fine or cannot tell) or what is wrong."""
     az = [a for a, _ in rounds]
     if known_az and len(az) >= 3 and all(a is False for a in az):
         return "does not open"
+    for what in ("picture", "sound"):
+        if sum(w["lacks"] == what for _, w in rounds) >= 2:
+            return f"has no {what}"
     if sum(froze(w) for _, w in rounds) >= 2:
         return "freezes"
     return None
@@ -329,30 +387,50 @@ def check_all(chs, points, minutes, results):
         t.join()
         if az and not box["opened"]:  # GitHub cannot watch it, so look from Azerbaijan whether video really arrives
             with slots:
-                az, note = az_live(c["url"])
+                az, note, box["lacks"] = az_live(c["url"])
         results.setdefault(c["name"], []).append((az, box))
-        print(f'{c["name"]}: Azerbaijan {az} ({note}), opened {box["opened"]}, freezes {box["freezes"]}, frozen {box["frozen"]} s {box.get("error", "")}', flush=True)
+        print(f'{c["name"]}: Azerbaijan {az} ({note}), opened {box["opened"]}, freezes {box["freezes"]}, frozen {box["frozen"]} s{", NO " + box["lacks"].upper() if box["lacks"] else ""} {box.get("error", "")}', flush=True)
     with ThreadPoolExecutor(len(chs) or 1) as pool:
         list(pool.map(one, chs))
 
 
 def suspect(res, known_az):
     az, w = res[-1]
-    return (az is False and known_az) or (w["opened"] and w["freezes"] > 0)  # even one stop is worth a second look
+    return (az is False and known_az) or w["lacks"] or (w["opened"] and w["freezes"] > 0)  # even one stop is worth a second look
+
+
+def direct(url):
+    """For a link that plays without sound: the same stream one step further, past the list that forgets the sound.
+
+    The TV app believes that list. Without it the app looks into the video itself and finds the sound there.
+    """
+    try:
+        text, base = get(url)
+        text = text.decode("utf-8", "replace")
+    except Exception:
+        try:
+            text, base = next((t for r in globalping(url, [{"country": "AZ", "limit": 6}]) if (t := text_of(r))), ""), url
+        except Unknown:
+            return None
+    new = variant(text, base, best=True) if silent(text) else None
+    return new if new and usable(new) else None
 
 
 def pick(ch, reason, minutes):
     """First candidate that passes the test, or None."""
     cands = candidates(ch)
+    if reason == "has no sound" and (same := direct(ch["url"])):
+        cands.insert(0, (same, "same stream, direct link"))
     print(f'{ch["name"]} {reason}; {len(cands)} new links to test')
     res = {}
     check_all([{"name": f'{ch["name"]} <- {u}', "url": u} for u, _ in cands], 6, minutes, res)
     ok = [(u, src, res[f'{ch["name"]} <- {u}'][0][1]) for u, src in cands if res[f'{ch["name"]} <- {u}'][0][0]]
+    ok = [x for x in ok if not x[2]["lacks"]]
     best = [x for x in ok if x[2]["opened"] and x[2]["freezes"] == 0]
-    if reason == "does not open":
+    if reason != "freezes":
         best += [x for x in ok if x[2]["opened"] and not froze(x[2])]
-        # Opens in Azerbaijan but cannot be watched from here: only from the own backup file.
-        best += [x for x in ok if not x[2]["opened"] and x[1] == "BACKUP-LINKS.md"]
+        # Opens in Azerbaijan but cannot be watched from here: never from the open lists.
+        best += [x for x in ok if not x[2]["opened"] and x[1] in ("BACKUP-LINKS.md", "same stream, direct link")]
     return best[0][:2] if best else None
 
 
@@ -457,10 +535,12 @@ def main():
                           "opens_in_az": c["name"] in replaced or known[c["name"]] or any(r[0] for r in rs),
                           "opens_abroad": c["name"] in replaced or any(r[1]["opened"] for r in rs) or (same and old[c["name"]].get("opens_abroad", False)),
                           "problem": None if c["name"] in replaced else reasons.get(c["name"])}
+    blind = [n for n, rs in results.items() if all(r[0] is None and not r[1]["opened"] for r in rs)]
     unknown = [n for n, s in now.items() if not s["opens_in_az"] and not s["opens_abroad"]]
 
     report = [f"## Check {day}", "", f"- Channels: {len(chs)}", f'- Bad: {", ".join(f"{n} ({r})" for n, r in reasons.items()) or "none"}',
               *[f"- Replaced: {n} → `{new}` ({src})" for n, _, new, _, src in changes], *[f"- {t}" for t in problems],
+              f'- Not tested this time: {", ".join(blind) or "none"}',
               f'- Cannot be checked, so never changed: {", ".join(unknown) or "none"}']
     print("\n".join(report))
     if os.environ.get("GITHUB_STEP_SUMMARY"):

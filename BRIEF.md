@@ -58,8 +58,10 @@ The playlist repairs itself. A channel that does not open in Azerbaijan, or that
 
 ## Open items
 
-- All 90 channels were opened on 2027-01-01 from a computer in Baku, on the network that is said to be the same as the TV's. About 80 play. No answer at all from `flussonic.izone.az`, so these five do not open there: MTV Azərbaycan, Mədəniyyət TV, ARB Günəş, CBC, TRT Belgesel. TRT Belgesel did play on the TV on 2026-12-31, so the server is probably not reachable all the time or not from every network. Also bad: TV8 (no video). Unclear: Baku TV, Biznes TV (sound only), NOW TV (slow).
-- TV8: video pieces answer 401 in Azerbaijan, so it probably does not play. To be checked on the TV.
+- All 90 channels were opened on 2027-01-01 from the owner's Mac in his parents' home. About 80 play. `flussonic.izone.az` gives no answer there, but on the TV in the same home it plays (CBC showed a picture). So the Mac cannot judge izone.az links. Cause to be checked, possibly a VPN on the Mac.
+- To be checked on the TV: sound of CBC, picture and sound of MTV Azərbaycan, TV8 (new links of 2027-01-01).
+- Biznes TV sends only sound, no picture. No other link is known. Remove it or keep it: the owner decides.
+- To be checked: the automatic repair of a silent channel (test run on branch `test/film`), and the first scheduled start. So far every run was started by hand.
 - Confirmed 2027-01-01: the TV app took the new list by itself, without a manual reload.
 - To come closer to paid TV services: (1) film channels, done, (2) more news, children's, documentary and series channels, done 2027-01-01, (3) a TV guide for Azerbaijani and Russian channels, proposed, not approved yet. Not possible for free: paid sport and film channels, archive of all channels, a film library. No film links without permission of the owner.
 - First real run: finished 2027-01-01 00:44 in Baku, 6 Issues opened. The one for НТВ was an error of the check, fixed. İctimai TV and ATV Azərbaycan froze on New Year's night, to be seen in the next runs. The scheduled run at 04:17 did not start.

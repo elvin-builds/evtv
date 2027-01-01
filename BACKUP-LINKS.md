@@ -17,3 +17,4 @@ To be checked: whether each link plays in Baku.
 | ARB 24 | `http://flussonic.izone.az:80/arb24/index.m3u8` |
 | CBC Sport | `http://erlyvideo.izone.az:80/cbcsporthd/index.m3u8` |
 | Dünya TV | `http://flussonic.izone.az:80/dunyatv/index.m3u8` |
+| TV8 | `http://flussonic.izone.az:80/tv8/index.m3u8` |

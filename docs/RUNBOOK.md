@@ -51,6 +51,7 @@
 | Issue "No working link: ..." | the link is bad and no better one is known | add a link by hand, or wait for the daily search (new Issues: 3 days, older ones: Saturdays) |
 | Issue "Automatic check stopped: too many bad channels" | usually the test service or the network of the run | run the check again. If it repeats, read the log |
 | A channel does not play on the TV, the check says it is fine | TV box, Wi-Fi or home network | open the link in a phone browser on the same Wi-Fi |
-| "Azerbaijan None (429 ...)" in the log | hourly test limit | add the token |
+| "Azerbaijan None (429 ...)" in the log | hourly test limit | nothing: the check waits for the next hour. If it repeats in every run, look whether the token is set |
+| Issue "No working link", "has no sound" or "has no picture" in the log | the video or its list of qualities names no sound or no picture. The TV app believes that list | the check tries the direct link of the same stream by itself. By hand: open the link, use the address of the inner playlist, for example `.../tracks-v1a1/mono.m3u8` |
 | No runs any more | GitHub stops schedules after 60 days without a commit | the daily Claude task starts a run and looks for the cause. By hand: enable the workflow again |
 | The TV still has the old link | GitHub keeps files for 5 minutes, the app reloads every 6 or 12 hours | reload the playlist in the app |

@@ -34,10 +34,11 @@ Playlist URL for the TV app:
 How a check works:
 
 1. Every link is opened from test points in Azerbaijan ([Globalping](https://globalping.io)) and watched for 5 minutes from the GitHub server, which counts freezes.
-2. A suspect is checked 2 more times within about an hour.
-3. If it stays bad, links with exactly the same channel name are taken from `BACKUP-LINKS.md` and open lists, and tested the same way.
-4. The first link that opens in Azerbaijan and does not freeze goes into the playlist, and into the changelog.
-5. If there is none, the playlist does not change and an Issue is opened. It closes by itself when the channel works again.
+2. It also looks whether the link carries a picture and sound.
+3. A suspect is checked 2 more times within about an hour.
+4. If it stays bad, links with exactly the same channel name are taken from `BACKUP-LINKS.md` and open lists, and tested the same way.
+5. The first link that opens in Azerbaijan and does not freeze goes into the playlist, and into the changelog.
+6. If there is none, the playlist does not change and an Issue is opened. It closes by itself when the channel works again.
 
 Limits: the check cannot see problems of the TV box or its Wi-Fi, freezes that happen only on the way to one home network, or whether a new link shows the right channel. Channels that open neither from Azerbaijan nor from GitHub are never changed.
 
