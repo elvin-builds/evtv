@@ -46,6 +46,7 @@ The playlist repairs itself. A channel that does not open in Azerbaijan, or that
 | 12 | Hide channels that do not work, keep searching, bring them back automatically (approved 2027-01-01) | done | First real run 2027-01-01 11:30 to 12:51: MTV Azərbaycan and Biznes TV stayed hidden, no working channel was hidden. To be seen: a channel that comes back |
 | 13 | Check freezing from Azerbaijan too, so that local channels are not called bad by mistake (approved 2027-01-01) | done | First real run: Kanal S, APA TV and Kəpəz TV freeze at GitHub, move on 97 to 100% in Azerbaijan, no longer called bad |
 | 14 | Start the check without GitHub's schedule: timer of 6 hours (asked for 2027-01-01) | done | The timer started a check by itself on 2027-01-01 at 18:58, 6 hours after it was set. GitHub's own schedule also started its first run that day, at 19:52, about 2.5 hours late |
+| 15 | Own build of Channelbox (approved 2027-01-01, "bug istəmirəm"): cap the reload time of live playlists, start video without IDR frames, find sound that the playlist does not name. All existing tests and new tests for each change must pass before an APK is made | in progress | |
 | 11 | Documentation updated: README, docs/RUNBOOK.md, CHANGELOG | done | README, docs/RUNBOOK.md, CHANGELOG |
 
 ## Do not touch
