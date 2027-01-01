@@ -1,0 +1,26 @@
+name: Film channel test (read only)
+on:
+  push:
+    branches: [test/film]
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat > /tmp/f.py <<'P'
+          import sys, re; sys.path.insert(0, "tools")
+          import check, playlist
+          from concurrent.futures import ThreadPoolExecutor
+          def one(c):
+              try:
+                  b, base = check.get(c["url"]); t = b.decode("utf-8", "replace"); m = check.variant(t, base)
+                  if m: b, base = check.get(m); t = b.decode("utf-8", "replace")
+                  d = [float(x) for x in re.findall(r"EXTINF:([\d.]+)", t)]; g = float(re.search(r"TARGETDURATION:([\d.]+)", t)[1])
+                  return c["name"], g, len(d), round(sum(d)), round(sum(d) / g, 1)
+              except Exception as e: return c["name"], "error", str(e)[:60]
+          with ThreadPoolExecutor(20) as p: rs = list(p.map(one, playlist.channels(playlist.load())))
+          for r in sorted(rs, key=lambda r: r[-1] if len(r) == 5 else 999): print("RESULT", *r)
+          P
+          python3 /tmp/f.py
