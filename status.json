@@ -23,7 +23,7 @@
    "url": "https://operativmm.az/tvs/xezer/stream/index.m3u8",
    "opens_in_az": true,
    "opens_abroad": true,
-   "problem": null
+   "problem": "has no steady playback"
   },
   "Space TV": {
    "url": "https://operativmm.az/tvs/space/stream8/index.m3u8",
@@ -239,7 +239,7 @@
    "url": "https://rkhubpaomb.turknet.ercdn.net/fwjkgpasof/tv8/tv8_1080p.m3u8",
    "opens_in_az": true,
    "opens_abroad": true,
-   "problem": "freezes"
+   "problem": null
   },
   "TV4": {
    "url": "https://tv4-live.lg.mncdn.com/tv4_turkmedya/live.m3u8",
