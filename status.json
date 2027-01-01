@@ -5,7 +5,7 @@
    "url": "https://operativmm.az/tvs/az/stream9/index.m3u8",
    "opens_in_az": true,
    "opens_abroad": true,
-   "problem": "freezes"
+   "problem": null
   },
   "İctimai TV": {
    "url": "https://operativmm.az/tvs/ictimai/stream6/index.m3u8",
@@ -80,7 +80,7 @@
    "problem": null
   },
   "CBC": {
-   "url": "http://flussonic.izone.az:80/cbc/index.m3u8",
+   "url": "http://flussonic.izone.az:80/cbc/tracks-v1a1/mono.m3u8",
    "opens_in_az": true,
    "opens_abroad": false,
    "problem": null
@@ -101,25 +101,25 @@
    "url": "https://lives.atv.az:5443/KANAL-S/streams/kanals.m3u8",
    "opens_in_az": true,
    "opens_abroad": true,
-   "problem": "freezes"
+   "problem": null
   },
   "APA TV": {
    "url": "http://stream.apa.tv/apastream/index.m3u8",
    "opens_in_az": true,
    "opens_abroad": true,
-   "problem": "freezes"
+   "problem": null
   },
   "Kəpəz TV": {
    "url": "http://85.132.78.122:8050/hls/stream/index.m3u8",
    "opens_in_az": true,
    "opens_abroad": true,
-   "problem": "freezes"
+   "problem": null
   },
   "MTV Azərbaycan": {
-   "url": "http://flussonic.izone.az:80/muztvaz/index.m3u8",
+   "url": "http://flussonic.izone.az:80/muztvaz/tracks-v1a1/mono.m3u8",
    "opens_in_az": true,
    "opens_abroad": false,
-   "problem": null
+   "problem": "does not play on the TV"
   },
   "Show Plus TV": {
    "url": "https://rtmp.showplus.tv/hls/myshow.m3u8",
@@ -131,7 +131,7 @@
    "url": "https://biznestv.az/hls/live.m3u8",
    "opens_in_az": true,
    "opens_abroad": true,
-   "problem": null
+   "problem": "has no picture"
   },
   "AzStar TV": {
    "url": "https://live.livestreamtv.ca/azstar/amlst:azstar/playlist.m3u8",
@@ -164,9 +164,9 @@
    "problem": null
   },
   "NOW TV": {
-   "url": "https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv.m3u8",
+   "url": "http://flussonic.izone.az:80/nowtv/tracks-v1a1/mono.m3u8",
    "opens_in_az": true,
-   "opens_abroad": true,
+   "opens_abroad": false,
    "problem": null
   },
   "Beyaz TV": {
@@ -224,7 +224,7 @@
    "problem": null
   },
   "TRT Belgesel": {
-   "url": "http://flussonic.izone.az:80/trtbelgesel/index.m3u8",
+   "url": "http://flussonic.izone.az:80/trtbelgesel/tracks-v1a1/mono.m3u8",
    "opens_in_az": true,
    "opens_abroad": false,
    "problem": null
@@ -236,9 +236,9 @@
    "problem": null
   },
   "TV8": {
-   "url": "https://tv8.daioncdn.net/tv8/tv8.m3u8?app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3",
+   "url": "https://rkhubpaomb.turknet.ercdn.net/fwjkgpasof/tv8/tv8_1080p.m3u8",
    "opens_in_az": true,
-   "opens_abroad": false,
+   "opens_abroad": true,
    "problem": null
   },
   "TV4": {
@@ -425,7 +425,7 @@
    "url": "https://cdn-dvr.ntv.ru/ntv0_hd/index.m3u8",
    "opens_in_az": true,
    "opens_abroad": true,
-   "problem": null
+   "problem": "freezes"
   },
   "Россия 24": {
    "url": "https://live.smotrim.ru/vgtrk/0/russia24-hd/index.m3u8",
@@ -443,7 +443,7 @@
    "url": "https://tvc-hls.cdnvideo.ru/tvc-res/smil:vd9221_2.smil/playlist.m3u8",
    "opens_in_az": true,
    "opens_abroad": true,
-   "problem": null
+   "problem": "freezes"
   },
   "Звезда": {
    "url": "https://tvchannelstream1.tvzvezda.ru/cdn/tvzvezda/playlist.m3u8",
@@ -509,19 +509,19 @@
    "url": "https://cdn-dvr.ntv.ru/Nevskiy/index.m3u8",
    "opens_in_az": true,
    "opens_abroad": true,
-   "problem": null
+   "problem": "freezes"
   },
   "Шеф (сериал)": {
    "url": "https://cdn-dvr.ntv.ru/Shef/index.m3u8",
    "opens_in_az": true,
    "opens_abroad": true,
-   "problem": null
+   "problem": "freezes"
   },
   "Пёс (сериал)": {
    "url": "https://cdn-dvr.ntv.ru/Pes/index.m3u8",
    "opens_in_az": true,
    "opens_abroad": true,
-   "problem": null
+   "problem": "freezes"
   },
   "Балабол (сериал)": {
    "url": "https://cdn-dvr.ntv.ru/Balabol/index.m3u8",
@@ -539,7 +539,7 @@
    "url": "https://cdn-dvr.ntv.ru/5_minut_tishiny/index.m3u8",
    "opens_in_az": true,
    "opens_abroad": true,
-   "problem": null
+   "problem": "freezes"
   }
  }
 }
