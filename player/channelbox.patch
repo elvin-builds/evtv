@@ -1,4 +1,4 @@
-From 60b869d7d0ae3d8a7fef7f1fe8364d965366a6f6 Mon Sep 17 00:00:00 2001
+From 181d9cbbad51aa6bf2de0d8033d7cfd52b956f35 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 1 Jan 2027 22:27:49 +0400
 Subject: [PATCH] Play channels with a wrong reload time, without IDR frames or
@@ -7,7 +7,7 @@ Subject: [PATCH] Play channels with a wrong reload time, without IDR frames or
 ---
  .gitignore                                    |   2 +
  app/build.gradle.kts                          |  10 +-
- .../axon07/channelbox/player/LiveServer.kt    |  60 ++++++
+ .../axon07/channelbox/player/LiveServer.kt    |  61 ++++++
  .../axon07/channelbox/player/PlaybackTest.kt  | 203 ++++++++++++++++++
  .../axon07/channelbox/player/HlsRepair.kt     |  93 ++++++++
  .../axon07/channelbox/player/TvPlayer.kt      |  55 ++++-
@@ -15,7 +15,7 @@ Subject: [PATCH] Play channels with a wrong reload time, without IDR frames or
  .../axon07/channelbox/player/HlsRepairTest.kt | 102 +++++++++
  gradle/libs.versions.toml                     |   4 +
  tools/testtv/make.sh                          |  48 +++++
- 10 files changed, 575 insertions(+), 4 deletions(-)
+ 10 files changed, 576 insertions(+), 4 deletions(-)
  create mode 100644 app/src/androidTest/java/io/github/axon07/channelbox/player/LiveServer.kt
  create mode 100644 app/src/androidTest/java/io/github/axon07/channelbox/player/PlaybackTest.kt
  create mode 100644 app/src/main/java/io/github/axon07/channelbox/player/HlsRepair.kt
@@ -66,10 +66,10 @@ index d8f26c4..c83a60d 100644
  }
 diff --git a/app/src/androidTest/java/io/github/axon07/channelbox/player/LiveServer.kt b/app/src/androidTest/java/io/github/axon07/channelbox/player/LiveServer.kt
 new file mode 100644
-index 0000000..ccae95e
+index 0000000..fb675a4
 --- /dev/null
 +++ b/app/src/androidTest/java/io/github/axon07/channelbox/player/LiveServer.kt
-@@ -0,0 +1,60 @@
+@@ -0,0 +1,61 @@
 +package io.github.axon07.channelbox.player
 +
 +import androidx.test.platform.app.InstrumentationRegistry
@@ -98,10 +98,11 @@ index 0000000..ccae95e
 +            override fun dispatch(request: RecordedRequest): MockResponse = runCatching { answer(request) }
 +                .getOrElse { MockResponse().setResponseCode(404) }
 +        }
-+        server.start()
++        server.start(java.net.InetAddress.getByName("127.0.0.1"), 0)
 +    }
 +
-+    fun url(path: String) = server.url(path).toString()
++    private val base = "http://127.0.0.1:${server.port}/"
++    fun url(path: String) = base + path
 +    fun stop() = server.shutdown()
 +
 +    private fun answer(request: RecordedRequest): MockResponse {

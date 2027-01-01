@@ -90,7 +90,16 @@ jobs:
           grep -oE 'PLAY .*' log.txt | sort -u
           grep -E 'INSTRUMENTATION_STATUS: (test|stack)=|AssertionError|INSTRUMENTATION_STATUS_CODE: -2|^OK|^FAILURES|Tests run' out.txt | sed 's/^/DEVICE /' | uniq
           tail -5 out.txt | sed 's/^/DEVICE /'
-          grep -q '^OK (' out.txt
+          result=0; grep -q '^OK (' out.txt || result=1
+          if [ "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" -ge 30 ]; then   # these can run the ARM build for real boxes
+            adb uninstall io.github.elvinbuilds.channelbox.test >/dev/null; adb uninstall io.github.elvinbuilds.channelbox >/dev/null
+            adb install apk/app-release.apk && adb logcat -c
+            adb shell monkey -p io.github.elvinbuilds.channelbox -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || adb shell monkey -p io.github.elvinbuilds.channelbox -c android.intent.category.LEANBACK_LAUNCHER 1 >/dev/null
+            sleep 25; adb exec-out screencap -p > release.png
+            adb logcat -d > release-log.txt
+            if adb shell pidof io.github.elvinbuilds.channelbox >/dev/null && ! grep -q 'FATAL EXCEPTION' release-log.txt; then echo "PLAY final APK: opens and keeps running"; else echo "DEVICE final APK: does not run"; grep -A12 'FATAL EXCEPTION' release-log.txt | sed 's/^/DEVICE /'; result=1; fi
+          fi
+          exit $result
           S
       - uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -102,4 +111,4 @@ jobs:
           script: bash run.sh
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: "device-${{ matrix.api }}", path: "*.txt", retention-days: 7}
+        with: {name: "device-${{ matrix.api }}", path: "*.[tp][xn][tg]", retention-days: 7}
