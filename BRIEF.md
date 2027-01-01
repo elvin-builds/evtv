@@ -58,7 +58,7 @@ The playlist repairs itself. A channel that does not open in Azerbaijan, or that
 
 ## Open items
 
-- MTV Azərbaycan does not play on the TV in Baku. Its video arrives at test points in Azerbaijan, 1080p, about 4.3 Mbit/s, and its playlist names no sound format. Cause to be found: home network or video format.
+- All 90 channels were opened on 2027-01-01 from a computer in Baku, on the network that is said to be the same as the TV's. About 80 play. No answer at all from `flussonic.izone.az`, so these five do not open there: MTV Azərbaycan, Mədəniyyət TV, ARB Günəş, CBC, TRT Belgesel. TRT Belgesel did play on the TV on 2026-12-31, so the server is probably not reachable all the time or not from every network. Also bad: TV8 (no video). Unclear: Baku TV, Biznes TV (sound only), NOW TV (slow).
 - TV8: video pieces answer 401 in Azerbaijan, so it probably does not play. To be checked on the TV.
 - Confirmed 2027-01-01: the TV app took the new list by itself, without a manual reload.
 - To come closer to paid TV services: (1) film channels, done, (2) more news, children's, documentary and series channels, done 2027-01-01, (3) a TV guide for Azerbaijani and Russian channels, proposed, not approved yet. Not possible for free: paid sport and film channels, archive of all channels, a film library. No film links without permission of the owner.
