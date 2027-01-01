@@ -57,7 +57,7 @@ The playlist repairs itself. A channel that does not open in Azerbaijan, or that
 
 ## Open items
 
-- To come closer to paid TV services: (1) film channels, done, (2) more news, children's, documentary and series channels, done 2027-01-01, (3) a TV guide for Azerbaijani and Russian channels, approved, not started. Not possible for free: paid sport and film channels, archive of all channels, a film library. No film links without permission of the owner.
+- To come closer to paid TV services: (1) film channels, done, (2) more news, children's, documentary and series channels, done 2027-01-01, (3) a TV guide for Azerbaijani and Russian channels, proposed, not approved yet. Not possible for free: paid sport and film channels, archive of all channels, a film library. No film links without permission of the owner.
 - First real run: finished 2027-01-01 00:44 in Baku, 6 Issues opened. The one for НТВ was an error of the check, fixed. İctimai TV and ATV Azərbaycan froze on New Year's night, to be seen in the next runs. The scheduled run at 04:17 did not start.
 - Old test branches `test/check`, `test/stream-check`, `test/film` can be deleted by the owner.
 - NOW TV has no better link yet.
