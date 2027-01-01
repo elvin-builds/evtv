@@ -66,7 +66,7 @@ The playlist repairs itself. A channel that does not open in Azerbaijan, or that
 - Baku TV: the server cuts the end of its playlist, so the newest piece cannot be loaded. To be checked on the TV.
 - TRT 1 and TRT Avaz: playlist and video arrive, but the browser did not play them. To be checked on the TV. A working second link for TRT 1 is in `BACKUP-LINKS.md`.
 - To be checked on the TV: sound of CBC and TRT Belgesel, NOW TV without freezing, TV8.
-- Run of 2027-01-01 18:58 to 20:19: TRT Çocuk replaced (403), Halk TV hidden (stood still: 49% from Azerbaijan, 268 of 300 seconds frozen at GitHub). At 20:35 Halk TV played normally on the home network, so it should come back by itself: to be checked.
+- Run of 2027-01-01 18:58 to 20:19: TRT Çocuk replaced (403), Halk TV hidden (stood still: 49% from Azerbaijan, 268 of 300 seconds frozen at GitHub). At 20:20 Halk TV played normally on the home network, so it should come back by itself: to be checked.
 - TV8 freezes at GitHub. On the home network it played for 4 minutes like the other links beside it. The two TV8 links of izone.az were not better (`tv8hd` stopped 6 times), so the link stays.
 - The check cannot see a missing start picture or a cut playlist yet.
 - Biznes TV sends only sound, no picture. Hidden since 2027-01-01, comes back when a picture arrives or another link is found.
