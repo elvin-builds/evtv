@@ -28,6 +28,7 @@ Playlist URL for the TV app:
 | `tools/playlist.py` | builds `evtv.m3u` |
 | `tools/check.py` | checks all links, finds and tests new ones, updates the playlist |
 | `.github/workflows/check.yml` | runs the check every 6 hours |
+| `.github/workflows/timer.yml` | starts the next check 6 hours after the last one began |
 | `status.json` | what the last check knows about each channel |
 | `BACKUP-LINKS.md` | second links, new candidates and replaced links |
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2027-01-01, own timer for the check
+
+- GitHub's schedule did not start one run since the repo was created (04:17, 10:17 and 11:23 missed). Other owners of new accounts and repos report the same.
+- New workflow `timer.yml`: every check starts a timer when it begins, and 6 hours later the timer starts the next check. The waiting is a "Wait timer" of the environment `every-6-hours`, which uses no server time. The `cron` line stays as a second way, and the daily Claude task as a third.
+- If the wait timer is missing, nothing is started, so checks can never follow each other without a pause.
+- Verified: without the wait timer the workflow stops with a clear message. To be checked: the first start by the timer, after the owner has set the 360 minutes.
+- Roll back: delete `.github/workflows/timer.yml` and the job `timer` in `check.yml`.
+
 ## 2027-01-01, freezing is checked from Azerbaijan too
 
 - GitHub's servers are abroad, so local channels looked frozen there while they played well in Baku. Now a channel that freezes at GitHub is also followed for about 3 minutes from a test point in Azerbaijan: do new pieces keep coming, and do they load?

@@ -10,6 +10,14 @@
 - How to know it worked: the run is green and its summary lists the channels. About 7 minutes when all is well, about 70 when a channel is bad.
 - Rollback: not needed. If it changed a link, see "Put an old link back".
 
+### Set or repair the timer
+
+- Purpose: checks start by themselves every 6 hours, because GitHub's schedule is not reliable here.
+- Check before: you are signed in as the owner of the repo.
+- Steps: Settings, Environments, `every-6-hours` ("New environment" with exactly this name if it is missing), tick "Wait timer", enter 360, "Save protection rules". Then run "Check and repair links" once by hand.
+- How to know it worked: in the Actions tab "Timer for the next check" shows "Waiting", and about 6 hours after the last check a new one starts.
+- Rollback: disable the workflow "Timer for the next check".
+
 ### Add the Globalping token
 
 - Purpose: 500 tests an hour instead of 250. From 2027-02-22 Globalping needs an account for tests of full links, so without a token the check cannot see Azerbaijan any more.
@@ -62,5 +70,7 @@
 | "Azerbaijan None (429 ...)" in the log | hourly test limit | nothing: the check waits for the next hour. If it repeats in every run, look whether the token is set |
 | Issue "No working link", "has no sound" or "has no picture" in the log | the video or its list of qualities names no sound or no picture. The TV app believes that list | the check tries the direct link of the same stream by itself. By hand: open the link, use the address of the inner playlist, for example `.../tracks-v1a1/mono.m3u8` |
 | No runs any more | GitHub stops schedules after 60 days without a commit | the daily Claude task starts a run and looks for the cause. By hand: enable the workflow again |
+| "Timer for the next check" failed with "wait timer is missing" | the environment has no wait timer | "Set or repair the timer" |
+| No timer is waiting and no check is running | the chain is broken | run the check once by hand: it starts the timer again |
 | Runs started by hand work, but no run with the event "schedule" appears | GitHub starts schedules late or leaves them out. Other users report the same, GitHub has not named a cause | change the minute in the `cron` line of `check.yml` and push, so GitHub reads the schedule again. Until it works, start runs by hand or leave it to the daily Claude task |
 | The TV still has the old link | GitHub keeps files for 5 minutes, the app reloads every 6 or 12 hours | reload the playlist in the app |

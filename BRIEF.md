@@ -45,6 +45,7 @@ The playlist repairs itself. A channel that does not open in Azerbaijan, or that
 | 10 | Daily Claude scheduled task: looks that the check runs every 6 hours, repairs it when it fails, searches the web for links for channels in open Issues, tells the owner which links changed | done | "evtv: daily health check and link search", every day 10:39 in Baku. New Issues are searched for 3 days, older ones on Saturdays. It never changes channels or groups. First run 2027-01-01, 10:39 to 10:49, worked to the end: moved the schedule, added 2 candidate links, pushed to main |
 | 12 | Hide channels that do not work, keep searching, bring them back automatically (approved 2027-01-01) | in progress | Written and tested locally, first real run to be checked |
 | 13 | Check freezing from Azerbaijan too, so that local channels are not called bad by mistake (approved 2027-01-01) | in progress | `az_flow()` tested on 10 links, first real run to be checked |
+| 14 | Start the check without GitHub's schedule: timer of 6 hours (asked for 2027-01-01) | in progress | `timer.yml` is in place. Waits for the owner: set the wait timer to 360 minutes. Then check the first start |
 | 11 | Documentation updated: README, docs/RUNBOOK.md, CHANGELOG | done | README, docs/RUNBOOK.md, CHANGELOG |
 
 ## Do not touch

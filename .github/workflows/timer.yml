@@ -12,9 +12,7 @@ jobs:
   next:
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    environment:
-      name: every-6-hours
-      deployment: false
+    environment: every-6-hours
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
