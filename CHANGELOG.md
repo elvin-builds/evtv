@@ -1,5 +1,14 @@
 # Changelog
 
+## 2027-01-01, channels that do not work are hidden and come back by themselves
+
+- Approved by the owner: the TV list holds only working channels. A channel that does not open, or has no sound or no picture, and for which no better link is found, is hidden on the TV. It stays in `channels.json` with `hidden`, is checked in every run, and links for it are still searched. When a link works it comes back to its old place and number. No group is added.
+- Freezing does not hide a channel. Measured on the home network: AzTV, ATV Azərbaycan, Kanal S, APA TV and Kəpəz TV played 55 to 58 of 57 seconds there, although they freeze when watched from GitHub.
+- `bad_links` of a channel: links that were seen failing on the TV. The check never takes them again.
+- Hidden now: MTV Azərbaycan (does not play on the TV) and Biznes TV (no picture). 88 channels are shown.
+- Verified: 8 cases in a local test (hide, stay hidden, come back with the old link, come back with a new link, freezing, 12 hidden at once, too many bad at once, no answer from the test points). To be checked: the first real run.
+- Roll back: revert the commit, or delete `hidden` in `channels.json` and run `python3 tools/playlist.py`.
+
 ## 2027-01-01, NOW TV and TRT Belgesel: new links after a test on the home network
 
 - The earlier test from the owner's Mac went through a VPN, so izone.az looked closed. Repeated without the VPN, on the network of the TV, with sound and picture measured for all 90 channels.

@@ -10,7 +10,7 @@ def load():
 
 
 def channels(data):
-    """All channels once, each with the country of its group."""
+    """All channels once, hidden ones too, each with the country of its group."""
     return [dict(c, country=g["country"]) for g in data["groups"] for c in g["channels"]]
 
 
@@ -25,6 +25,8 @@ def render(data):
         raise ValueError("the same link is used twice")
     out = ['#EXTM3U x-tvg-url="{0}" url-tvg="{0}"'.format(data["epg"])]
     for n, (group, c, url) in enumerate(rows, 1):
+        if c.get("hidden"):  # not shown on the TV, but it keeps its number and its place for the day it works again
+            continue
         logo = f' tvg-logo="{c["logo"]}"' if c["logo"] else ""
         out += [f'#EXTINF:-1 tvg-chno="{n}" tvg-id="{c["id"]}" tvg-name="{c["name"]}"{logo} group-title="{group}",{c["name"]}', url]
     return "\n".join(out) + "\n"

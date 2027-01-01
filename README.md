@@ -38,7 +38,8 @@ How a check works:
 3. A suspect is checked 2 more times within about an hour.
 4. If it stays bad, links with exactly the same channel name are taken from `BACKUP-LINKS.md` and open lists, and tested the same way.
 5. The first link that opens in Azerbaijan and does not freeze goes into the playlist, and into the changelog.
-6. If there is none, the playlist does not change and an Issue is opened. It closes by itself when the channel works again.
+6. If there is none, an Issue is opened. A channel that does not open, or has no sound or no picture, is hidden on the TV. A channel that only freezes stays, because it often plays well in Azerbaijan.
+7. Hidden channels are checked in every run and links are still searched. When one works, the channel comes back to its old place and the Issue closes.
 
 Limits: the check cannot see problems of the TV box or its Wi-Fi, freezes that happen only on the way to one home network, or whether a new link shows the right channel. Channels that open neither from Azerbaijan nor from GitHub are never changed.
 

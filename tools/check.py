@@ -20,6 +20,8 @@ SHARED_LIST, SHARED_GROUPS = f"{RAW}Free-TV/IPTV/master/playlist.m3u8", {"Azerba
 PROXIES = (".onrender.com", ".workers.dev", ".vercel.app", ".herokuapp.com")  # private relays that work around a site's own links
 MAX_BAD = 10          # more bad channels than this = the check itself is probably wrong, change nothing
 MAX_CANDIDATES = 5    # new links tested per channel
+HIDE = ("does not open", "has no sound", "has no picture")  # a channel with one of these and no better link is hidden.
+# Freezing does not hide: it is measured from GitHub, far away, and such a channel often plays well in Azerbaijan.
 START_BUFFER = 6.0    # seconds of video before the simulated player starts
 slots = threading.Semaphore(8)  # tests in Azerbaijan at the same time
 SECRET_KEYS = {"st", "e", "exp", "expires", "token", "tkn", "sig", "sign", "signature", "hash", "hdnts", "hdnea", "auth", "key",
@@ -345,7 +347,7 @@ def candidates(ch, cache={}):
     if ch.get("test_backup"):
         found.insert(0, (ch["test_backup"], "BACKUP-LINKS.md"))
     bare = lambda u: u.split("://", 1)[-1].replace(":80/", "/")
-    seen, out = {bare(ch["url"])}, []
+    seen, out = {bare(ch["url"]), *map(bare, ch.get("bad_links", []))}, []  # bad_links: seen failing on the TV
     for url, src in found:
         if bare(url) not in seen and usable(url):
             seen.add(bare(url))
@@ -372,6 +374,11 @@ def verdict(rounds, known_az):
     if sum(froze(w) for _, w in rounds) >= 2:
         return "freezes"
     return None
+
+
+def works(rounds):
+    """A hidden channel comes back only if every check saw video with picture and sound arrive in Azerbaijan."""
+    return len(rounds) >= 3 and all(az is True and not w["lacks"] for az, w in rounds)
 
 
 def check_all(chs, points, minutes, results):
@@ -444,11 +451,13 @@ def add_backup(name, url, reason, day):
     path.write_text(f"{text}\n| {name} | `{url}` | {reason} | {day} |\n", encoding="utf-8")
 
 
-def add_changelog(changes, day):
+def add_changelog(changes, hide, back, day):
     path = ROOT / "CHANGELOG.md"
     lines = [f"## {day}, automatic link repair", ""]
+    lines += [f"- Hidden on the TV: {n}, the link {r} and no better one is known. The search goes on." for n, r in hide.items()]
+    lines += [f"- Shown again: {n}." for n in back]
     lines += [f'- {n}: old link {reason}. New link from {src}: `{new}`.' for n, _, new, reason, src in changes]
-    lines += ["- Verified: the new link opened in Azerbaijan and did not freeze in the test. To be checked on the TV: that it is the right channel.",
+    lines += ["- Verified: 3 checks within about an hour. A new link opened in Azerbaijan and did not freeze in the test. To be checked on the TV: that it is the right channel.",
               "- Roll back: see docs/RUNBOOK.md, \"Put an old link back\"."]
     path.write_text(path.read_text(encoding="utf-8").replace("# Changelog\n", "# Changelog\n\n" + "\n".join(lines) + "\n", 1), encoding="utf-8")
 
@@ -502,16 +511,21 @@ def main():
     show_limit()
     results, start = {}, time.time()
     check_all(chs, 1, a.first, results)
-    bad = [c for c in chs if suspect(results[c["name"]], known[c["name"]])]
+    hidden = {c["name"]: c["hidden"]["reason"] for c in chs if c.get("hidden")}
+    bad = [c for c in chs if c["name"] in hidden or suspect(results[c["name"]], known[c["name"]])]
+    many = len(bad) - len(hidden)
     for n in (1, 2):
-        if bad and len(bad) <= 2 * MAX_BAD:
+        if bad and many <= 2 * MAX_BAD:
             print(f"-- check {n + 1}: {len(bad)} suspects", flush=True)
             time.sleep(max(0, start + n * a.gap * 60 - time.time()))
             check_all(bad, 6, a.minutes, results)
     reasons = {c["name"]: r for c in bad if (r := verdict(results[c["name"]], known[c["name"]]))}
-    problems, changes = {}, []
-    if len(bad) > 2 * MAX_BAD or len(reasons) > MAX_BAD:
-        problems["Automatic check stopped: too many bad channels"] = f"{max(len(bad), len(reasons))} channels looked bad at once, so nothing was changed. The check itself or its network is probably the cause."
+    back = [c["name"] for c in bad if c["name"] in hidden and c["url"] not in c.get("bad_links", []) and works(results[c["name"]])]
+    reasons = {n: r for n, r in {**reasons, **{n: reasons.get(n, r) for n, r in hidden.items()}}.items() if n not in back}
+    problems, changes, hide = {}, [], {}
+    if many > 2 * MAX_BAD or len(reasons.keys() - hidden.keys()) > MAX_BAD:
+        back = []
+        problems["Automatic check stopped: too many bad channels"] = f"{max(many, len(reasons.keys() - hidden.keys()))} channels looked bad at once, so nothing was changed. The check itself or its network is probably the cause."
         print("too many bad channels, nothing changed:", reasons or [c["name"] for c in bad])
     else:
         broken = [c for c in bad if c["name"] in reasons]
@@ -521,8 +535,13 @@ def main():
             for c, new in zip(broken, picks):
                 if new:
                     changes.append((c["name"], c["url"], new[0], reasons[c["name"]], new[1]))
-                else:
-                    problems[f'No working link: {c["name"]}'] = f'The link {reasons[c["name"]]} and no better link was found. The playlist did not change for this channel.'
+                    if c["name"] in hidden:
+                        back.append(c["name"])
+                    continue
+                if c["name"] not in hidden and reasons[c["name"]] in HIDE:
+                    hide[c["name"]] = reasons[c["name"]]
+                shown = "It is hidden on the TV until a link works." if c["name"] in hidden or c["name"] in hide else "It stays in the playlist."
+                problems[f'No working link: {c["name"]}'] = f'The link {reasons[c["name"]]} and no better link was found. {shown}'
 
     # What is known about each channel. "opens_in_az" = opened from Azerbaijan at least once with this link.
     replaced = {n: new for n, _, new, _, _ in changes}
@@ -540,6 +559,8 @@ def main():
 
     report = [f"## Check {day}", "", f"- Channels: {len(chs)}", f'- Bad: {", ".join(f"{n} ({r})" for n, r in reasons.items()) or "none"}',
               *[f"- Replaced: {n} → `{new}` ({src})" for n, _, new, _, src in changes], *[f"- {t}" for t in problems],
+              f'- Hidden now: {", ".join(f"{n} ({r})" for n, r in hide.items()) or "none"}', f'- Shown again: {", ".join(back) or "none"}',
+              f'- Hidden before and still without a link: {", ".join(n for n in hidden if n not in back) or "none"}',
               f'- Not tested this time: {", ".join(blind) or "none"}',
               f'- Cannot be checked, so never changed: {", ".join(unknown) or "none"}']
     print("\n".join(report))
@@ -548,14 +569,18 @@ def main():
     if not a.write:
         return
 
-    if changes:
+    if changes or hide or back:
         for g in data["groups"]:
             for c in g["channels"]:
                 c["url"] = replaced.get(c["name"], c["url"])
+                if c["name"] in hide:
+                    c["hidden"] = {"reason": hide[c["name"]], "since": day}
+                elif c["name"] in back:
+                    c.pop("hidden", None)
         playlist.save(data)
         for n, was, _, reason, _ in changes:
             add_backup(n, was, reason, day)
-        add_changelog(changes, day)
+        add_changelog(changes, hide, back, day)
     # "month" changes once a month: this commit keeps the GitHub schedule alive (it stops after 60 quiet days).
     path.write_text(json.dumps({"month": day[:7], "channels": now}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     if not a.only:

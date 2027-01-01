@@ -53,8 +53,6 @@ https://livetv.powerapp.com.tr/plove/love.smil/playlist.m3u8#fav
 https://livetv.powerapp.com.tr/dance/dance.smil/playlist.m3u8#fav
 #EXTINF:-1 tvg-chno="27" tvg-id="" tvg-name="Number 1 Dance" tvg-logo="https://i.imgur.com/ZM4PSyq.png" group-title="Əsas kanallar",Number 1 Dance
 https://b01c02nl.mediatriple.net/videoonlylive/mtkgeuihrlfwlive/u_stream_5c9e2aa8acf44_1/playlist.m3u8#fav
-#EXTINF:-1 tvg-chno="28" tvg-id="" tvg-name="MTV Azərbaycan" tvg-logo="https://i.imgur.com/lSBMeBU.png" group-title="Əsas kanallar",MTV Azərbaycan
-http://flussonic.izone.az:80/muztvaz/tracks-v1a1/mono.m3u8#fav
 #EXTINF:-1 tvg-chno="29" tvg-id="" tvg-name="Россия 1" tvg-logo="https://i.imgur.com/Osd2JHL.png" group-title="Əsas kanallar",Россия 1
 https://live.smotrim.ru/vgtrk/0/russia1-hd/index.m3u8#fav
 #EXTINF:-1 tvg-chno="30" tvg-id="" tvg-name="НТВ" tvg-logo="https://i.imgur.com/9r1BKzK.png" group-title="Əsas kanallar",НТВ
@@ -97,12 +95,8 @@ https://lives.atv.az:5443/KANAL-S/streams/kanals.m3u8
 http://stream.apa.tv/apastream/index.m3u8
 #EXTINF:-1 tvg-chno="49" tvg-id="" tvg-name="Kəpəz TV" tvg-logo="https://upload.wikimedia.org/wikipedia/az/thumb/3/3e/K%C9%99p%C9%99z_TV_%282019-h.h.%29.png/500px-K%C9%99p%C9%99z_TV_%282019-h.h.%29.png" group-title="Azərbaycan",Kəpəz TV
 http://85.132.78.122:8050/hls/stream/index.m3u8
-#EXTINF:-1 tvg-chno="50" tvg-id="" tvg-name="MTV Azərbaycan" tvg-logo="https://i.imgur.com/lSBMeBU.png" group-title="Azərbaycan",MTV Azərbaycan
-http://flussonic.izone.az:80/muztvaz/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-chno="51" tvg-id="" tvg-name="Show Plus TV" tvg-logo="https://i.imgur.com/Je2DGSG.jpg" group-title="Azərbaycan",Show Plus TV
 https://rtmp.showplus.tv/hls/myshow.m3u8
-#EXTINF:-1 tvg-chno="52" tvg-id="" tvg-name="Biznes TV" tvg-logo="https://yoda.az/logos/biznestv.png" group-title="Azərbaycan",Biznes TV
-https://biznestv.az/hls/live.m3u8
 #EXTINF:-1 tvg-chno="53" tvg-id="" tvg-name="AzStar TV" group-title="Azərbaycan",AzStar TV
 https://live.livestreamtv.ca/azstar/amlst:azstar/playlist.m3u8
 #EXTINF:-1 tvg-chno="54" tvg-id="TRT.1.HD.tr" tvg-name="TRT 1" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/TRT_1_logo_%282021-%29.svg/960px-TRT_1_logo_%282021-%29.svg.png" group-title="Türkiyə",TRT 1

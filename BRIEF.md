@@ -43,6 +43,7 @@ The playlist repairs itself. A channel that does not open in Azerbaijan, or that
 | 8 | Test on a copy of the playlist: put in a dead link and a freezing link, and check that both are replaced | done | Dead link of AzTV: found and replaced. Freezing: found 3 of 3 times on NOW TV, no better link exists. Old link of Show TV did not freeze in its first 5 minutes, so rare freezes are found only in some runs |
 | 9 | Film channels: find free, openly broadcast ones, run the same test, propose the list. Added only after approval | done | Approved and added 2027-01-01 without a separate group: TV8, TV4, A2, 360, Kanal 7, CNBC-e, Смотрим 100% Сериал. TV8 and Kanal 7 to be checked on the TV. Not usable: TRT 2, FX, teve2, Cine 1, Kino 24, Antenna channels |
 | 10 | Daily Claude scheduled task: looks that the check runs every 6 hours, repairs it when it fails, searches the web for links for channels in open Issues, tells the owner which links changed | done | "evtv: daily health check and link search", every day 10:39 in Baku. New Issues are searched for 3 days, older ones on Saturdays. It never changes channels or groups. First run 2027-01-01, 10:39 to 10:49, worked to the end: moved the schedule, added 2 candidate links, pushed to main |
+| 12 | Hide channels that do not work, keep searching, bring them back automatically (approved 2027-01-01) | in progress | Written and tested locally, first real run to be checked |
 | 11 | Documentation updated: README, docs/RUNBOOK.md, CHANGELOG | done | README, docs/RUNBOOK.md, CHANGELOG |
 
 ## Do not touch
@@ -59,12 +60,12 @@ The playlist repairs itself. A channel that does not open in Azerbaijan, or that
 ## Open items
 
 - All 90 channels were tested on 2027-01-01 from the owner's Mac on the same network as the TV, without VPN. Keep the VPN off for such tests: with it izone.az does not answer.
-- MTV Azərbaycan does not play anywhere: its video (1080i) has no full start picture (IDR frame), so players never begin. Other forms of the same stream do not play either, and no other open link is known. Proposed: remove it. The owner decides.
+- MTV Azərbaycan does not play anywhere: its video (1080i) has no full start picture (IDR frame), so players never begin. Other forms of the same stream do not play either, and no other open link is known. Hidden since 2027-01-01, its two known links are in `bad_links`.
 - Baku TV: the server cuts the end of its playlist, so the newest piece cannot be loaded. To be checked on the TV.
 - TRT 1 and TRT Avaz: playlist and video arrive, but the browser did not play them. To be checked on the TV. A working second link for TRT 1 is in `BACKUP-LINKS.md`.
 - To be checked on the TV: sound of CBC and TRT Belgesel, NOW TV without freezing, TV8.
 - The check cannot see a missing start picture or a cut playlist yet.
-- Biznes TV sends only sound, no picture. No other link is known. Remove it or keep it: the owner decides.
+- Biznes TV sends only sound, no picture. Hidden since 2027-01-01, comes back when a picture arrives or another link is found.
 - The automatic repair of a silent and of a dead channel was tested with the old links of CBC, MTV Azərbaycan and TV8: all three found and replaced.
 - The schedule has not started a run by itself yet (04:17 and 10:17 on 2027-01-01 were missed, state at 10:55). All runs so far were started by hand.
 - Confirmed 2027-01-01: the TV app took the new list by itself, without a manual reload.

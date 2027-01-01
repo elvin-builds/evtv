@@ -169,6 +169,14 @@
      "url": "http://flussonic.izone.az:80/muztvaz/tracks-v1a1/mono.m3u8",
      "aliases": [
       "MTV Azerbaijan"
+     ],
+     "hidden": {
+      "reason": "does not play on the TV",
+      "since": "2027-01-01"
+     },
+     "bad_links": [
+      "http://flussonic.izone.az:80/muztvaz/tracks-v1a1/mono.m3u8",
+      "http://flussonic.izone.az:80/muztvaz/index.m3u8"
      ]
     },
     {
@@ -181,7 +189,11 @@
      "name": "Biznes TV",
      "id": "",
      "logo": "https://yoda.az/logos/biznestv.png",
-     "url": "https://biznestv.az/hls/live.m3u8"
+     "url": "https://biznestv.az/hls/live.m3u8",
+     "hidden": {
+      "reason": "has no picture",
+      "since": "2027-01-01"
+     }
     },
     {
      "name": "AzStar TV",

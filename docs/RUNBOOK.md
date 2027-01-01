@@ -26,6 +26,14 @@
 - How to know it worked: when the channel is bad, the next run tests the link.
 - Rollback: delete the row.
 
+### Hide a channel or show it again by hand
+
+- Purpose: take a channel that does not work off the TV without losing it, or bring one back before the check does.
+- Check before: the channel really fails on the TV, or really works.
+- Steps: in `channels.json` add `"hidden": {"reason": "does not play on the TV", "since": "YYYY-MM-DD"}` to the channel, or delete that field. If the check calls the link fine but the TV does not play it, add the link to `"bad_links": [...]`, otherwise the channel comes back with it. Run `python3 tools/playlist.py`, commit both files.
+- How to know it worked: the channel is gone from, or back in, `evtv.m3u`. All other channels keep their numbers.
+- Rollback: revert the commit.
+
 ## Recovery
 
 ### Put an old link back
