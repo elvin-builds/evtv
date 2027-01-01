@@ -4,7 +4,7 @@
 
 ### Run the check now
 
-- Purpose: do not wait for the next scheduled run (04:17, 10:17, 16:17, 22:17 in Baku; GitHub can start later).
+- Purpose: do not wait for the next scheduled run (05:23, 11:23, 17:23, 23:23 in Baku; GitHub can start later).
 - Check before: no run is in progress in the Actions tab.
 - Steps: Actions, "Check and repair links", "Run workflow", branch `main`.
 - How to know it worked: the run is green and its summary lists the channels. About 7 minutes when all is well, about 70 when a channel is bad.
@@ -54,4 +54,5 @@
 | "Azerbaijan None (429 ...)" in the log | hourly test limit | nothing: the check waits for the next hour. If it repeats in every run, look whether the token is set |
 | Issue "No working link", "has no sound" or "has no picture" in the log | the video or its list of qualities names no sound or no picture. The TV app believes that list | the check tries the direct link of the same stream by itself. By hand: open the link, use the address of the inner playlist, for example `.../tracks-v1a1/mono.m3u8` |
 | No runs any more | GitHub stops schedules after 60 days without a commit | the daily Claude task starts a run and looks for the cause. By hand: enable the workflow again |
+| Runs started by hand work, but no run with the event "schedule" appears | GitHub starts schedules late or leaves them out. Other users report the same, GitHub has not named a cause | change the minute in the `cron` line of `check.yml` and push, so GitHub reads the schedule again. Until it works, start runs by hand or leave it to the daily Claude task |
 | The TV still has the old link | GitHub keeps files for 5 minutes, the app reloads every 6 or 12 hours | reload the playlist in the app |

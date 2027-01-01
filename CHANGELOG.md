@@ -1,5 +1,13 @@
 # Changelog
 
+## 2027-01-01, schedule moved, two new candidate links
+
+- No run was ever started by the schedule: 04:17 and 10:17 in Baku did not happen, runs by hand worked. The workflow is active and the syntax is right. Other GitHub users report the same, the cause is not known.
+- The check now starts at 05:23, 11:23, 17:23 and 23:23 in Baku. The new time makes GitHub read the schedule again and is further from the full hour, when GitHub is busiest.
+- Candidates added to BACKUP-LINKS.md: APA TV (link from its own website) and AzTV. Nothing usable was found for Kanal S and Kəpəz TV: the links in public lists are the current one, a bare IP address, relays, or a Turkish channel with the same name.
+- Verified: the check reads both candidates, the playlist is unchanged. Not verified yet: a run started by the schedule, and whether the candidates play.
+- Roll back: revert the commit.
+
 ## 2027-01-01, TV8, CBC and MTV Azərbaycan repaired, the check now looks for sound and picture
 
 - Reported from the TV: CBC without sound, TV8 and MTV Azərbaycan do not play. The check had called all three fine.

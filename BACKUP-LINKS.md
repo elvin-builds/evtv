@@ -18,3 +18,12 @@ To be checked: whether each link plays in Baku.
 | CBC Sport | `http://erlyvideo.izone.az:80/cbcsporthd/index.m3u8` |
 | Dünya TV | `http://flussonic.izone.az:80/dunyatv/index.m3u8` |
 | TV8 | `http://flussonic.izone.az:80/tv8/index.m3u8` |
+
+## Candidates
+
+Links found by the daily search. The check tests them when the channel is bad and uses one only if it passes.
+
+| Channel | Link | Source | Date found | What was seen |
+|---|---|---|---|---|
+| APA TV | `http://rtmp.apa.tv/@pagroup!23.m3u8` | the channel's own website apa.tv, "Canlı yayım" | 2027-01-01 | Not opened: no browser in this run, and the page reader got no answer from the server. Picture and logo to be checked |
+| AzTV | `https://az.tvstream.az/hls/stream9/index.m3u8` | public GitHub playlists, listed with a website address (referrer) that the TV app does not send | 2027-01-01 | Not opened: no browser in this run. May refuse to play without that address. Picture and logo to be checked |
