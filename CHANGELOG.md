@@ -1,5 +1,12 @@
 # Changelog
 
+## 2027-01-01, automatic link repair
+
+- Hidden on the TV: Halk TV, the link stands still and no better one is known. The search goes on.
+- TRT Çocuk: old link does not open. New link from iptv-org: `https://tv-trtcocuk.medya.trt.com.tr/master.m3u8`.
+- Verified: 3 checks within about an hour. A new link opened in Azerbaijan and did not freeze in the test. To be checked on the TV: that it is the right channel.
+- Roll back: see docs/RUNBOOK.md, "Put an old link back".
+
 ## 2027-01-01, own timer for the check
 
 - GitHub's schedule did not start one run since the repo was created (04:17, 10:17 and 11:23 missed). Other owners of new accounts and repos report the same.

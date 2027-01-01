@@ -230,7 +230,7 @@
    "problem": null
   },
   "TRT Çocuk": {
-   "url": "https://tv-trtcocuk.medya.trt.com.tr/master_720.m3u8",
+   "url": "https://tv-trtcocuk.medya.trt.com.tr/master.m3u8",
    "opens_in_az": true,
    "opens_abroad": true,
    "problem": null
@@ -239,7 +239,7 @@
    "url": "https://rkhubpaomb.turknet.ercdn.net/fwjkgpasof/tv8/tv8_1080p.m3u8",
    "opens_in_az": true,
    "opens_abroad": true,
-   "problem": null
+   "problem": "freezes"
   },
   "TV4": {
    "url": "https://tv4-live.lg.mncdn.com/tv4_turkmedya/live.m3u8",
@@ -287,7 +287,7 @@
    "url": "https://halktv-live.daioncdn.net/halktv/halktv.m3u8",
    "opens_in_az": true,
    "opens_abroad": true,
-   "problem": null
+   "problem": "stands still"
   },
   "TRT World": {
    "url": "https://tv-trtworld.medya.trt.com.tr/master.m3u8",
@@ -425,7 +425,7 @@
    "url": "https://cdn-dvr.ntv.ru/ntv0_hd/index.m3u8",
    "opens_in_az": true,
    "opens_abroad": true,
-   "problem": "freezes"
+   "problem": null
   },
   "Россия 24": {
    "url": "https://live.smotrim.ru/vgtrk/0/russia24-hd/index.m3u8",
@@ -443,7 +443,7 @@
    "url": "https://tvc-hls.cdnvideo.ru/tvc-res/smil:vd9221_2.smil/playlist.m3u8",
    "opens_in_az": true,
    "opens_abroad": true,
-   "problem": "freezes"
+   "problem": null
   },
   "Звезда": {
    "url": "https://tvchannelstream1.tvzvezda.ru/cdn/tvzvezda/playlist.m3u8",
@@ -509,19 +509,19 @@
    "url": "https://cdn-dvr.ntv.ru/Nevskiy/index.m3u8",
    "opens_in_az": true,
    "opens_abroad": true,
-   "problem": "freezes"
+   "problem": null
   },
   "Шеф (сериал)": {
    "url": "https://cdn-dvr.ntv.ru/Shef/index.m3u8",
    "opens_in_az": true,
    "opens_abroad": true,
-   "problem": "freezes"
+   "problem": null
   },
   "Пёс (сериал)": {
    "url": "https://cdn-dvr.ntv.ru/Pes/index.m3u8",
    "opens_in_az": true,
    "opens_abroad": true,
-   "problem": "freezes"
+   "problem": null
   },
   "Балабол (сериал)": {
    "url": "https://cdn-dvr.ntv.ru/Balabol/index.m3u8",
@@ -539,7 +539,7 @@
    "url": "https://cdn-dvr.ntv.ru/5_minut_tishiny/index.m3u8",
    "opens_in_az": true,
    "opens_abroad": true,
-   "problem": "freezes"
+   "problem": null
   }
  }
 }
