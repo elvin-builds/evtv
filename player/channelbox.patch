@@ -1,4 +1,4 @@
-From 14bd628a74dba503e4ecfdfe5d4b1e2361d1c291 Mon Sep 17 00:00:00 2001
+From 60b869d7d0ae3d8a7fef7f1fe8364d965366a6f6 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 1 Jan 2027 22:27:49 +0400
 Subject: [PATCH] Play channels with a wrong reload time, without IDR frames or
@@ -12,10 +12,10 @@ Subject: [PATCH] Play channels with a wrong reload time, without IDR frames or
  .../axon07/channelbox/player/HlsRepair.kt     |  93 ++++++++
  .../axon07/channelbox/player/TvPlayer.kt      |  55 ++++-
  app/src/main/res/values/strings.xml           |   2 +-
- .../axon07/channelbox/player/HlsRepairTest.kt |  98 +++++++++
+ .../axon07/channelbox/player/HlsRepairTest.kt | 102 +++++++++
  gradle/libs.versions.toml                     |   4 +
  tools/testtv/make.sh                          |  48 +++++
- 10 files changed, 571 insertions(+), 4 deletions(-)
+ 10 files changed, 575 insertions(+), 4 deletions(-)
  create mode 100644 app/src/androidTest/java/io/github/axon07/channelbox/player/LiveServer.kt
  create mode 100644 app/src/androidTest/java/io/github/axon07/channelbox/player/PlaybackTest.kt
  create mode 100644 app/src/main/java/io/github/axon07/channelbox/player/HlsRepair.kt
@@ -565,10 +565,10 @@ index 0fc67e6..8f89ad2 100644
  </resources>
 diff --git a/app/src/test/java/io/github/axon07/channelbox/player/HlsRepairTest.kt b/app/src/test/java/io/github/axon07/channelbox/player/HlsRepairTest.kt
 new file mode 100644
-index 0000000..53064a3
+index 0000000..907890b
 --- /dev/null
 +++ b/app/src/test/java/io/github/axon07/channelbox/player/HlsRepairTest.kt
-@@ -0,0 +1,98 @@
+@@ -0,0 +1,102 @@
 +package io.github.axon07.channelbox.player
 +
 +import org.junit.Assert.assertEquals
@@ -622,8 +622,12 @@ index 0000000..53064a3
 +    @Test fun brokenTextIsLeftToThePlayer() {
 +        same(""); same("<html>403</html>"); same("#EXTM3U"); same("#EXTM3U\n#EXTINF:6,\na.ts\n")
 +        same("#EXTM3U\n#EXT-X-TARGETDURATION:\n#EXTINF:6,\na.ts\n")
-+        same("#EXTM3U\n#EXT-X-TARGETDURATION:99999999999999999999\n#EXTINF:6,\na.ts\n")
 +        same("#EXTM3U\n#EXT-X-TARGETDURATION:100\n")
++    }
++
++    /** The player's own parser gives up on such a number, so lowering it makes the channel play. */
++    @Test fun absurdNumberIsLoweredToo() {
++        assertEquals(6, target(HlsRepair.fix("#EXTM3U\n#EXT-X-TARGETDURATION:99999999999999999999\n#EXTINF:6,\na.ts\n")))
 +    }
 +
 +    private fun master(vararg attributes: String, media: String = "") =
