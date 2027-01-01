@@ -58,14 +58,17 @@ The playlist repairs itself. A channel that does not open in Azerbaijan, or that
 
 ## Open items
 
-- All 90 channels were opened on 2027-01-01 from the owner's Mac in his parents' home. About 80 play. `flussonic.izone.az` gives no answer there, but on the TV in the same home it plays (CBC showed a picture). So the Mac cannot judge izone.az links. Cause to be checked, possibly a VPN on the Mac.
-- To be checked on the TV: sound of CBC, picture and sound of MTV Azərbaycan, TV8 (new links of 2027-01-01).
+- All 90 channels were tested on 2027-01-01 from the owner's Mac on the same network as the TV, without VPN. Keep the VPN off for such tests: with it izone.az does not answer.
+- MTV Azərbaycan does not play anywhere: its video (1080i) has no full start picture (IDR frame), so players never begin. Other forms of the same stream do not play either, and no other open link is known. Proposed: remove it. The owner decides.
+- Baku TV: the server cuts the end of its playlist, so the newest piece cannot be loaded. To be checked on the TV.
+- TRT 1 and TRT Avaz: playlist and video arrive, but the browser did not play them. To be checked on the TV. A working second link for TRT 1 is in `BACKUP-LINKS.md`.
+- To be checked on the TV: sound of CBC and TRT Belgesel, NOW TV without freezing, TV8.
+- The check cannot see a missing start picture or a cut playlist yet.
 - Biznes TV sends only sound, no picture. No other link is known. Remove it or keep it: the owner decides.
 - To be checked: the automatic repair of a silent channel (test run on branch `test/film`), and the first scheduled start. So far every run was started by hand.
 - Confirmed 2027-01-01: the TV app took the new list by itself, without a manual reload.
 - To come closer to paid TV services: (1) film channels, done, (2) more news, children's, documentary and series channels, done 2027-01-01, (3) a TV guide for Azerbaijani and Russian channels, proposed, not approved yet. Not possible for free: paid sport and film channels, archive of all channels, a film library. No film links without permission of the owner.
 - First real run: finished 2027-01-01 00:44 in Baku, 6 Issues opened. The one for НТВ was an error of the check, fixed. İctimai TV and ATV Azərbaycan froze on New Year's night, to be seen in the next runs. The scheduled runs at 04:17 and 10:17 did not start (the second looked at until 10:50). The cause is not known: the workflow is active, the syntax is right, runs by hand work. Schedule moved to other times on 2027-01-01, the first one at 11:23 is to be checked.
 - Old test branches `test/check`, `test/stream-check`, `test/film` can be deleted by the owner.
-- NOW TV has no better link yet.
 - Freezing caused by the TV box or its Wi-Fi cannot be seen by this system.
 - The common project files (STATUS, DECISIONS, KNOWLEDGE, AGENTS, hooks) are not installed here. This repo is public, so this waits for a decision.

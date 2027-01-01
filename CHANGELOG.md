@@ -1,5 +1,14 @@
 # Changelog
 
+## 2027-01-01, NOW TV and TRT Belgesel: new links after a test on the home network
+
+- The earlier test from the owner's Mac went through a VPN, so izone.az looked closed. Repeated without the VPN, on the network of the TV, with sound and picture measured for all 90 channels.
+- NOW TV: now from izone.az, 1080p with sound. The old link lost 56 seconds in 4 minutes, the other five streams running at the same time lost about 25. The old link is in `BACKUP-LINKS.md`.
+- TRT Belgesel: inner link of the same stream. The old one had no sound in the browser.
+- CBC: confirmed, the old link gives picture without sound, the new one gives both.
+- Verified: 3 minutes of CBC, NOW TV and TRT Belgesel from izone.az, 34 pieces each, none missing, damaged or slow. The Mac's own video decoder stopped on CBC and NOW TV after a while. To be checked on the TV.
+- Roll back: revert the commit.
+
 ## 2027-01-01, schedule moved, two new candidate links
 
 - No run was ever started by the schedule: 04:17 and 10:17 in Baku did not happen, runs by hand worked. The workflow is active and the syntax is right. Other GitHub users report the same, the cause is not known.
