@@ -154,6 +154,8 @@ def globalping(url, where):
             with urllib.request.urlopen(urllib.request.Request(f"{API}/{mid}", headers=head), timeout=30) as r:
                 d = json.load(r)
             if d["status"] != "in-progress":
+                for x in d["results"]:
+                    x["mid"] = mid  # pass it as "where" to use the same test points again
                 return d["results"]
     except urllib.error.HTTPError as e:
         raise Unknown(f"{e.code} {e.read()[-160:]!r}")
@@ -181,6 +183,54 @@ def az_check(url, points):
         else:
             return True, "ok"
         return (True, "ok") if segments(body, url, cut) else (False, "empty playlist")
+    except Unknown as e:
+        return None, str(e)
+
+
+def text_of(r):
+    x = r["result"]
+    body = (x.get("rawBody") or "").lstrip()
+    return body if x.get("statusCode") == 200 and body.startswith("#EXTM3U") else ""
+
+
+def az_live(url, points=6, tries=2, pause=40):
+    """For links that cannot be watched from GitHub: does video really arrive in Azerbaijan, and does it move on?
+
+    Uses one test point at a time: opens the playlist, loads a piece of video, waits, and looks for new pieces.
+    Returns (True / False / None, note) like az_check.
+    """
+    try:
+        nets, notes = [], []
+        for r in globalping(url, [{"country": "AZ", "limit": points}]):
+            if text_of(r) and r["probe"]["asn"] not in nets:
+                nets.append(r["probe"]["asn"])
+        if not nets:
+            return False, f"0 of {points} points"
+        for asn in nets[:tries]:
+            r = globalping(url, [{"country": "AZ", "asn": asn, "limit": 1}])[0]
+            same, media, body = r["mid"], url, text_of(r)
+            nxt = variant(body, url) if body else None
+            if nxt:
+                media, r = nxt, globalping(nxt, same)[0]
+                body = text_of(r)
+            segs = segments(body, media, r["result"].get("truncated")) if body else []
+            if not segs:
+                notes.append("no video in the playlist")
+                continue
+            code = globalping(segs[-1][2], same)[0]["result"].get("statusCode")
+            if code not in (200, 206):
+                notes.append(f"video piece answers {code}")
+                continue
+            time.sleep(pause)
+            again = text_of(globalping(media, same)[0])
+            new = segments(again, media, True) if again else []
+            if not new:
+                notes.append("playlist did not open again")
+            elif (new[0][0], new[0][2]) == (segs[0][0], segs[0][2]):
+                notes.append(f"picture stands still, nothing new in {pause} s")
+            else:
+                return True, "video arrives"
+        return False, "; ".join(notes)
     except Unknown as e:
         return None, str(e)
 
@@ -277,6 +327,9 @@ def check_all(chs, points, minutes, results):
             if az is False and points < 6:  # some servers open only from a part of the networks
                 az, note = az_check(c["url"], 6)
         t.join()
+        if az and not box["opened"]:  # GitHub cannot watch it, so look from Azerbaijan whether video really arrives
+            with slots:
+                az, note = az_live(c["url"])
         results.setdefault(c["name"], []).append((az, box))
         print(f'{c["name"]}: Azerbaijan {az} ({note}), opened {box["opened"]}, freezes {box["freezes"]}, frozen {box["frozen"]} s {box.get("error", "")}', flush=True)
     with ThreadPoolExecutor(len(chs) or 1) as pool:

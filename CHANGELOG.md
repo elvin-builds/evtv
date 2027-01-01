@@ -1,5 +1,12 @@
 # Changelog
 
+## 2027-01-01, real video test for links that GitHub cannot open
+
+- MTV Azərbaycan did not play on the TV although the check called it fine. For links that do not open from GitHub the check only looked whether the playlist opens in Azerbaijan, not whether video arrives.
+- Now a test point in Azerbaijan also loads a piece of video and looks 40 seconds later for new pieces.
+- Verified on 12 channels: 11 deliver video, TV8 does not (its video pieces answer 401). MTV Azərbaycan does deliver video in Azerbaijan, so its cause on the TV is still open.
+- Roll back: revert the commit.
+
 ## 2027-01-01, Issues are closed again, daily health check
 
 - Fixed: the check did not find its own Issues, so it opened them twice and never closed the solved ones.

@@ -58,6 +58,9 @@ The playlist repairs itself. A channel that does not open in Azerbaijan, or that
 
 ## Open items
 
+- MTV Azərbaycan does not play on the TV in Baku. Its video arrives at test points in Azerbaijan, 1080p, about 4.3 Mbit/s, and its playlist names no sound format. Cause to be found: home network or video format.
+- TV8: video pieces answer 401 in Azerbaijan, so it probably does not play. To be checked on the TV.
+- Confirmed 2027-01-01: the TV app took the new list by itself, without a manual reload.
 - To come closer to paid TV services: (1) film channels, done, (2) more news, children's, documentary and series channels, done 2027-01-01, (3) a TV guide for Azerbaijani and Russian channels, proposed, not approved yet. Not possible for free: paid sport and film channels, archive of all channels, a film library. No film links without permission of the owner.
 - First real run: finished 2027-01-01 00:44 in Baku, 6 Issues opened. The one for НТВ was an error of the check, fixed. İctimai TV and ATV Azərbaycan froze on New Year's night, to be seen in the next runs. The scheduled run at 04:17 did not start.
 - Old test branches `test/check`, `test/stream-check`, `test/film` can be deleted by the owner.
