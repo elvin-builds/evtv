@@ -1,5 +1,12 @@
 # Changelog
 
+## 2027-01-01, Issues are closed again, daily health check
+
+- Fixed: the check did not find its own Issues, so it opened them twice and never closed the solved ones.
+- The daily Claude task now also looks at the runs of the check, starts one when 12 hours passed without success, repairs errors, and tells the owner which links changed. It never changes channels or groups.
+- Verified: the new logic in a local test, the real Issues in the next run.
+- Roll back: revert the commit. The daily task is turned off in Claude.
+
 ## 2027-01-01, 29 more channels
 
 - Added news, sport, children's, documentary, film, series and music channels: 2 Azerbaijani, 14 Turkish, 13 Russian. 90 channels in all. The 3 new music channels are also in "Əsas kanallar".

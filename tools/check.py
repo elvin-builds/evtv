@@ -327,14 +327,20 @@ def gh(*args):
 
 
 def sync_issues(problems):
-    """One open Issue per title in problems {title: text}; closes the ones that are solved."""
-    mine = json.loads(gh("issue", "list", "--state", "open", "--author", "app/github-actions", "--limit", "100", "--json", "number,title"))
+    """One open Issue per title in problems {title: text}; closes the solved ones and repeats."""
+    repo = f'repos/{os.environ["GH_REPO"]}/issues'
+    mine = [i for i in json.loads(gh("api", f"{repo}?state=open&per_page=100")) if i["user"]["login"] == "github-actions[bot]" and "pull_request" not in i]
+    seen = set()
+    for i in sorted(mine, key=lambda i: i["number"]):
+        if i["title"] in problems and i["title"] not in seen:
+            seen.add(i["title"])
+            continue
+        why = "Repeat of an older Issue." if i["title"] in seen else "Solved: the last check found no problem."
+        gh("api", "-X", "POST", f'{repo}/{i["number"]}/comments', "-f", f"body={why}")
+        gh("api", "-X", "PATCH", f'{repo}/{i["number"]}', "-f", "state=closed")
     for title, text in problems.items():
-        if title not in {i["title"] for i in mine}:
-            gh("issue", "create", "--title", title, "--body", text)
-    for i in mine:
-        if i["title"] not in problems:
-            gh("issue", "close", str(i["number"]), "--comment", "Solved: the last check found no problem.")
+        if title not in seen:
+            gh("api", "-X", "POST", repo, "-f", f"title={title}", "-f", f"body={text}")
 
 
 def main():
