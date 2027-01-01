@@ -1,4 +1,4 @@
-From 4f0d7902595cae5f184e8f63261c67c44d7f5841 Mon Sep 17 00:00:00 2001
+From 14bd628a74dba503e4ecfdfe5d4b1e2361d1c291 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 1 Jan 2027 22:27:49 +0400
 Subject: [PATCH] Play channels with a wrong reload time, without IDR frames or
@@ -341,7 +341,7 @@ index 0000000..bb21b4a
 +}
 diff --git a/app/src/main/java/io/github/axon07/channelbox/player/HlsRepair.kt b/app/src/main/java/io/github/axon07/channelbox/player/HlsRepair.kt
 new file mode 100644
-index 0000000..fd44fb7
+index 0000000..85f9532
 --- /dev/null
 +++ b/app/src/main/java/io/github/axon07/channelbox/player/HlsRepair.kt
 @@ -0,0 +1,93 @@
@@ -368,7 +368,7 @@ index 0000000..fd44fb7
 +    /** Longest wait between two looks at a playlist whose own number is wrong. */
 +    private const val MAX_WAIT = 12
 +
-+    private val TARGET = Regex("""(?m)^#EXT-X-TARGETDURATION:[ \t]*(\d+)(?:\.\d+)?[ \t]*\r?$""")
++    private val TARGET = Regex("""(?m)^#EXT-X-TARGETDURATION:[ \t]*(\d+(?:\.\d+)?)[ \t]*\r?$""")
 +    private val PIECE = Regex("""(?m)^#EXTINF:[ \t]*(\d+(?:\.\d+)?)""")
 +    private val VARIANT = Regex("""(?m)^#EXT-X-STREAM-INF:.*$""")
 +    private val CODECS = Regex("""(?<=[:,])CODECS="([^"]*)"""")
@@ -389,7 +389,7 @@ index 0000000..fd44fb7
 +    private fun askInTime(text: String): String {
 +        if ("#EXT-X-ENDLIST" in text || "#EXT-X-PART" in text || "#EXT-X-SERVER-CONTROL" in text) return text
 +        val line = TARGET.find(text) ?: return text
-+        val target = line.groupValues[1].toLongOrNull() ?: return text
++        val target = line.groupValues[1].toDoubleOrNull() ?: return text
 +        val pieces = PIECE.findAll(text).map { it.groupValues[1].toDouble() }.toList()
 +        if (pieces.isEmpty()) return text
 +        val total = pieces.sum()
