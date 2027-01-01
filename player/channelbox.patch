@@ -1,4 +1,4 @@
-From 181d9cbbad51aa6bf2de0d8033d7cfd52b956f35 Mon Sep 17 00:00:00 2001
+From c31bc08f2dbcaf4984d6e13f3773ea1162b526dc Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 1 Jan 2027 22:27:49 +0400
 Subject: [PATCH] Play channels with a wrong reload time, without IDR frames or
@@ -7,15 +7,15 @@ Subject: [PATCH] Play channels with a wrong reload time, without IDR frames or
 ---
  .gitignore                                    |   2 +
  app/build.gradle.kts                          |  10 +-
- .../axon07/channelbox/player/LiveServer.kt    |  61 ++++++
- .../axon07/channelbox/player/PlaybackTest.kt  | 203 ++++++++++++++++++
- .../axon07/channelbox/player/HlsRepair.kt     |  93 ++++++++
+ .../axon07/channelbox/player/LiveServer.kt    |  62 +++++
+ .../axon07/channelbox/player/PlaybackTest.kt  | 233 ++++++++++++++++++
+ .../axon07/channelbox/player/HlsRepair.kt     |  93 +++++++
  .../axon07/channelbox/player/TvPlayer.kt      |  55 ++++-
  app/src/main/res/values/strings.xml           |   2 +-
- .../axon07/channelbox/player/HlsRepairTest.kt | 102 +++++++++
+ .../axon07/channelbox/player/HlsRepairTest.kt | 102 ++++++++
  gradle/libs.versions.toml                     |   4 +
- tools/testtv/make.sh                          |  48 +++++
- 10 files changed, 576 insertions(+), 4 deletions(-)
+ tools/testtv/make.sh                          |  48 ++++
+ 10 files changed, 607 insertions(+), 4 deletions(-)
  create mode 100644 app/src/androidTest/java/io/github/axon07/channelbox/player/LiveServer.kt
  create mode 100644 app/src/androidTest/java/io/github/axon07/channelbox/player/PlaybackTest.kt
  create mode 100644 app/src/main/java/io/github/axon07/channelbox/player/HlsRepair.kt
@@ -66,10 +66,10 @@ index d8f26c4..c83a60d 100644
  }
 diff --git a/app/src/androidTest/java/io/github/axon07/channelbox/player/LiveServer.kt b/app/src/androidTest/java/io/github/axon07/channelbox/player/LiveServer.kt
 new file mode 100644
-index 0000000..fb675a4
+index 0000000..745e129
 --- /dev/null
 +++ b/app/src/androidTest/java/io/github/axon07/channelbox/player/LiveServer.kt
-@@ -0,0 +1,61 @@
+@@ -0,0 +1,62 @@
 +package io.github.axon07.channelbox.player
 +
 +import androidx.test.platform.app.InstrumentationRegistry
@@ -97,6 +97,7 @@ index 0000000..fb675a4
 +        server.dispatcher = object : Dispatcher() {
 +            override fun dispatch(request: RecordedRequest): MockResponse = runCatching { answer(request) }
 +                .getOrElse { MockResponse().setResponseCode(404) }
++                .also { println("SERVER ${request.path} ${it.status}") }
 +        }
 +        server.start(java.net.InetAddress.getByName("127.0.0.1"), 0)
 +    }
@@ -133,21 +134,21 @@ index 0000000..fb675a4
 +}
 diff --git a/app/src/androidTest/java/io/github/axon07/channelbox/player/PlaybackTest.kt b/app/src/androidTest/java/io/github/axon07/channelbox/player/PlaybackTest.kt
 new file mode 100644
-index 0000000..bb21b4a
+index 0000000..7e1eeac
 --- /dev/null
 +++ b/app/src/androidTest/java/io/github/axon07/channelbox/player/PlaybackTest.kt
-@@ -0,0 +1,203 @@
+@@ -0,0 +1,233 @@
 +package io.github.axon07.channelbox.player
 +
-+import android.graphics.SurfaceTexture
 +import android.os.SystemClock
-+import android.view.Surface
 +import androidx.annotation.OptIn
 +import androidx.media3.common.C
 +import androidx.media3.common.MediaItem
 +import androidx.media3.common.Player
 +import androidx.media3.common.util.UnstableApi
 +import androidx.media3.exoplayer.ExoPlayer
++import androidx.media3.exoplayer.util.EventLogger
++import androidx.media3.exoplayer.video.PlaceholderSurface
 +import androidx.test.ext.junit.runners.AndroidJUnit4
 +import androidx.test.platform.app.InstrumentationRegistry
 +import io.github.axon07.channelbox.data.StreamSpec
@@ -171,7 +172,8 @@ index 0000000..bb21b4a
 +    private val instrumentation = InstrumentationRegistry.getInstrumentation()
 +    private val context = instrumentation.targetContext
 +    private lateinit var server: LiveServer
-+    private val surface = Surface(SurfaceTexture(0))
++    /** A real screen surface: it takes the pictures away, so the decoder never has to wait for it. */
++    private val surface = PlaceholderSurface.newInstance(context, false)
 +    private var ours: TvPlayer? = null
 +    private var stock: ExoPlayer? = null
 +
@@ -189,10 +191,11 @@ index 0000000..bb21b4a
 +    @After fun close() {
 +        main { ours?.release(); stock?.release() }
 +        server.stop()
++        surface.release()
 +    }
 +
 +    private fun playOurs(path: String): ExoPlayer = main {
-+        val p = ours ?: TvPlayer(context, OkHttpClient()).also { ours = it; it.exo.setVideoSurface(surface) }
++        val p = ours ?: TvPlayer(context, OkHttpClient()).also { ours = it; it.exo.setVideoSurface(surface); it.exo.addAnalyticsListener(EventLogger("Ours")) }
 +        p.play(StreamSpec(server.url(path), emptyMap(), null, null))
 +        p.exo
 +    }
@@ -200,6 +203,7 @@ index 0000000..bb21b4a
 +    private fun playStock(path: String): ExoPlayer = main {
 +        ExoPlayer.Builder(context).build().also {
 +            stock = it
++            it.addAnalyticsListener(EventLogger("Stock"))
 +            it.setVideoSurface(surface)
 +            it.setMediaItem(MediaItem.fromUri(server.url(path)))
 +            it.prepare()
@@ -338,6 +342,33 @@ index 0000000..bb21b4a
 +        assertTrue("does not play after zapping", s.startMs in 0..10_000 && s.stoodStillMs < 1_500)
 +        val n = watch(playOurs("noidr/live.m3u8"), 5)
 +        assertTrue("no IDR channel does not play after zapping", n.startMs >= 0)
++    }
++
++    // ---- Only on request (-e links): the real channel in both players side by side, as a report ----
++
++    @Test fun realLinksSideBySide() {
++        val args = androidx.test.platform.app.InstrumentationRegistry.getArguments()
++        val link = args.getString("link") ?: return
++        val minutes = args.getString("minutes")?.toInt() ?: 8
++        val second = PlaceholderSurface.newInstance(context, false)
++        val a = main { ExoPlayer.Builder(context).build().also { stock = it; it.addAnalyticsListener(EventLogger("Stock")); it.setVideoSurface(second); it.setMediaItem(MediaItem.fromUri(link)); it.prepare(); it.play() } }
++        val b = main { TvPlayer(context, OkHttpClient()).also { ours = it; it.exo.setVideoSurface(surface); it.exo.addAnalyticsListener(EventLogger("Ours")); it.play(StreamSpec(link, emptyMap(), null, null)) }.exo }
++        val still = longArrayOf(0, 0)
++        val t0 = SystemClock.elapsedRealtime()
++        var last = t0
++        var line = 0
++        while (last - t0 < minutes * 60_000L) {
++            Thread.sleep(100)
++            val now = SystemClock.elapsedRealtime()
++            listOf(a, b).forEachIndexed { i, p -> if (!main { p.isPlaying }) still[i] += now - last }
++            last = now
++            if ((now - t0) / 10_000 > line) {
++                line++
++                fun say(p: ExoPlayer) = main { "${if (p.isPlaying) "plays" else "STILL"} buffer ${p.totalBufferedDuration / 1000}s err=${p.playerError?.errorCodeName}" }
++                println("PLAY real %03d s | stock %s, still %d s | ours %s, still %d s".format((now - t0) / 1000, say(a), still[0] / 1000, say(b), still[1] / 1000))
++            }
++        }
++        second.release()
 +    }
 +}
 diff --git a/app/src/main/java/io/github/axon07/channelbox/player/HlsRepair.kt b/app/src/main/java/io/github/axon07/channelbox/player/HlsRepair.kt
