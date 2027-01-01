@@ -69,6 +69,7 @@
 | A channel does not play on the TV, the check says it is fine | TV box, Wi-Fi or home network | open the link in a phone browser on the same Wi-Fi |
 | "Azerbaijan None (429 ...)" in the log | hourly test limit | nothing: the check waits for the next hour. If it repeats in every run, look whether the token is set |
 | Issue "No working link", "has no sound" or "has no picture" in the log | the video or its list of qualities names no sound or no picture. The TV app believes that list | the check tries the direct link of the same stream by itself. By hand: open the link, use the address of the inner playlist, for example `.../tracks-v1a1/mono.m3u8` |
+| Log says NO STEADY PLAYBACK, the TV stops for a minute every few minutes | the server tells the player to look for new pieces too rarely (TARGETDURATION too high) | the check searches another link. Only the owner of the stream can repair it |
 | No runs any more | GitHub stops schedules after 60 days without a commit | the daily Claude task starts a run and looks for the cause. By hand: enable the workflow again |
 | "Timer for the next check" failed with "wait timer is missing" | the environment has no wait timer | "Set or repair the timer" |
 | No timer is waiting and no check is running | the chain is broken | run the check once by hand: it starts the timer again |

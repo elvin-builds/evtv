@@ -74,6 +74,17 @@ def silent(text):
     return bool(named) and not any(SOUND.search(c) for c in named) and "TYPE=AUDIO" not in text
 
 
+def unsteady(text):
+    """True if the player is told to ask for new pieces less often than the playlist needs it.
+
+    The TV app waits TARGETDURATION seconds between two looks at the playlist. If the playlist holds less video than
+    about one and a half of that, the picture runs out and stands still until the next look, again and again.
+    """
+    target = re.search(r"#EXT-X-TARGETDURATION:([\d.]+)", text)
+    pieces = [float(x) for x in re.findall(r"#EXTINF:([\d.]+)", text)]
+    return bool(target and pieces) and "#EXT-X-ENDLIST" not in text and sum(pieces) < 1.5 * float(target[1])
+
+
 def tracks(data):
     """What a piece of MPEG-TS video holds: a set of "picture" and "sound", or None if that cannot be read."""
     table, i = None, data.find(b"\x47")
@@ -126,7 +137,10 @@ def watch(url, minutes):
     while time.time() < end and not (fails >= 4 and not res["opened"]):
         try:
             body, base = get(media)
-            segs = segments(body.decode("utf-8", "replace"), base)
+            text = body.decode("utf-8", "replace")
+            segs = segments(text, base)
+            if unsteady(text):
+                res["lacks"] = res["lacks"] or "steady playback"
             if last is not None and segs and segs[-1][0] < last:
                 last = None  # the server restarted its numbering
             for seq, dur, u in (segs[-3:] if last is None else [s for s in segs if s[0] > last]):
@@ -272,6 +286,8 @@ def az_live(url, points=6, tries=2, pause=40):
                 media, r = nxt, globalping(nxt, same)[0]
                 body = text_of(r)
             segs = segments(body, media, r["result"].get("truncated")) if body else []
+            if body and not r["result"].get("truncated") and unsteady(body):
+                lacks = lacks or "steady playback"
             if not segs:
                 notes.append("no video in the playlist")
                 continue
@@ -419,7 +435,7 @@ def verdict(rounds, known_az):
     az = [a for a, _ in rounds]
     if known_az and len(az) >= 3 and all(a is False for a in az):
         return "does not open"
-    for what in ("picture", "sound"):
+    for what in ("picture", "sound", "steady playback"):
         if sum(w["lacks"] == what for _, w in rounds) >= 2:
             return f"has no {what}"
     if sum(froze(w) for _, w in rounds) >= 2:

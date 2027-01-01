@@ -8,15 +8,11 @@ To be checked: whether each link plays in Baku.
 |---|---|
 | AzTV | `http://flussonic.izone.az:80/aztv/index.m3u8` |
 | İctimai TV | `https://live.itv.az/itv.m3u8` |
-| ATV Azərbaycan | `http://flussonic.izone.az:80/azadazerbaycan/index.m3u8` |
-| Xəzər TV | `http://flussonic.izone.az:80/xezertv/index.m3u8` |
 | Space TV | `http://flussonic.izone.az:80/spacetv/index.m3u8` |
 | ARB | `http://flussonic.izone.az:80/arb/index.m3u8` |
 | Real TV | `http://flussonic.izone.az:80/realtv/index.m3u8` |
-| İdman TV | `http://flussonic.izone.az:80/idmanaz/index.m3u8` |
 | ARB 24 | `http://flussonic.izone.az:80/arb24/index.m3u8` |
 | CBC Sport | `http://erlyvideo.izone.az:80/cbcsporthd/index.m3u8` |
-| Dünya TV | `http://flussonic.izone.az:80/dunyatv/index.m3u8` |
 | TV8 | `http://flussonic.izone.az:80/tv8/index.m3u8` |
 | NOW TV | `https://uycyyuuzyh.turknet.ercdn.net/nphindgytw/nowtv/nowtv.m3u8` |
 | TRT 1 | `http://flussonic.izone.az:80/trt1/tracks-v1a1/mono.m3u8` |

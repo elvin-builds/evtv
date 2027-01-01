@@ -1,5 +1,15 @@
 # Changelog
 
+## 2027-01-01, the check now finds streams that stop every few minutes
+
+- Reported from the TV: Xəzər TV plays about 5 minutes and then stands still for about 1 minute. The check had called it fine.
+- Cause: its server tells the player to look for new pieces every 100 seconds (TARGETDURATION) while its playlist holds only 60 seconds of video. The player runs out of picture and waits. The check looked every 1.5 seconds, so it never ran out.
+- New rule `unsteady()`: a live playlist with less video than one and a half times that waiting time "has no steady playback". The check then searches a new link. The channel is not hidden for this.
+- Of the 90 channels only Xəzər TV has this fault (0.6 times), all others have 2.4 times or more.
+- Backup links of ATV Azərbaycan, Xəzər TV, İdman TV and Dünya TV on izone.az moved to `bad_links`: their video has no full start picture (IDR frame), like MTV Azərbaycan, and would give a black screen.
+- Verified: on the home network the picture of Xəzər TV stood still for most of 10 minutes although every piece arrived in time. The rule in a local test. To be checked: the next real run. No working second link for Xəzər TV is known.
+- Roll back: revert the commit.
+
 ## 2027-01-01, automatic link repair
 
 - Hidden on the TV: Halk TV, the link stands still and no better one is known. The search goes on.

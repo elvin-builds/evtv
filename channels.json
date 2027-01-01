@@ -64,13 +64,21 @@
      "aliases": [
       "ATV",
       "Azad Azərbaycan"
+     ],
+     "bad_links": [
+      "http://flussonic.izone.az:80/azadazerbaycan/index.m3u8",
+      "http://flussonic.izone.az:80/azadazerbaycan/tracks-v1a1/mono.m3u8"
      ]
     },
     {
      "name": "Xəzər TV",
      "id": "",
      "logo": "https://yoda.az/logos/xazar.png",
-     "url": "https://operativmm.az/tvs/xezer/stream/index.m3u8"
+     "url": "https://operativmm.az/tvs/xezer/stream/index.m3u8",
+     "bad_links": [
+      "http://flussonic.izone.az:80/xezertv/index.m3u8",
+      "http://flussonic.izone.az:80/xezertv/tracks-v1a1/mono.m3u8"
+     ]
     },
     {
      "name": "Space TV",
@@ -94,7 +102,11 @@
      "name": "İdman TV",
      "id": "",
      "logo": "https://i.imgur.com/fM9FOrZ.png",
-     "url": "https://operativmm.az/tvs/idman/stream4/index.m3u8"
+     "url": "https://operativmm.az/tvs/idman/stream4/index.m3u8",
+     "bad_links": [
+      "http://flussonic.izone.az:80/idmanaz/index.m3u8",
+      "http://flussonic.izone.az:80/idmanaz/tracks-v1a1/mono.m3u8"
+     ]
     },
     {
      "name": "CBC Sport",
@@ -142,7 +154,11 @@
      "name": "Dünya TV",
      "id": "",
      "logo": "https://dunyatv.az/logo.png",
-     "url": "https://stream.dunyatv.az/live/dunyatv.m3u8"
+     "url": "https://stream.dunyatv.az/live/dunyatv.m3u8",
+     "bad_links": [
+      "http://flussonic.izone.az:80/dunyatv/index.m3u8",
+      "http://flussonic.izone.az:80/dunyatv/tracks-v1a1/mono.m3u8"
+     ]
     },
     {
      "name": "Kanal S",
