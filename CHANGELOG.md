@@ -4,7 +4,9 @@
 
 - Asked by the owner: a new install has the playlist, reload every 6 hours, buffer "Very large" and start after power-on and wake-up already set. What was chosen in Settings wins, a removed playlist does not come back. Android's permission to open by itself still has to be given by hand.
 - New tests: `DefaultsTest`; `player/open-test.sh` installs the final APK, opens it without typing and checks that the first channel plays and Xəzər TV does not stand still for 3 minutes. It runs before the release and again with the file downloaded from the public address.
-- Verified: see the run of this commit, "TV app". Roll back: version 1.0.0 with these settings entered by hand.
+- Verified: the run of 2027-01-02 09:52 UTC: 89 unit tests, 15 device tests on Android 9 and 14, the open test with the final file and with the published file. The box at home is a **Xiaomi TV Stick 4K** (owner's photo; by mi.com Android TV 11, 2 GB), not the older stick with Android 9. So the same tests ran on a virtual Android TV 11 with 2 GB: 15 of 15 and the open test passed, 153 MB of memory in use. That emulator has no ARM, so it ran the same code built for its processor. It is now a fixed part of the workflow.
+- Still to be checked on the real stick: Xəzər TV for 10 minutes, start after power-on, MTV Azərbaycan.
+- Roll back: version 1.0.0 with these settings entered by hand.
 
 ## 2027-01-02, daily link search: one candidate for ТВ Центр
 

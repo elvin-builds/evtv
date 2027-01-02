@@ -78,7 +78,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {api: 28, arch: x86, target: default}      # Android 9, like the Mi TV Stick
+          - {api: 30, arch: x86, target: android-tv, ram: 2048M}   # Android TV 11, 2 GB: like the Xiaomi TV Stick 4K at home
+          - {api: 28, arch: x86, target: default}
           - {api: 34, arch: x86_64, target: google_apis}
     steps:
       - uses: actions/download-artifact@v4
@@ -94,6 +95,7 @@ jobs:
           arch: ${{ matrix.arch }}
           target: ${{ matrix.target }}
           profile: tv_1080p
+          ram-size: ${{ matrix.ram }}
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: bash apk/device-test.sh

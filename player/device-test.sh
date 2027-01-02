@@ -19,7 +19,9 @@ done
 grep -E 'PlaybackTest.kt:' out.txt | sort -u | sed 's/^/DEVICE /'
 tail -5 out.txt | sed 's/^/DEVICE /'
 result=0; grep -q '^OK (' out.txt || result=1
-if [ "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" -ge 30 ]; then   # these can run the ARM build for real boxes
-  bash apk/open-test.sh apk/app-release.apk || result=1
+if [ "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" -ge 30 ]; then
+  f=apk/app-release.apk   # the ARM build for real boxes, where the emulator can translate it
+  adb shell getprop ro.product.cpu.abilist | grep -q arm || { f=apk/app-debug.apk; echo "OPEN no ARM here: the same code built for this processor"; }
+  bash apk/open-test.sh $f || result=1
 fi
 exit $result
