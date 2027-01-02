@@ -63,7 +63,7 @@ The playlist repairs itself. A channel that does not open in Azerbaijan, or that
 ## Open items
 
 - All 90 channels were tested on 2027-01-01 from the owner's Mac on the same network as the TV, without VPN. Keep the VPN off for such tests: with it izone.az does not answer.
-- MTV Azərbaycan does not play anywhere: its video (1080i) has no full start picture (IDR frame), so players never begin. Other forms of the same stream do not play either, and no other open link is known. Hidden since 2027-01-01, its two known links are in `bad_links`.
+- Waits for the owner (2027-01-02): MTV Azərbaycan is shown again for a test in Channelbox EV on the TV. Plays: keep it and take its link out of `bad_links`. Does not: hide it again. What is known: MTV Azərbaycan does not play anywhere: its video (1080i) has no full start picture (IDR frame), so players never begin. Other forms of the same stream do not play either, and no other open link is known. Hidden since 2027-01-01, its two known links are in `bad_links`.
 - Baku TV: the server cuts the end of its playlist, so the newest piece cannot be loaded. To be checked on the TV.
 - TRT 1 and TRT Avaz: playlist and video arrive, but the browser did not play them. To be checked on the TV. A working second link for TRT 1 is in `BACKUP-LINKS.md`.
 - To be checked on the TV: sound of CBC and TRT Belgesel, NOW TV without freezing, TV8.

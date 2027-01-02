@@ -1,5 +1,11 @@
 # Changelog
 
+## 2027-01-02, MTV Azərbaycan back in the list for a test on the TV
+
+- Agreed with the owner: shown again so it can be tried in Channelbox EV on the real stick. In the original Channelbox it still gives no picture. The link stays in `bad_links`, so the check does not bring it back by itself once it is hidden again.
+- Verified: only this channel was added to `evtv.m3u`. To be checked on the TV: picture and sound for 1 to 2 minutes.
+- Roll back: hide it again, see docs/RUNBOOK.md, "Hide a channel or show it again by hand".
+
 ## 2027-01-02, TV app 1.0.1: nothing to type on the TV
 
 - Asked by the owner: a new install has the playlist, reload every 6 hours, buffer "Very large" and start after power-on and wake-up already set. What was chosen in Settings wins, a removed playlist does not come back. Android's permission to open by itself still has to be given by hand.

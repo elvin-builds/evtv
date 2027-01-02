@@ -186,10 +186,6 @@
      "aliases": [
       "MTV Azerbaijan"
      ],
-     "hidden": {
-      "reason": "does not play on the TV",
-      "since": "2027-01-01"
-     },
      "bad_links": [
       "http://flussonic.izone.az:80/muztvaz/tracks-v1a1/mono.m3u8",
       "http://flussonic.izone.az:80/muztvaz/index.m3u8"
