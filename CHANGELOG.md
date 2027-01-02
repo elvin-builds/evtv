@@ -7,6 +7,11 @@
 - Verified: the link is not in `channels.json` or `BACKUP-LINKS.md` yet, the check reads it from the table, `evtv.m3u` is unchanged. To be checked: whether it opens and shows the right channel.
 - Roll back: delete the line in `BACKUP-LINKS.md`, section "Candidates".
 
+## 2027-01-02, TV app 1.0.0 published
+
+- Signing key made by the workflow and kept locked as `player/signing-key.enc`; release `v1.0.0` with `evtv.apk` (8.6 MB, signature checked, Android 5 and newer, ARM). Not on the TV yet.
+- Roll back: see docs/RUNBOOK.md, "Install the TV app".
+
 ## 2027-01-02, own build of Channelbox against standing pictures
 
 - New in `player/`: a patch for Channelbox (GPLv3), its tests, the workflow "TV app" and the release script. Not on the TV yet.
