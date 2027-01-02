@@ -1,5 +1,12 @@
 # Changelog
 
+## 2027-01-02, daily link search: one candidate for ТВ Центр
+
+- `BACKUP-LINKS.md`: new candidate link for ТВ Центр, whose present link freezes. The playlist is not changed, the next check tests the link and uses it only if it passes.
+- Searched without a new usable link: MTV Azərbaycan, Biznes TV, Halk TV, Xəzər TV. Found only the known links, links with expiring tokens, servers with a bare IP address, YouTube pages and links of paid services.
+- Verified: the link is not in `channels.json` or `BACKUP-LINKS.md` yet, the check reads it from the table, `evtv.m3u` is unchanged. To be checked: whether it opens and shows the right channel.
+- Roll back: delete the line in `BACKUP-LINKS.md`, section "Candidates".
+
 ## 2027-01-02, own build of Channelbox against standing pictures
 
 - New in `player/`: a patch for Channelbox (GPLv3), its tests, the workflow "TV app" and the release script. Not on the TV yet.

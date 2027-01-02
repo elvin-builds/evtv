@@ -25,6 +25,7 @@ Links found by the daily search. The check tests them when the channel is bad an
 |---|---|---|---|---|
 | APA TV | `http://rtmp.apa.tv/@pagroup!23.m3u8` | the channel's own website apa.tv, "Canlı yayım" | 2027-01-01 | Not opened: no browser in this run, and the page reader got no answer from the server. Picture and logo to be checked |
 | AzTV | `https://az.tvstream.az/hls/stream9/index.m3u8` | public GitHub playlists, listed with a website address (referrer) that the TV app does not send | 2027-01-01 | Not opened: no browser in this run. May refuse to play without that address. Picture and logo to be checked |
+| ТВ Центр | `https://stitch.teletarget.ru/vintera/tvcsd/index.m3u8` | public GitHub playlist iptv-org, listed there as "TV Centr", a spelling the check does not match; server of the online TV service Vintera, 576p | 2027-01-02 | Not opened: no browser in this run, and the network of this run does not allow the server. Picture and logo to be checked |
 
 ## Replaced links
 
