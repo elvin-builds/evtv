@@ -55,11 +55,12 @@ Worked if: `player/signing-key.enc` is in the repo and there is a release with `
 
 ### Install the TV app
 
-Check before: on the TV, in the original Channelbox, Settings, Backup: save the settings to a file.
+Check before: the release exists and the TV has about 50 MB free. The backup file of the original Channelbox is usually no way to take the settings over: without a file picker on the box each app reads only its own folder.
 
 1. On the TV install "Downloader" (AFTVnews) from Google Play and allow it to install unknown apps.
 2. Address: `github.com/elvin-builds/evtv/releases/latest/download/evtv.apk`. The Google TV app on a phone can type it.
-3. Open Channelbox EV, restore the backup or add the playlist address from the README, set the reload to 6 hours.
+3. Open Channelbox EV and add the playlist address from the README. Settings, Playlists, "Reload automatically": 6 hours. Settings, Playback, "Buffer size": Very large.
+4. After the test: Settings, Start-up & exit: turn both start options on and allow "Permission to start by itself". Turn both off in the original Channelbox, otherwise both apps try to open.
 
 Worked if: Xəzər TV plays 10 minutes without standing still. Rollback: open the original Channelbox, it stays as it was; remove Channelbox EV.
 
