@@ -1,5 +1,11 @@
 # Changelog
 
+## 2027-01-02, TV app 1.0.1: nothing to type on the TV
+
+- Asked by the owner: a new install has the playlist, reload every 6 hours, buffer "Very large" and start after power-on and wake-up already set. What was chosen in Settings wins, a removed playlist does not come back. Android's permission to open by itself still has to be given by hand.
+- New tests: `DefaultsTest`; `player/open-test.sh` installs the final APK, opens it without typing and checks that the first channel plays and Xəzər TV does not stand still for 3 minutes. It runs before the release and again with the file downloaded from the public address.
+- Verified: see the run of this commit, "TV app". Roll back: version 1.0.0 with these settings entered by hand.
+
 ## 2027-01-02, daily link search: one candidate for ТВ Центр
 
 - `BACKUP-LINKS.md`: new candidate link for ТВ Центр, whose present link freezes. The playlist is not changed, the next check tests the link and uses it only if it passes.

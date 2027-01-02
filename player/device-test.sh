@@ -20,11 +20,6 @@ grep -E 'PlaybackTest.kt:' out.txt | sort -u | sed 's/^/DEVICE /'
 tail -5 out.txt | sed 's/^/DEVICE /'
 result=0; grep -q '^OK (' out.txt || result=1
 if [ "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" -ge 30 ]; then   # these can run the ARM build for real boxes
-  adb uninstall io.github.elvinbuilds.channelbox.test >/dev/null; adb uninstall io.github.elvinbuilds.channelbox >/dev/null
-  adb install apk/app-release.apk && adb logcat -c
-  adb shell monkey -p io.github.elvinbuilds.channelbox -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || adb shell monkey -p io.github.elvinbuilds.channelbox -c android.intent.category.LEANBACK_LAUNCHER 1 >/dev/null
-  sleep 25; adb exec-out screencap -p > release.png
-  adb logcat -d > release-log.txt
-  if adb shell pidof io.github.elvinbuilds.channelbox >/dev/null && ! grep -q 'FATAL EXCEPTION' release-log.txt; then echo "PLAY final APK: opens and keeps running"; else echo "DEVICE final APK: does not run"; grep -A12 'FATAL EXCEPTION' release-log.txt | sed 's/^/DEVICE /'; result=1; fi
+  bash apk/open-test.sh apk/app-release.apk || result=1
 fi
 exit $result

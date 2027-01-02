@@ -1,23 +1,28 @@
-From ef86e88bab931973deb832117dcfe12e46fb88c2 Mon Sep 17 00:00:00 2001
+From b5e5bdf41cd5fec75446d051f13d5fccee61c634 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 1 Jan 2027 22:27:49 +0400
 Subject: [PATCH] Play channels with a wrong reload time, without IDR frames or
- with unnamed sound
+ with unnamed sound; ready settings for evtv
 
 ---
  .gitignore                                    |   2 +
  app/build.gradle.kts                          |  10 +-
+ .../axon07/channelbox/data/DefaultsTest.kt    |  41 +++
  .../axon07/channelbox/player/LiveServer.kt    |  62 ++++
  .../axon07/channelbox/player/PlaybackTest.kt  | 270 ++++++++++++++++++
+ .../axon07/channelbox/data/EvDefaults.kt      |  16 ++
+ .../axon07/channelbox/data/SettingsStore.kt   |  10 +-
  .../axon07/channelbox/player/HlsRepair.kt     |  96 +++++++
  .../axon07/channelbox/player/TvPlayer.kt      |  55 +++-
  app/src/main/res/values/strings.xml           |   2 +-
  .../axon07/channelbox/player/HlsRepairTest.kt | 108 +++++++
  gradle/libs.versions.toml                     |   4 +
  tools/testtv/make.sh                          |  48 ++++
- 10 files changed, 653 insertions(+), 4 deletions(-)
+ 13 files changed, 716 insertions(+), 8 deletions(-)
+ create mode 100644 app/src/androidTest/java/io/github/axon07/channelbox/data/DefaultsTest.kt
  create mode 100644 app/src/androidTest/java/io/github/axon07/channelbox/player/LiveServer.kt
  create mode 100644 app/src/androidTest/java/io/github/axon07/channelbox/player/PlaybackTest.kt
+ create mode 100644 app/src/main/java/io/github/axon07/channelbox/data/EvDefaults.kt
  create mode 100644 app/src/main/java/io/github/axon07/channelbox/player/HlsRepair.kt
  create mode 100644 app/src/test/java/io/github/axon07/channelbox/player/HlsRepairTest.kt
  create mode 100755 tools/testtv/make.sh
@@ -64,6 +69,53 @@ index d8f26c4..c83a60d 100644
 +    androidTestImplementation(libs.androidx.test.junit)
 +    androidTestImplementation(libs.okhttp.mockwebserver)
  }
+diff --git a/app/src/androidTest/java/io/github/axon07/channelbox/data/DefaultsTest.kt b/app/src/androidTest/java/io/github/axon07/channelbox/data/DefaultsTest.kt
+new file mode 100644
+index 0000000..eabc01b
+--- /dev/null
++++ b/app/src/androidTest/java/io/github/axon07/channelbox/data/DefaultsTest.kt
+@@ -0,0 +1,41 @@
++package io.github.axon07.channelbox.data
++
++import android.content.Context
++import androidx.test.core.app.ApplicationProvider
++import kotlinx.coroutines.runBlocking
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertFalse
++import org.junit.Assert.assertTrue
++import org.junit.Test
++
++/** A new install is ready to use, and what was chosen in Settings is never replaced by a default. */
++class DefaultsTest {
++    private val store = SettingsStore(ApplicationProvider.getApplicationContext<Context>())
++    private fun now() = runBlocking { store.current() }
++
++    @Test fun newInstallIsReadyAndChoicesWin() = runBlocking {
++        now().let {
++            assertEquals(listOf(EvDefaults.playlist), it.playlists)
++            assertEquals(6 * 60, it.reloadEveryMinutes)
++            assertEquals("xlarge", it.bufferSize)
++            assertTrue(it.startOnBoot && it.startOnWake && it.playLastOnStart)
++        }
++        store.setRefreshHours(24); store.setBufferSize("small"); store.setStartOnBoot(false); store.setStartOnWake(false)
++        now().let {
++            assertEquals(24 * 60, it.reloadEveryMinutes)
++            assertEquals("small", it.bufferSize)
++            assertFalse(it.startOnBoot || it.startOnWake)
++        }
++        store.setRefreshHours(0)
++        assertEquals("off stays off", 0, now().reloadEveryMinutes)
++
++        // A second playlist joins the first one, and editing the first one does not double it.
++        val other = Playlist(id = "x", m3uUrl = "http://127.0.0.1/x.m3u")
++        store.savePlaylist(other)
++        assertEquals(listOf("evtv", "x"), now().playlists.map { it.id })
++        store.savePlaylist(EvDefaults.playlist.copy(name = "TV"))
++        assertEquals(listOf("TV", ""), now().playlists.map { it.name })
++        store.removePlaylist("evtv"); store.removePlaylist("x")
++        assertEquals("a removed playlist does not come back", emptyList<Playlist>(), now().playlists)
++    }
++}
 diff --git a/app/src/androidTest/java/io/github/axon07/channelbox/player/LiveServer.kt b/app/src/androidTest/java/io/github/axon07/channelbox/player/LiveServer.kt
 new file mode 100644
 index 0000000..745e129
@@ -408,6 +460,66 @@ index 0000000..e135c0a
 +        second.release()
 +    }
 +}
+diff --git a/app/src/main/java/io/github/axon07/channelbox/data/EvDefaults.kt b/app/src/main/java/io/github/axon07/channelbox/data/EvDefaults.kt
+new file mode 100644
+index 0000000..acd637c
+--- /dev/null
++++ b/app/src/main/java/io/github/axon07/channelbox/data/EvDefaults.kt
+@@ -0,0 +1,16 @@
++package io.github.axon07.channelbox.data
++
++/**
++ * What a new install starts with, so nothing has to be typed on the TV. Only used for settings that
++ * were never chosen on this device: every choice made in Settings wins, also removing the playlist.
++ */
++object EvDefaults {
++    val playlist = Playlist(
++        id = "evtv", name = "evtv", type = SourceType.M3U,
++        m3uUrl = "https://raw.githubusercontent.com/elvin-builds/evtv/main/evtv.m3u",
++    )
++    const val REFRESH_HOURS = 6
++    const val BUFFER_SIZE = "xlarge"
++    /** Opens after power-on and wake-up. Android still asks for "Display over other apps" first. */
++    const val START_BY_ITSELF = true
++}
+diff --git a/app/src/main/java/io/github/axon07/channelbox/data/SettingsStore.kt b/app/src/main/java/io/github/axon07/channelbox/data/SettingsStore.kt
+index 916fd6a..607b585 100644
+--- a/app/src/main/java/io/github/axon07/channelbox/data/SettingsStore.kt
++++ b/app/src/main/java/io/github/axon07/channelbox/data/SettingsStore.kt
+@@ -420,6 +420,8 @@ class SettingsStore(private val context: Context) {
+                 (Json.parseToJsonElement(text) as JsonArray).mapNotNull { (it as? JsonObject)?.let(Playlist::fromJson) }
+             }.getOrDefault(emptyList())
+         }
++        // Nothing was ever chosen on this device. A playlist that was removed leaves an empty list above.
++        if (this[Keys.SOURCE] == null) return listOf(EvDefaults.playlist)
+         val type = runCatching { SourceType.valueOf(this[Keys.SOURCE] ?: "NONE") }.getOrDefault(SourceType.NONE)
+         if (type == SourceType.NONE) return emptyList()
+         return listOf(
+@@ -433,12 +435,12 @@ class SettingsStore(private val context: Context) {
+     private fun Preferences.toSettings() = AppSettings(
+         playlists = playlists(),
+         seriesRules = seriesRules(),
+-        startOnBoot = this[Keys.START_ON_BOOT] ?: false,
+-        startOnWake = this[Keys.START_ON_WAKE] ?: false,
++        startOnBoot = this[Keys.START_ON_BOOT] ?: EvDefaults.START_BY_ITSELF,
++        startOnWake = this[Keys.START_ON_WAKE] ?: EvDefaults.START_BY_ITSELF,
+         invertChannelKeys = this[Keys.INVERT_KEYS] ?: false,
+         captionsByDefault = this[Keys.CAPTIONS_DEFAULT] ?: false,
+         language = this[Keys.LANGUAGE] ?: "en",
+-        refreshHours = this[Keys.REFRESH_HOURS] ?: 12,
++        refreshHours = this[Keys.REFRESH_HOURS] ?: EvDefaults.REFRESH_HOURS,
+         refreshMinutes = this[Keys.REFRESH_MINUTES] ?: 0,
+         remoteMap = this[Keys.REMOTE_MAP].orEmpty().split(';').mapNotNull { pair ->
+             val (b, a) = pair.split('=').takeIf { it.size == 2 } ?: return@mapNotNull null
+@@ -452,7 +454,7 @@ class SettingsStore(private val context: Context) {
+         preferSoftwareAudio = this[Keys.SOFTWARE_AUDIO] ?: false,
+         softwareVideo = this[Keys.SOFTWARE_VIDEO] ?: false,
+         dolbyVision = this[Keys.DOLBY_VISION] ?: "auto",
+-        bufferSize = this[Keys.BUFFER_SIZE] ?: "medium",
++        bufferSize = this[Keys.BUFFER_SIZE] ?: EvDefaults.BUFFER_SIZE,
+         audioPassthrough = this[Keys.PASSTHROUGH] ?: true,
+         autoFrameRate = this[Keys.AFR] ?: false,
+         videoScale = this[Keys.VIDEO_SCALE] ?: 0,
 diff --git a/app/src/main/java/io/github/axon07/channelbox/player/HlsRepair.kt b/app/src/main/java/io/github/axon07/channelbox/player/HlsRepair.kt
 new file mode 100644
 index 0000000..1bbcf13

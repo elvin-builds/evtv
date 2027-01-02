@@ -66,7 +66,7 @@ jobs:
           sudo apt-get -qq install -y ffmpeg >/dev/null
           tools/testtv/make.sh
           ./gradlew --no-daemon -q -PappVersionName="$(cat ../evtv/player/VERSION)" assembleDebug assembleDebugAndroidTest assembleRelease
-          mkdir ../apk && cp ../evtv/player/device-test.sh app/build/outputs/apk/debug/*.apk app/build/outputs/apk/androidTest/debug/*.apk app/build/outputs/apk/release/*.apk ../apk/ && ls -la ../apk
+          mkdir ../apk && cp ../evtv/player/{device,open}-test.sh app/build/outputs/apk/debug/*.apk app/build/outputs/apk/androidTest/debug/*.apk app/build/outputs/apk/release/*.apk ../apk/ && ls -la ../apk
       - uses: actions/upload-artifact@v4
         with: {name: apk, path: apk, retention-days: 7}
   device:
@@ -92,6 +92,7 @@ jobs:
           api-level: ${{ matrix.api }}
           arch: ${{ matrix.arch }}
           target: ${{ matrix.target }}
+          profile: tv_1080p
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: bash apk/device-test.sh
@@ -137,3 +138,24 @@ jobs:
         with: {name: apk, path: apk}
       - name: Sign and publish
         run: bash player/release.sh
+  published:   # the file people really get, from the address in the runbook
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - run: |
+          curl -fsSL --retry 3 -o evtv.apk https://github.com/${{ github.repository }}/releases/latest/download/evtv.apk
+          ls -l evtv.apk; "$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)/aapt2" dump badging evtv.apk | head -1 | tee /dev/stderr | grep -q "versionName='$(cat player/VERSION)'"
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: tv_1080p
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: bash player/open-test.sh evtv.apk

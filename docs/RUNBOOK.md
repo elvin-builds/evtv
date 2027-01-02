@@ -59,8 +59,8 @@ Check before: the release exists and the TV has about 50 MB free. The backup fil
 
 1. On the TV install "Downloader" (AFTVnews) from Google Play and allow it to install unknown apps.
 2. Address: `github.com/elvin-builds/evtv/releases/latest/download/evtv.apk`. The Google TV app on a phone can type it.
-3. Open Channelbox EV and add the playlist address from the README. Settings, Playlists, "Reload automatically": 6 hours. Settings, Playback, "Buffer size": Very large.
-4. After the test: Settings, Start-up & exit: turn both start options on and allow "Permission to start by itself". Turn both off in the original Channelbox, otherwise both apps try to open.
+3. Open Channelbox EV. The channels come by themselves: playlist, reload every 6 hours, buffer "Very large" and both start options are set (`EvDefaults.kt`). A choice made in Settings always wins.
+4. After the test: Settings, Start-up & exit, "Permission to start by itself": allow it. Turn both start options off in the original Channelbox, otherwise both apps try to open.
 
 Worked if: Xəzər TV plays 10 minutes without standing still. Rollback: open the original Channelbox, it stays as it was; remove Channelbox EV.
 
